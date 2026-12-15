@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">副本交集、按键汇总与分区重算</title>
+<desc id="desc">五副本中读写集合交于丙。按词分组后 the 出现三次，brown 出现两次。Spark 对应的第二个缓存分区丢失时，从仍可用的输入沿窄依赖重建。</desc>
+<defs>
+ <linearGradient id="base" x2=".2" y2="1"><stop stop-color="#102436"/><stop offset=".5" stop-color="#0b1725"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="steel" x2=".18" y2="1"><stop stop-color="#24445e"/><stop offset="1" stop-color="#0f2031"/></linearGradient>
+ <linearGradient id="streak"><stop stop-color="#49d4fa" stop-opacity="0"/><stop offset="1" stop-color="#86f6ff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#64dbff" stop-opacity=".6"/><stop offset="1" stop-color="#52ccff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#6c9bbf" opacity=".2"/></pattern>
+ <style>
+ text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;fill:#edf6ff;font-size:16px}
+ .h{font-size:23px;font-weight:700}.b{font-weight:600;font-size:17px}.s{font-size:15px;fill:#b3c9dc}.m{font:600 16px Consolas,monospace}
+ .ice{fill:#88f0ff}.gold{fill:#ffcb78}.rose{fill:#ff978c}
+ .wire,.aux,.thin{fill:none;stroke:#76eaff;stroke-width:2}.aux{stroke:#ffc267;stroke-dasharray:5 5;stroke-width:1.7}.thin{stroke:#37516a;stroke-width:1}
+ </style>
+ <g id="pulse"><ellipse rx="22" ry="16" fill="url(#glow)"/><path d="M-31-2H0V2H-31Z" fill="url(#streak)"/><rect x="-6" y="-4" width="12" height="8" rx="2" fill="#d3ffff"/><path d="M-2-3V3" stroke="#2d6982"/></g>
+ <g id="arrow"><path d="M-6-4 4 0-6 4-4 0Z" fill="#90ebff"/></g>
+ 
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect y="57" width="840" height="375" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M26 20v18" stroke="#82edff" stroke-width="4"/>
+ <text class="h" x="41" y="37">副本交集、按键汇总与分区重算</text>
+ <text x="813" y="35" text-anchor="end" class="s">数据分布之后，怎样得到正确结果？</text>
+<path d="M26 55H814" class="thin"/>
+<path d="M26 176H814M26 330H814" class="thin"/>
+<text x="26" y="82" text-anchor="start" class="b ice">法定集合 · 从五份副本里读三份</text>
+<text x="815" y="82" text-anchor="end" class="m">W = 3　 R = 3　 N = 5</text>
+<rect x="25" y="100" width="274" height="42" rx="18" fill="#88f0ff" fill-opacity=".075" stroke="#88f0ff"/><rect x="203" y="100" width="274" height="42" rx="18" fill="#ffcb78" fill-opacity=".07" stroke="#ffcb78"/><text x="72" y="127" text-anchor="middle" class="b ice">甲  V2</text>
+<text x="161" y="127" text-anchor="middle" class="b ice">乙  V2</text>
+<text x="250" y="127" text-anchor="middle" class="b">丙  V2</text>
+<text x="339" y="127" text-anchor="middle" class="b gold">丁  V1</text>
+<text x="428" y="127" text-anchor="middle" class="b gold">戊  V1</text>
+<text x="113" y="162" text-anchor="middle" class="s ice">写入集合</text>
+<text x="390" y="162" text-anchor="middle" class="s gold">读取集合</text>
+<text x="657" y="120" text-anchor="middle" class="b">交集至少有 R + W − N = 1 份</text>
+<text x="657" y="154" text-anchor="middle" class="s ice">丙返回 V2，按版本取新值。</text>
+<text x="26" y="205" text-anchor="start" class="b ice">Map · 只追踪两个词</text>
+<text x="473" y="205" text-anchor="middle" class="b">Shuffle · 按键分组</text>
+<text x="735" y="205" text-anchor="middle" class="b">Reduce · 求和</text>
+<text x="27" y="239" text-anchor="start" class="m"><tspan class="gold">the</tspan> <tspan class="">quick</tspan> <tspan class="ice">brown</tspan> <tspan class="">fox</tspan></text>
+<text x="27" y="273" text-anchor="start" class="m"><tspan class="gold">the</tspan> <tspan class="">fox</tspan> <tspan class="">ate</tspan> <tspan class="gold">the</tspan> <tspan class="">mouse</tspan></text>
+<text x="27" y="307" text-anchor="start" class="m"><tspan class="">how</tspan> <tspan class="">now</tspan> <tspan class="ice">brown</tspan> <tspan class="">cow</tspan></text>
+<path d="M237 242C305 242 313 294 405 294M237 301C297 301 310 302 405 302" class="wire"/>
+<path d="M237 233C300 233 321 229 405 229M237 266C309 266 320 238 405 238M237 274C322 274 323 247 405 247" class="aux"/>
+<path d="M557 238H672" class="aux"/>
+<use xlink:href="#arrow" transform="translate(669 238) rotate(0)"/>
+<path d="M557 298H672" class="wire"/>
+<use xlink:href="#arrow" transform="translate(669 298) rotate(0)"/>
+<rect x="404" y="218.5" width="154" height="39" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="481" y="243" text-anchor="middle" class="m gold">the    [1, 1, 1]</text>
+<rect x="404" y="279" width="154" height="38" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="481" y="303" text-anchor="middle" class="m ice">brown   [1, 1]</text>
+<rect x="677" y="219" width="132" height="38" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="743" y="243" text-anchor="middle" class="m gold">the = 3</text>
+<rect x="677" y="279" width="132" height="38" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="743" y="303" text-anchor="middle" class="m ice">brown = 2</text>
+<text x="26" y="360" text-anchor="start" class="b ice">Spark · 缓存分区的血缘</text>
+<text x="812" y="360" text-anchor="end" class="s">第 2 份缓存丢失，沿窄依赖重算这一份。</text>
+<path d="M78 401H748" class="wire"/>
+<use xlink:href="#arrow" transform="translate(195 401) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(353 401) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(511 401) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(680 401) rotate(0)"/>
+<rect x="27.5" y="384" width="151" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="103" y="406" text-anchor="middle" class="">第 2 块 · 80 行</text>
+<rect x="201" y="384" width="130" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="266" y="406" text-anchor="middle" class="ice">filter 筛报错</text>
+<rect x="358" y="384" width="130" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="423" y="406" text-anchor="middle" class="ice">map 取消息</text>
+<rect x="521" y="384" width="136" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="589" y="406" text-anchor="middle" class="gold">重建 2 条缓存</text>
+<rect x="686.5" y="384" width="123" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="748" y="406" text-anchor="middle" class="ice">筛 bar 得 2</text>
+<text x="420" y="454" text-anchor="middle" class="s">第 1、3 份缓存仍可复用，三块各命中 1、2、1 条，合计 4 条。</text>
+
+</g>
+</svg>

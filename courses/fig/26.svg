@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">共享名单，何时才能读到新版？</title>
+<desc id="desc">VFS 根据操作表分派读取。NFS 到期核对版本，AFS 回调使旧副本失效。网络请求逐层封装后沿三段链路前往服务器。</desc>
+<defs>
+ <linearGradient id="base" x2=".2" y2="1"><stop stop-color="#102436"/><stop offset=".5" stop-color="#0b1725"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="steel" x2=".18" y2="1"><stop stop-color="#24445e"/><stop offset="1" stop-color="#0f2031"/></linearGradient>
+ <linearGradient id="streak"><stop stop-color="#49d4fa" stop-opacity="0"/><stop offset="1" stop-color="#86f6ff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#64dbff" stop-opacity=".6"/><stop offset="1" stop-color="#52ccff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#6c9bbf" opacity=".2"/></pattern>
+ <style>
+ text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;fill:#edf6ff;font-size:16px}
+ .h{font-size:23px;font-weight:700}.b{font-weight:600;font-size:17px}.s{font-size:15px;fill:#b3c9dc}.m{font:600 16px Consolas,monospace}
+ .ice{fill:#88f0ff}.gold{fill:#ffcb78}.rose{fill:#ff978c}
+ .wire,.aux,.thin{fill:none;stroke:#76eaff;stroke-width:2}.aux{stroke:#ffc267;stroke-dasharray:5 5;stroke-width:1.7}.thin{stroke:#37516a;stroke-width:1}
+ </style>
+ <g id="pulse"><ellipse rx="22" ry="16" fill="url(#glow)"/><path d="M-31-2H0V2H-31Z" fill="url(#streak)"/><rect x="-6" y="-4" width="12" height="8" rx="2" fill="#d3ffff"/><path d="M-2-3V3" stroke="#2d6982"/></g>
+ <g id="arrow"><path d="M-6-4 4 0-6 4-4 0Z" fill="#90ebff"/></g>
+ 
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect y="57" width="840" height="375" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M26 20v18" stroke="#82edff" stroke-width="4"/>
+ <text class="h" x="41" y="37">共享名单，何时才能读到新版？</text>
+ <text x="813" y="35" text-anchor="end" class="s">文件访问  /  缓存一致性  /  网络封装</text>
+<path d="M26 55H814" class="thin"/>
+<path d="M26 151H814M26 311H814" class="thin"/>
+<path d="M114 99H520Q555 99 579 78H670M520 99Q555 99 579 124H670" class="wire"/>
+<use xlink:href="#arrow" transform="translate(218 99) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(387 99) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(641 78) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(641 124) rotate(0)"/>
+<rect x="25.5" y="82" width="183" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="117" y="104" text-anchor="middle" class="m ice">read(3, buf, 100)</text>
+<rect x="224" y="82" width="144" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="296" y="104" text-anchor="middle" class="">打开文件对象</text>
+<text x="296" y="137" text-anchor="middle" class="s">当前位置 500</text>
+<rect x="394.5" y="82" width="129" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="459" y="104" text-anchor="middle" class="ice">VFS 分派</text>
+<text x="597" y="74" text-anchor="middle" class="s ice">命中</text>
+<text x="599" y="115" text-anchor="middle" class="s gold">需取数</text>
+<rect x="649" y="62" width="166" height="32" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="732" y="83" text-anchor="middle" class="ice">直接读本地缓存</text>
+<rect x="649" y="108" width="166" height="32" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="732" y="129" text-anchor="middle" class="gold">RPC 读远端文件</text>
+<text x="26" y="181" text-anchor="start" class="b ice">两种缓存策略</text>
+<text x="812" y="181" text-anchor="end" class="s">甲、乙最初均缓存 V1，甲随后向服务器提交 V2。</text>
+<text x="57" y="226" text-anchor="middle" class="b ice">NFS</text>
+<path d="M110 220H740" class="wire"/>
+<use xlink:href="#arrow" transform="translate(266 220) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(454 220) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(639 220) rotate(0)"/>
+<rect x="103" y="203" width="114" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="160" y="225" text-anchor="middle" class="">乙核对 V1</text>
+<rect x="271" y="203" width="148" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="345" y="225" text-anchor="middle" class="">甲提交 V2</text>
+<rect x="456" y="203" width="148" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="530" y="225" text-anchor="middle" class="gold">乙仍读到 V1</text>
+<rect x="641" y="203" width="148" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="715" y="225" text-anchor="middle" class="ice">乙核对后取 V2</text>
+<text x="57" y="283" text-anchor="middle" class="b ice">AFS</text>
+<path d="M110 277H740" class="wire"/>
+<use xlink:href="#arrow" transform="translate(266 277) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(454 277) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(639 277) rotate(0)"/>
+<rect x="103" y="260" width="114" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="160" y="282" text-anchor="middle" class="">乙打开 V1</text>
+<rect x="271" y="260" width="148" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="345" y="282" text-anchor="middle" class="">甲关闭交回 V2</text>
+<rect x="456" y="260" width="148" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="530" y="282" text-anchor="middle" class="gold">回调使 V1 失效</text>
+<rect x="641" y="260" width="148" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="715" y="282" text-anchor="middle" class="ice">乙重开再取 V2</text>
+<text x="160" y="254" text-anchor="middle" class="s">0 s</text>
+<text x="345" y="254" text-anchor="middle" class="s">0.1 s</text>
+<text x="530" y="254" text-anchor="middle" class="s">1 s</text>
+<text x="715" y="254" text-anchor="middle" class="s">3.2 s</text>
+<text x="26" y="342" text-anchor="start" class="b ice">请求逐层封装</text>
+<text x="814" y="342" text-anchor="end" class="s">以太网帧共 158 B，物理层将比特转成信号。</text>
+<rect x="28" y="359" width="134" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="95" y="381" text-anchor="middle" class="gold">链路头 14 B</text>
+<rect x="168" y="359" width="136" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="236" y="381" text-anchor="middle" class="ice">IPv4 头 20 B</text>
+<rect x="311" y="359" width="140" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="381" y="381" text-anchor="middle" class="ice">TCP 头 20 B</text>
+<rect x="456.5" y="359" width="267" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="590" y="381" text-anchor="middle" class="">应用数据 100 B</text>
+<rect x="730" y="359" width="84" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="772" y="381" text-anchor="middle" class="gold">FCS 4 B</text>
+<path d="M50 432H782" class="wire"/>
+<rect x="24" y="415" width="56" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="52" y="437" text-anchor="middle" class="ice">甲</text>
+<rect x="258" y="415" width="56" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="286" y="437" text-anchor="middle" class="ice">R1</text>
+<rect x="505" y="415" width="56" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="533" y="437" text-anchor="middle" class="ice">R2</text>
+<rect x="733" y="415" width="84" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="775" y="437" text-anchor="middle" class="ice">服务器</text>
+<text x="169" y="423" text-anchor="middle" class="m gold">TTL 64</text>
+<use xlink:href="#pulse" x="169" y="432"/>
+<use xlink:href="#arrow" transform="translate(234 432) rotate(0)"/>
+<text x="409" y="423" text-anchor="middle" class="m gold">TTL 63</text>
+<use xlink:href="#pulse" x="409" y="432"/>
+<use xlink:href="#arrow" transform="translate(474 432) rotate(0)"/>
+<text x="650" y="423" text-anchor="middle" class="m gold">TTL 62</text>
+<use xlink:href="#pulse" x="650" y="432"/>
+<use xlink:href="#arrow" transform="translate(715 432) rotate(0)"/>
+<text x="420" y="466" text-anchor="middle" class="s">普通路由转发逐跳更换链路头，最终目的 IP 仍指向服务器。</text>
+
+</g>
+</svg>

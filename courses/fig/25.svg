@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">同意票、最终决定与丢失的答复</title>
+<desc id="desc">正常路径上三位参与者准备后，协调者持久提交再通知。左下是四人拜占庭口头消息示例，右下是扣款超时后同一请求号的重试。</desc>
+<defs>
+ <linearGradient id="base" x2=".2" y2="1"><stop stop-color="#102436"/><stop offset=".5" stop-color="#0b1725"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="steel" x2=".18" y2="1"><stop stop-color="#24445e"/><stop offset="1" stop-color="#0f2031"/></linearGradient>
+ <linearGradient id="streak"><stop stop-color="#49d4fa" stop-opacity="0"/><stop offset="1" stop-color="#86f6ff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#64dbff" stop-opacity=".6"/><stop offset="1" stop-color="#52ccff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#6c9bbf" opacity=".2"/></pattern>
+ <style>
+ text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;fill:#edf6ff;font-size:16px}
+ .h{font-size:23px;font-weight:700}.b{font-weight:600;font-size:17px}.s{font-size:15px;fill:#b3c9dc}.m{font:600 16px Consolas,monospace}
+ .ice{fill:#88f0ff}.gold{fill:#ffcb78}.rose{fill:#ff978c}
+ .wire,.aux,.thin{fill:none;stroke:#76eaff;stroke-width:2}.aux{stroke:#ffc267;stroke-dasharray:5 5;stroke-width:1.7}.thin{stroke:#37516a;stroke-width:1}
+ </style>
+ <g id="pulse"><ellipse rx="22" ry="16" fill="url(#glow)"/><path d="M-31-2H0V2H-31Z" fill="url(#streak)"/><rect x="-6" y="-4" width="12" height="8" rx="2" fill="#d3ffff"/><path d="M-2-3V3" stroke="#2d6982"/></g>
+ <g id="arrow"><path d="M-6-4 4 0-6 4-4 0Z" fill="#90ebff"/></g>
+ 
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect y="57" width="840" height="375" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M26 20v18" stroke="#82edff" stroke-width="4"/>
+ <text class="h" x="41" y="37">同意票、最终决定与丢失的答复</text>
+ <text x="813" y="35" text-anchor="end" class="s">2PC  /  拜占庭故障  /  RPC</text>
+<path d="M26 55H814" class="thin"/>
+<text x="26" y="84" text-anchor="start" class="b ice">两阶段提交</text>
+<text x="272" y="84" text-anchor="middle" class="b ice">第一阶段 · 准备</text>
+<text x="618" y="84" text-anchor="middle" class="b gold">第二阶段 · 决定</text>
+<path d="M26 229H814M416 246V457M442 70V180" class="thin"/>
+<text x="59" y="128" text-anchor="middle" class="s">协调者</text>
+<path d="M109 123H807" class="thin"/>
+<use xlink:href="#arrow" transform="translate(808 123) rotate(0)"/>
+<text x="59" y="171" text-anchor="middle" class="s">参与者</text>
+<path d="M109 166H807" class="thin"/>
+<use xlink:href="#arrow" transform="translate(808 166) rotate(0)"/>
+<path d="M135 123L199 159M285 166L330 140M513 123L578 166M691 166L740 141" class="wire"/>
+<use xlink:href="#arrow" transform="translate(199 159) rotate(30)"/>
+<use xlink:href="#arrow" transform="translate(330 140) rotate(-30)"/>
+<use xlink:href="#arrow" transform="translate(575 164) rotate(30)"/>
+<use xlink:href="#arrow" transform="translate(740 141) rotate(-30)"/>
+<rect x="104.5" y="108.5" width="61" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="135" y="128" text-anchor="middle" class="ice">询问</text>
+<rect x="329.5" y="108.5" width="61" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="360" y="128" text-anchor="middle" class="ice">票齐</text>
+<rect x="472" y="108.5" width="86" height="29" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="515" y="128" text-anchor="middle" class="gold">提交落盘</text>
+<rect x="733" y="108.5" width="86" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="776" y="128" text-anchor="middle" class="ice">收齐确认</text>
+<rect x="205" y="151.5" width="86" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="248" y="171" text-anchor="middle" class="ice">READY</text>
+<rect x="589" y="151.5" width="86" height="29" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="632" y="171" text-anchor="middle" class="gold">终态落盘</text>
+<text x="135" y="104" text-anchor="middle" class="s">0 ms</text>
+<text x="360" y="104" text-anchor="middle" class="s">7 ms</text>
+<text x="515" y="104" text-anchor="middle" class="s">10 ms</text>
+<text x="776" y="104" text-anchor="middle" class="s">17 ms</text>
+<text x="344" y="162" text-anchor="middle" class="m ice">YES</text>
+<text x="758" y="162" text-anchor="middle" class="m ice">ACK</text>
+<path d="M435 116l14 14m0-14-14 14" stroke="#ff978c" stroke-width="3"/><text x="420" y="212" text-anchor="middle" class="s">若在 × 处宕机，参与者须等待或查询。协调者重启后若已持久提交，则必须补发决定。</text>
+<text x="26" y="259" text-anchor="start" class="b ice">拜占庭故障 · 同一提议者说了两套话</text>
+<path d="M217 303L90 365M217 303V365M217 303L340 365" class="aux"/>
+<rect x="159" y="284" width="116" height="34" rx="6" fill="url(#steel)" stroke="#ff978c"/>
+<text x="217" y="306" text-anchor="middle" class="rose">故障提议者</text>
+<rect x="50" y="348" width="80" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="90" y="370" text-anchor="middle" class="ice">甲 得 1</text>
+<rect x="177" y="348" width="80" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="217" y="370" text-anchor="middle" class="gold">乙 得 0</text>
+<rect x="300" y="348" width="80" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="340" y="370" text-anchor="middle" class="ice">丙 得 1</text>
+<text x="215" y="414" text-anchor="middle" class="s">三人如实转述，都看到 1、0、1，选 1。</text>
+<text x="215" y="447" text-anchor="middle" class="b gold">经典同步口头消息模型  ·  n > 3f</text>
+<text x="440" y="259" text-anchor="start" class="b ice">RPC 超时 · 服务端可能已经扣款</text>
+<rect x="443.5" y="286" width="119" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="503" y="308" text-anchor="middle" class="ice">请求 #07</text>
+<rect x="682" y="286" width="132" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="748" y="308" text-anchor="middle" class="gold">500 → 400</text>
+<path d="M563 303H677" class="wire"/>
+<use xlink:href="#arrow" transform="translate(677 303) rotate(0)"/>
+<use xlink:href="#pulse" x="628" y="303"/>
+<path d="M747 322V342H650M595 342H504V323" class="aux"/>
+<path d="M614 335l14 14m0-14-14 14" stroke="#ff978c" stroke-width="2.7"/><text x="621" y="371" text-anchor="middle" class="s rose">回包丢失，同一编号重试</text>
+<rect x="444.5" y="387" width="155" height="34" rx="6" fill="url(#steel)" stroke="#ff978c"/>
+<text x="522" y="409" text-anchor="middle" class="rose">再次扣款 → 300</text>
+<rect x="635" y="387" width="174" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="722" y="409" text-anchor="middle" class="ice">返回旧结果 → 400</text>
+<text x="522" y="448" text-anchor="middle" class="s">未去重</text>
+<text x="722" y="448" text-anchor="middle" class="s">扣款与结果一同落盘</text>
+
+</g>
+</svg>

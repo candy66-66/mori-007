@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">怎样确认 note 已经保存？</title>
+<desc id="desc">先确保正文持久，写重做日志并持久提交。重启时重放完整已提交的事务。网络两跳校验都通过时，文件仍可能出错，须由接收端核对完整内容。</desc>
+<defs>
+ <linearGradient id="base" x2=".2" y2="1"><stop stop-color="#102436"/><stop offset=".5" stop-color="#0b1725"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="steel" x2=".18" y2="1"><stop stop-color="#24445e"/><stop offset="1" stop-color="#0f2031"/></linearGradient>
+ <linearGradient id="streak"><stop stop-color="#49d4fa" stop-opacity="0"/><stop offset="1" stop-color="#86f6ff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#64dbff" stop-opacity=".6"/><stop offset="1" stop-color="#52ccff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#6c9bbf" opacity=".2"/></pattern>
+ <style>
+ text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;fill:#edf6ff;font-size:16px}
+ .h{font-size:23px;font-weight:700}.b{font-weight:600;font-size:17px}.s{font-size:15px;fill:#b3c9dc}.m{font:600 16px Consolas,monospace}
+ .ice{fill:#88f0ff}.gold{fill:#ffcb78}.rose{fill:#ff978c}
+ .wire,.aux,.thin{fill:none;stroke:#76eaff;stroke-width:2}.aux{stroke:#ffc267;stroke-dasharray:5 5;stroke-width:1.7}.thin{stroke:#37516a;stroke-width:1}
+ </style>
+ <g id="pulse"><ellipse rx="22" ry="16" fill="url(#glow)"/><path d="M-31-2H0V2H-31Z" fill="url(#streak)"/><rect x="-6" y="-4" width="12" height="8" rx="2" fill="#d3ffff"/><path d="M-2-3V3" stroke="#2d6982"/></g>
+ <g id="arrow"><path d="M-6-4 4 0-6 4-4 0Z" fill="#90ebff"/></g>
+ 
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect y="57" width="840" height="375" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M26 20v18" stroke="#82edff" stroke-width="4"/>
+ <text class="h" x="41" y="37">怎样确认 note 已经保存？</text>
+ <text x="813" y="35" text-anchor="end" class="s">本机事务与远端交付</text>
+<path d="M26 55H814" class="thin"/>
+<text x="26" y="82" text-anchor="start" class="b ice">重做日志</text>
+<text x="814" y="82" text-anchor="end" class="s">前提：正文已写入新分配的 9 号块并持久化</text>
+<path d="M130 127H776" class="wire"/>
+<use xlink:href="#arrow" transform="translate(177 127) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(302 127) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(427 127) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(557 127) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(688 127) rotate(0)"/>
+<rect x="28" y="109" width="132" height="36" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="94" y="132" text-anchor="middle" class="m ice">位图 [9] = 1</text>
+<rect x="181" y="109" width="104" height="36" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="233" y="132" text-anchor="middle" class="ice">节点 42 → 9</text>
+<rect x="305.5" y="109" width="105" height="36" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="358" y="132" text-anchor="middle" class="m ice">note → 42</text>
+<rect x="432" y="109" width="106" height="36" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="485" y="132" text-anchor="middle" class="gold">日志落盘</text>
+<rect x="562" y="109" width="106" height="36" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="615" y="132" text-anchor="middle" class="gold">提交落盘</text>
+<rect x="693" y="109" width="122" height="36" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="754" y="132" text-anchor="middle" class="">写回原位置</text>
+<path d="M28 98v-5h382v5" class="thin"/>
+<path d="M485 148v12H200v10M615 148v22" class="aux"/>
+<text x="200" y="190" text-anchor="middle" class="b rose">缺少有效提交  ·  丢弃未提交记录</text>
+<text x="615" y="190" text-anchor="middle" class="b gold">已提交但未写回  ·  重放新值</text>
+<path d="M26 210H814M26 300H814M222 223V286M420 223V286M618 223V286" class="thin"/>
+<text x="123" y="242" text-anchor="middle" class="b ice">A   原子性</text>
+<text x="123" y="273" text-anchor="middle" class="s">整组生效或整组撤销</text>
+<text x="321" y="242" text-anchor="middle" class="b ice">C   一致性</text>
+<text x="321" y="273" text-anchor="middle" class="s">守住目录与分配约束</text>
+<text x="519" y="242" text-anchor="middle" class="b ice">I   隔离性</text>
+<text x="519" y="273" text-anchor="middle" class="s">并发可见性遵守约定</text>
+<text x="717" y="242" text-anchor="middle" class="b ice">D   持久性</text>
+<text x="717" y="273" text-anchor="middle" class="s">已确认的提交可恢复</text>
+<text x="26" y="331" text-anchor="start" class="b ice">端到端核对</text>
+<text x="814" y="331" text-anchor="end" class="s">两跳链路校验都通过，文件仍可能出错。</text>
+<path d="M90 386H755" class="wire"/>
+<use xlink:href="#arrow" transform="translate(339 386) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(670 386) rotate(0)"/>
+<use xlink:href="#pulse" x="249" y="386"/>
+<use xlink:href="#pulse" x="584" y="386"/>
+<rect x="28" y="368" width="132" height="36" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="94" y="391" text-anchor="middle" class="m ice">01000001</text>
+<rect x="344.5" y="368" width="151" height="36" rx="6" fill="url(#steel)" stroke="#ff978c"/>
+<text x="420" y="391" text-anchor="middle" class="rose">最低位 1 → 0</text>
+<rect x="680" y="368" width="134" height="36" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="747" y="391" text-anchor="middle" class="m gold">01000000</text>
+<text x="94" y="359" text-anchor="middle" class="s">源端文件</text>
+<text x="420" y="359" text-anchor="middle" class="s rose">路由器内存翻转</text>
+<text x="747" y="359" text-anchor="middle" class="s">目标文件</text>
+<text x="250" y="375" text-anchor="middle" class="s">第一跳通过</text>
+<text x="581" y="375" text-anchor="middle" class="s">第二跳通过</text>
+<path d="M94 407v29h148M747 407v29H598" class="aux"/>
+<text x="420" y="442" text-anchor="middle" class="b gold">预期 65，实收 64  ·  拒绝交付，要求重传</text>
+
+</g>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc"><title id="title">从目录项走到文件正文</title><desc id="desc">沿文件名找到索引，再看分配方式如何影响寻道。</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#112334"/><stop offset=".5" stop-color="#0b1828"/><stop offset="1" stop-color="#070f1c"/></linearGradient>
+<linearGradient id="metal" x2=".2" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+<linearGradient id="beam" x2="1" y2="0"><stop stop-color="#4be8fa" stop-opacity="0"/><stop offset="1" stop-color="#8cf9ff"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#62f4ff" stop-opacity=".43"/><stop offset="1" stop-color="#5bdeff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".83" fill="#a3cae8" opacity=".17"/></pattern>
+<marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 4 0 8 2 4Z" fill="#81edf8"/></marker></defs>
+<rect width="840" height="480" fill="url(#sky)"/><rect width="840" height="480" fill="url(#grid)"/>
+<g font-family="Segoe UI, Microsoft YaHei UI, Microsoft YaHei, sans-serif" fill="#ebf6ff" text-anchor="middle">
+<text x="25" y="36" font-weight="700" font-size="18" fill="#8ceef8" text-anchor="start">OS  /  22</text>
+<text x="126" y="37" font-weight="700" font-size="23" fill="#ebf6ff" text-anchor="start">从目录项走到文件正文</text>
+<text x="814" y="35" font-weight="600" font-size="16" fill="#ffcd78" text-anchor="end">三种索引 · 两种放置策略</text>
+<path d="M24 55H816" fill="none" stroke="#34546e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24.5" y="77" width="121" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="85" y="102" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">目录  /  根</text>
+<path d="M147 96H691" fill="none" stroke="#8ceef8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="171" y="77" width="138" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="240" y="102" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">home · 8086</text>
+<rect x="348" y="77" width="138" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="417" y="102" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">cs162 · 732</text>
+<rect x="514" y="77" width="164" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="596" y="102" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">stuff.txt · 9909</text>
+<rect x="694" y="77" width="126" height="38" rx="8" fill="url(#metal)" stroke="#ffcd78" stroke-width="1.4"/>
+<text x="757" y="102" font-weight="500" font-size="16" fill="#ffcd78" text-anchor="middle">文件头</text>
+<circle cx="499" cy="96" r="24" fill="url(#halo)"/><rect x="466" y="94" width="32" height="4" fill="url(#beam)"/><circle cx="499" cy="96" r="4" fill="#b9f6ff"/>
+<rect x="23" y="133" width="794" height="80" rx="12" fill="#102237" stroke="#34546e" stroke-width="1.4"/>
+<rect x="23" y="224" width="794" height="80" rx="12" fill="#102237" stroke="#34546e" stroke-width="1.4"/>
+<rect x="23" y="315" width="794" height="80" rx="12" fill="#102237" stroke="#34546e" stroke-width="1.4"/>
+<text x="44" y="165" font-weight="700" font-size="20" fill="#ffcd78" text-anchor="start">FAT</text>
+<text x="44" y="192" font-weight="500" font-size="15" fill="#b6cfe1" text-anchor="start">沿簇号追链</text>
+<path d="M223 174H560" fill="none" stroke="#8ceef8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="159" y="155" width="88" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="203" y="180" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">31</text>
+<rect x="294" y="155" width="88" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="338" y="180" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">168</text>
+<rect x="429" y="155" width="88" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="473" y="180" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">305</text>
+<rect x="562" y="155" width="90" height="38" rx="8" fill="url(#metal)" stroke="#ffcd78" stroke-width="1.4"/>
+<text x="607" y="180" font-weight="500" font-size="16" fill="#ffcd78" text-anchor="middle">链尾</text>
+<text x="734" y="170" font-weight="500" font-size="16" fill="#b6cfe1" text-anchor="middle">逻辑簇 2</text>
+<text x="734" y="194" font-weight="500" font-size="16" fill="#ffcd78" text-anchor="middle">取簇 305</text>
+<text x="44" y="256" font-weight="700" font-size="20" fill="#ffcd78" text-anchor="start">Unix</text>
+<text x="44" y="283" font-weight="500" font-size="15" fill="#b6cfe1" text-anchor="start">二级间接</text>
+<path d="M220 264H667" fill="none" stroke="#8ceef8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="151.5" y="245" width="119" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="211" y="270" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">inode</text>
+<rect x="323.5" y="245" width="131" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="389" y="270" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">上表 [1]</text>
+<rect x="496" y="245" width="122" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="557" y="270" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">下表 [1]</text>
+<rect x="662" y="245" width="134" height="38" rx="8" fill="url(#metal)" stroke="#ffcd78" stroke-width="1.4"/>
+<text x="729" y="270" font-weight="500" font-size="16" fill="#ffcd78" text-anchor="middle">数据 2061</text>
+<circle cx="306" cy="264" r="24" fill="url(#halo)"/><rect x="273" y="262" width="32" height="4" fill="url(#beam)"/><circle cx="306" cy="264" r="4" fill="#b9f6ff"/>
+<text x="44" y="347" font-weight="700" font-size="20" fill="#ffcd78" text-anchor="start">NTFS</text>
+<text x="44" y="374" font-weight="500" font-size="15" fill="#b6cfe1" text-anchor="start">主文件表</text>
+<rect x="151" y="336" width="122" height="38" rx="8" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="212" y="361" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">MFT 记录</text>
+<path d="M275 355H306V339H345M306 355V374H345" fill="none" stroke="#8ceef8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="359" y="344" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="start">驻留    正文就在属性内</text>
+<text x="359" y="380" font-weight="500" font-size="16" fill="#b6cfe1" text-anchor="start">区间    逻辑 2000 → 卷簇 9000</text>
+<path d="M600 374H664" fill="none" stroke="#8ceef8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="670" y="355" width="132" height="38" rx="8" fill="url(#metal)" stroke="#ffcd78" stroke-width="1.4"/>
+<text x="736" y="380" font-weight="500" font-size="16" fill="#ffcd78" text-anchor="middle">2061 → 9061</text>
+<text x="28" y="444" font-weight="700" font-size="18" fill="#8ceef8" text-anchor="start">FFS 柱面组</text>
+<rect x="152" y="415" width="321" height="47" rx="9" fill="#0d2033" stroke="#34546e" stroke-width="1.4"/>
+<rect x="160" y="422" width="72" height="33" rx="5" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="196" y="445" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">目录</text>
+<rect x="237" y="422" width="72" height="33" rx="5" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="273" y="445" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">inode</text>
+<rect x="314" y="422" width="72" height="33" rx="5" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="350" y="445" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">数据</text>
+<rect x="391" y="422" width="72" height="33" rx="5" fill="url(#metal)" stroke="#34546e" stroke-width="1.4"/>
+<text x="427" y="445" font-weight="500" font-size="16" fill="#b6cfe1" text-anchor="middle">空闲</text>
+<rect x="486" y="415" width="321" height="47" rx="9" fill="#0d2033" stroke="#34546e" stroke-width="1.4"/>
+<rect x="494" y="422" width="72" height="33" rx="5" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="530" y="445" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">目录</text>
+<rect x="571" y="422" width="72" height="33" rx="5" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="607" y="445" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">inode</text>
+<rect x="648" y="422" width="72" height="33" rx="5" fill="url(#metal)" stroke="#8ceef8" stroke-width="1.4"/>
+<text x="684" y="445" font-weight="500" font-size="16" fill="#8ceef8" text-anchor="middle">数据</text>
+<rect x="725" y="422" width="72" height="33" rx="5" fill="url(#metal)" stroke="#34546e" stroke-width="1.4"/>
+<text x="761" y="445" font-weight="500" font-size="16" fill="#b6cfe1" text-anchor="middle">空闲</text>
+</g>
+</svg>

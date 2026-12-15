@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">同一份文件，三层存储机制</title>
+<desc id="desc">文件映射复用缓存页，RAID 5 用异或恢复一块缺失数据，ZFS 写完新叶和新索引后发布新根。</desc>
+<defs>
+ <linearGradient id="base" x2=".2" y2="1"><stop stop-color="#102436"/><stop offset=".5" stop-color="#0b1725"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="steel" x2=".18" y2="1"><stop stop-color="#24445e"/><stop offset="1" stop-color="#0f2031"/></linearGradient>
+ <linearGradient id="streak"><stop stop-color="#49d4fa" stop-opacity="0"/><stop offset="1" stop-color="#86f6ff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#64dbff" stop-opacity=".6"/><stop offset="1" stop-color="#52ccff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#6c9bbf" opacity=".2"/></pattern>
+ <style>
+ text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;fill:#edf6ff;font-size:16px}
+ .h{font-size:23px;font-weight:700}.b{font-weight:600;font-size:17px}.s{font-size:15px;fill:#b3c9dc}.m{font:600 16px Consolas,monospace}
+ .ice{fill:#88f0ff}.gold{fill:#ffcb78}.rose{fill:#ff978c}
+ .wire,.aux,.thin{fill:none;stroke:#76eaff;stroke-width:2}.aux{stroke:#ffc267;stroke-dasharray:5 5;stroke-width:1.7}.thin{stroke:#37516a;stroke-width:1}
+ </style>
+ <g id="pulse"><ellipse rx="22" ry="16" fill="url(#glow)"/><path d="M-31-2H0V2H-31Z" fill="url(#streak)"/><rect x="-6" y="-4" width="12" height="8" rx="2" fill="#d3ffff"/><path d="M-2-3V3" stroke="#2d6982"/></g>
+ <g id="arrow"><path d="M-6-4 4 0-6 4-4 0Z" fill="#90ebff"/></g>
+ 
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect y="57" width="840" height="375" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M26 20v18" stroke="#82edff" stroke-width="4"/>
+ <text class="h" x="41" y="37">同一份文件，三层存储机制</text>
+ <text x="813" y="35" text-anchor="end" class="s">缓存复用  /  磁盘容错  /  版本切换</text>
+<path d="M26 55H814" class="thin"/>
+<text x="26" y="84" text-anchor="start" class="b ice">缓存与 mmap</text>
+<text x="813" y="84" text-anchor="end" class="s">从文件头映射 · 页大小 4096 B</text>
+<path d="M26 223H814M418 241V458" class="thin"/>
+<path d="M157 125H694" class="wire"/>
+<use xlink:href="#arrow" transform="translate(229 125) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(454 125) rotate(0)"/>
+<use xlink:href="#arrow" transform="translate(679 125) rotate(0)"/>
+<rect x="27.5" y="108" width="161" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="108" y="130" text-anchor="middle" class="ice">访问 p[5000]</text>
+<rect x="235" y="108" width="154" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="312" y="130" text-anchor="middle" class="">页 1  +  偏移 904</text>
+<rect x="459" y="108" width="158" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="538" y="130" text-anchor="middle" class="">查询页表</text>
+<rect x="684" y="108" width="132" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="750" y="130" text-anchor="middle" class="ice">读取目标字节</text>
+<text x="650" y="113" text-anchor="middle" class="s ice">命中</text>
+<path d="M538 143V183H325V147" class="aux"/>
+<rect x="459.5" y="166" width="157" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="538" y="188" text-anchor="middle" class="gold">缺页时查缓存</text>
+<text x="397" y="173" text-anchor="middle" class="s gold">映射后重试</text>
+<path d="M619 183H683" class="wire"/>
+<use xlink:href="#arrow" transform="translate(679 183) rotate(0)"/>
+<rect x="684" y="166" width="132" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="750" y="188" text-anchor="middle" class="gold">从磁盘读入</text>
+<text x="651" y="171" text-anchor="middle" class="s">未命中</text>
+<text x="26" y="188" text-anchor="start" class="s">缓存已有页可直接建立映射</text>
+<text x="26" y="255" text-anchor="start" class="b ice">RAID 5 · 分散校验</text>
+<text x="71" y="286" text-anchor="middle" class="s">磁盘 0</text>
+<rect x="34" y="297.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="71" y="317" text-anchor="middle" class="m ice">D0</text>
+<rect x="34" y="333.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="71" y="353" text-anchor="middle" class="m ice">D3</text>
+<rect x="34" y="369.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="71" y="389" text-anchor="middle" class="m ice">D6</text>
+<text x="163" y="286" text-anchor="middle" class="s">磁盘 1</text>
+<rect x="126" y="297.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="163" y="317" text-anchor="middle" class="m ice">D1</text>
+<rect x="126" y="333.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="163" y="353" text-anchor="middle" class="m ice">D4</text>
+<rect x="126" y="369.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="163" y="389" text-anchor="middle" class="m gold">P2</text>
+<text x="255" y="286" text-anchor="middle" class="s">磁盘 2</text>
+<rect x="218" y="297.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="255" y="317" text-anchor="middle" class="m ice">D2</text>
+<rect x="218" y="333.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="255" y="353" text-anchor="middle" class="m gold">P1</text>
+<rect x="218" y="369.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="255" y="389" text-anchor="middle" class="m ice">D7</text>
+<text x="347" y="286" text-anchor="middle" class="s">磁盘 3</text>
+<rect x="310" y="297.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="347" y="317" text-anchor="middle" class="m gold">P0</text>
+<rect x="310" y="333.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="347" y="353" text-anchor="middle" class="m ice">D5</text>
+<rect x="310" y="369.5" width="74" height="29" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="347" y="389" text-anchor="middle" class="m ice">D8</text>
+<text x="209" y="424" text-anchor="middle" class="b gold">D1 = P0 ⊕ D0 ⊕ D2</text>
+<text x="209" y="455" text-anchor="middle" class="s">同一条带缺一块，利用其余三块重建。</text>
+<text x="443" y="255" text-anchor="start" class="b ice">ZFS · 写时复制</text>
+<path d="M498 298V342L604 388M498 342L480 388" class="thin"/>
+<path d="M731 298V342L604 388M731 342L754 388" class="wire"/>
+<rect x="449.5" y="281" width="97" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="498" y="303" text-anchor="middle" class="">旧根 R0</text>
+<rect x="675" y="281" width="112" height="34" rx="6" fill="url(#steel)" stroke="#ffc267"/>
+<text x="731" y="303" text-anchor="middle" class="gold">新根 R1</text>
+<rect x="458.5" y="325" width="79" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="498" y="347" text-anchor="middle" class="">索引 L0</text>
+<rect x="691" y="325" width="80" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="731" y="347" text-anchor="middle" class="ice">索引 L1</text>
+<rect x="443" y="371" width="74" height="34" rx="6" fill="url(#steel)" stroke="#557795"/>
+<text x="480" y="393" text-anchor="middle" class="">旧 B</text>
+<rect x="560" y="371" width="88" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="604" y="393" text-anchor="middle" class="ice">共享 A</text>
+<rect x="717" y="371" width="74" height="34" rx="6" fill="url(#steel)" stroke="#77def5"/>
+<text x="754" y="393" text-anchor="middle" class="ice">新 B</text>
+<path d="M548 298H670" class="aux"/>
+<text x="610" y="286" text-anchor="middle" class="s gold">最后发布</text>
+<text x="620" y="430" text-anchor="middle" class="s">先写新 B，再写指向它的新索引。</text>
+<text x="620" y="455" text-anchor="middle" class="s">新树完整落盘后，才发布新根。</text>
+
+</g>
+</svg>
