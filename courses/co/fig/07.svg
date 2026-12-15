@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">同一个整数的字节序、字段与数据布局</title>
+ <desc id="desc">按递增地址排列 0x12345678 的四个字节。掩码 0x1C 选中第 4 至 2 位，把字段由 5 改成 3 后，0xB6 变为 0xAE。重排成员后，示例结构体从 12 字节缩到 8 字节。通过 Names 指针调用接口，外部输入改为 Qin，名单中的独立副本仍为 Lin。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+  <pattern id="pad" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-2 2l4-4m-2 8 6-6M4 8l4-4" stroke="#6b8da7" stroke-width="1.4"/></pattern>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27 18v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="33" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">字节序决定谁住在低地址</text>
+  <path d="M434 18v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="446" y="33" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">只把第 4 至 2 位由 5 改成 3</text>
+  <path d="M416 20V244M26 256H814M416 270V461" stroke="#334e62" stroke-width="1" fill="none" />
+  <rect x="0" y="49" width="406" height="180" rx="0" fill="url(#grid)" stroke="none" />
+  <text x="29" y="70" font-size="20" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">0x12345678</text>
+  <text x="198" y="69" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">地址递增</text>
+  <path d="M272 63H391" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M272 63H391" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(391 63) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <!-- Little endian at the top. Colors are tied to weights, not physical addresses. -->
+  <text x="127" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0x1000</text>
+  <rect x="93" y="115" width="67" height="37" rx="5" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="126.5" y="140" font-size="21" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">78</text>
+  <rect x="93" y="171" width="67" height="37" rx="5" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="126.5" y="196" font-size="21" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">12</text>
+  <text x="204" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0x1001</text>
+  <rect x="170" y="115" width="67" height="37" rx="5" fill="url(#metal)" stroke="#9bedc5" />
+  <text x="203.5" y="140" font-size="21" font-weight="600" fill="#9bedc5" text-anchor="middle" class="code">56</text>
+  <rect x="170" y="171" width="67" height="37" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="203.5" y="196" font-size="21" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">34</text>
+  <text x="281" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0x1002</text>
+  <rect x="247" y="115" width="67" height="37" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="280.5" y="140" font-size="21" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">34</text>
+  <rect x="247" y="171" width="67" height="37" rx="5" fill="url(#metal)" stroke="#9bedc5" />
+  <text x="280.5" y="196" font-size="21" font-weight="600" fill="#9bedc5" text-anchor="middle" class="code">56</text>
+  <text x="358" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0x1003</text>
+  <rect x="324" y="115" width="67" height="37" rx="5" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="357.5" y="140" font-size="21" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">12</text>
+  <rect x="324" y="171" width="67" height="37" rx="5" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="357.5" y="196" font-size="21" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">78</text>
+  <text x="28" y="139" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="start">小端</text>
+  <text x="28" y="195" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="start">大端</text>
+  <text x="28" y="238" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">最低地址读一个字节，小端得 78，大端得 12。</text>
+  <!-- Show the low octet of unsigned words. The mask keeps only bits 4, 3, 2. -->
+  <text x="526" y="62" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">7</text>
+  <text x="555" y="62" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">6</text>
+  <text x="584" y="62" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">5</text>
+  <text x="613" y="62" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">4</text>
+  <rect x="600" y="68" width="26" height="133" rx="2" fill="#ffc46c" stroke="none" fill-opacity=".075"/>
+  <text x="642" y="62" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">3</text>
+  <rect x="629" y="68" width="26" height="133" rx="2" fill="#ffc46c" stroke="none" fill-opacity=".075"/>
+  <text x="671" y="62" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">2</text>
+  <rect x="658" y="68" width="26" height="133" rx="2" fill="#ffc46c" stroke="none" fill-opacity=".075"/>
+  <text x="700" y="62" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <text x="729" y="62" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <text x="437" y="91" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="start" class="code">x</text>
+  <rect x="514" y="72" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="526" y="91" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="543" y="72" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="555" y="91" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <rect x="572" y="72" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="584" y="91" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="601" y="72" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="613" y="91" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="630" y="72" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="642" y="91" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">0</text>
+  <rect x="659" y="72" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="671" y="91" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="688" y="72" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="700" y="91" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="717" y="72" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="729" y="91" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <text x="811" y="91" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="end" class="code">0xB6</text>
+  <text x="437" y="125" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="start" class="code">m</text>
+  <rect x="514" y="106" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="526" y="125" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <rect x="543" y="106" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="555" y="125" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <rect x="572" y="106" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="584" y="125" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <rect x="601" y="106" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="613" y="125" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="630" y="106" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="642" y="125" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="659" y="106" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="671" y="125" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="688" y="106" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="700" y="125" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <rect x="717" y="106" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="729" y="125" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <text x="811" y="125" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="end" class="code">0x1C</text>
+  <text x="437" y="159" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="start" class="code">x &amp; ~m</text>
+  <rect x="514" y="140" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="526" y="159" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="543" y="140" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="555" y="159" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <rect x="572" y="140" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="584" y="159" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="601" y="140" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="613" y="159" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">0</text>
+  <rect x="630" y="140" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="642" y="159" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">0</text>
+  <rect x="659" y="140" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".16"/>
+  <text x="671" y="159" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">0</text>
+  <rect x="688" y="140" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="700" y="159" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="717" y="140" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="729" y="159" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <text x="811" y="159" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="end" class="code">0xA2</text>
+  <text x="437" y="193" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="start">写入 3</text>
+  <rect x="514" y="174" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="526" y="193" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="543" y="174" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="555" y="193" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <rect x="572" y="174" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="584" y="193" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="601" y="174" width="24" height="26" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity=".16"/>
+  <text x="613" y="193" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="630" y="174" width="24" height="26" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity=".16"/>
+  <text x="642" y="193" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="659" y="174" width="24" height="26" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity=".16"/>
+  <text x="671" y="193" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="688" y="174" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="700" y="193" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="717" y="174" width="24" height="26" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="729" y="193" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <text x="811" y="193" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">0xAE</text>
+  <text x="436" y="234" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">(x &amp; ~m) | (3u &lt;&lt; 2) = 0xAE</text>
+  <path d="M27 275v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="290" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">结构体重排能省多少空间？</text>
+  <path d="M434 275v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="446" y="290" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">不透明指针把布局留在模块内</text>
+  <rect x="30" y="309" width="20" height="16" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <text x="58" y="322" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">填充</text>
+  <text x="394" y="322" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="end">示例中 int 占 4 B，按 4 B 对齐</text>
+  <!-- Each grid cell spans one byte, including trailing padding. Members: char a, int b, char c. -->
+  <text x="72" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <text x="95" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <text x="118" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">2</text>
+  <text x="141" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">3</text>
+  <text x="164" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">4</text>
+  <text x="187" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">5</text>
+  <text x="210" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">6</text>
+  <text x="233" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">7</text>
+  <text x="256" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">8</text>
+  <text x="279" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">9</text>
+  <text x="302" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">10</text>
+  <text x="325" y="346" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">11</text>
+  <text x="36" y="378" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">A</text>
+  <rect x="61" y="356" width="21" height="30" rx="2" fill="url(#metal)" stroke="#86e8fb" />
+  <rect x="84" y="356" width="21" height="30" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <rect x="107" y="356" width="21" height="30" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <rect x="130" y="356" width="21" height="30" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <rect x="245" y="356" width="21" height="30" rx="2" fill="url(#metal)" stroke="#ffc46c" />
+  <rect x="268" y="356" width="21" height="30" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <rect x="291" y="356" width="21" height="30" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <rect x="314" y="356" width="21" height="30" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <rect x="153" y="356" width="90" height="30" rx="3" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="198" y="377" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">int b</text>
+  <text x="72" y="377" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">a</text>
+  <text x="256" y="377" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">c</text>
+  <text x="393" y="377" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="end" class="code">12 B</text>
+  <text x="36" y="425" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">B</text>
+  <rect x="153" y="403" width="21" height="30" rx="2" fill="url(#metal)" stroke="#86e8fb" />
+  <rect x="176" y="403" width="21" height="30" rx="2" fill="url(#metal)" stroke="#ffc46c" />
+  <rect x="199" y="403" width="21" height="30" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <rect x="222" y="403" width="21" height="30" rx="2" fill="url(#pad)" stroke="#5685a1" />
+  <rect x="61" y="403" width="90" height="30" rx="3" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="106" y="424" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">int b</text>
+  <text x="164" y="424" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">a</text>
+  <text x="187" y="424" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">c</text>
+  <text x="393" y="424" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="end" class="code">8 B</text>
+  <text x="28" y="461" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">a 和 c 各占 1 B，数组步长包含末尾填充。</text>
+  <!-- The caller never follows private fields. The list owns a separate copy of the string. -->
+  <text x="437" y="322" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="start" class="code">typedef struct Names Names;</text>
+  <path d="M606 334v107" stroke="#5685a1" stroke-width="1.15" fill="none" stroke-dasharray="4 5"/>
+  <text x="513" y="350" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle">调用方</text>
+  <text x="713" y="350" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle">模块内部</text>
+  <rect x="438" y="361" width="148" height="34" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="512" y="384" font-size="17" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">Names *list</text>
+  <path d="M587 378H626" stroke="#91b8fd" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M587 378H626" stroke="#91b8fd" stroke-width="1.5" fill="none" />
+  <path transform="translate(626 378) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#91b8fd"/>
+  <rect x="630" y="361" width="69" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="665" y="384" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">head</text>
+  <path d="M700 378H735" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M700 378H735" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(735 378) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="739" y="361" width="72" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="775" y="384" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">Node</text>
+  <path d="M775 396v12" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(775 410) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="513" y="428" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">input[0] = 'Q'</text>
+  <text x="631" y="428" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">独立副本</text>
+  <text x="774" y="428" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">"Lin"</text>
+  <text x="435" y="460" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">原件变成 Qin，名单里保存的仍然是 Lin。</text>
+ </g>
+</svg>

@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">从一行加法认识计算机体系结构的六个思想</title>
+ <desc id="desc">把 a = b + c 编成 RISC-V 加法，寄存器 x11 中的 19 加 x12 中的 23，结果 42 写入 x10。晶体管数量增长遇到散热限制。局部性让一块数据供多次访问。三条指令在三级流水线上五拍做完。四核把一百秒任务缩短到四十秒。三个独立单元投票可容忍一个结果出错。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0" y="43" width="840" height="110" rx="0" fill="url(#grid)" stroke="none" />
+  <path d="M27 18v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="33" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">抽象层次　从一行 C 到一次写回</text>
+  <text x="812" y="32" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="end">RISC-V  ·  32 位整数加法</text>
+  <!-- The 32 bars from left to right encode 0x00C58533. Source values live in the registers. -->
+  <rect x="28" y="51" width="151" height="35" rx="6" fill="url(#metal)" stroke="#5685a1" />
+  <text x="103" y="74" font-size="18" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">a = b + c;</text>
+  <path d="M46 86v25h17" stroke="#86e8fb" stroke-width="1.6" fill="none" />
+  <path transform="translate(63 111) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="67" y="94" width="182" height="35" rx="6" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="158" y="117" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">add x10,x11,x12</text>
+  <path d="M250 111H279" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M250 111H279" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(279 111) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="408" y="66" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="middle">指令编码</text>
+  <rect x="283" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="290.4" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="297.8" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="305.2" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="312.6" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="320" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="327.4" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="337.8" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.23"/>
+  <rect x="345.2" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.98"/>
+  <rect x="352.6" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.98"/>
+  <rect x="360" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.23"/>
+  <rect x="367.4" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.23"/>
+  <rect x="377.8" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.23"/>
+  <rect x="385.2" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.98"/>
+  <rect x="392.6" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.23"/>
+  <rect x="400" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.98"/>
+  <rect x="407.4" y="78" width="5.1" height="19" rx="1.2" fill="#91b8fd" stroke="none" opacity="0.98"/>
+  <rect x="417.8" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="425.20000000000005" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="432.6" y="78" width="5.1" height="19" rx="1.2" fill="#b6cbe0" stroke="none" opacity="0.23"/>
+  <rect x="443" y="78" width="5.1" height="19" rx="1.2" fill="#ffc46c" stroke="none" opacity="0.23"/>
+  <rect x="450.4" y="78" width="5.1" height="19" rx="1.2" fill="#ffc46c" stroke="none" opacity="0.98"/>
+  <rect x="457.8" y="78" width="5.1" height="19" rx="1.2" fill="#ffc46c" stroke="none" opacity="0.23"/>
+  <rect x="465.20000000000005" y="78" width="5.1" height="19" rx="1.2" fill="#ffc46c" stroke="none" opacity="0.98"/>
+  <rect x="472.6" y="78" width="5.1" height="19" rx="1.2" fill="#ffc46c" stroke="none" opacity="0.23"/>
+  <rect x="483" y="78" width="5.1" height="19" rx="1.2" fill="#86e8fb" stroke="none" opacity="0.23"/>
+  <rect x="490.4" y="78" width="5.1" height="19" rx="1.2" fill="#86e8fb" stroke="none" opacity="0.98"/>
+  <rect x="497.8" y="78" width="5.1" height="19" rx="1.2" fill="#86e8fb" stroke="none" opacity="0.98"/>
+  <rect x="505.20000000000005" y="78" width="5.1" height="19" rx="1.2" fill="#86e8fb" stroke="none" opacity="0.23"/>
+  <rect x="512.6" y="78" width="5.1" height="19" rx="1.2" fill="#86e8fb" stroke="none" opacity="0.23"/>
+  <rect x="520" y="78" width="5.1" height="19" rx="1.2" fill="#86e8fb" stroke="none" opacity="0.98"/>
+  <rect x="527.4" y="78" width="5.1" height="19" rx="1.2" fill="#86e8fb" stroke="none" opacity="0.98"/>
+  <text x="407" y="122" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0x00C58533</text>
+  <path d="M539 88h14v6h11" stroke="#86e8fb" stroke-width="1.4" fill="none" />
+  <path transform="translate(564 94) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="567" y="50" width="76" height="33" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <rect x="567" y="105" width="76" height="33" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="605" y="72" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">x11 19</text>
+  <text x="605" y="127" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">x12 23</text>
+  <path d="M643 66H665M643 122H665" stroke="#91b8fd" stroke-width="1.65" fill="none" />
+  <path d="M665 49l41 20v50l-41 20v-31l11-14-11-14Z" stroke="#86e8fb" stroke-width="1.65" fill="url(#metal)" />
+  <path d="M682 94h17m-8.5-8.5v17" stroke="#86e8fb" stroke-width="2.4" fill="none" />
+  <path d="M707 94H735" stroke="#ffc46c" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M707 94H735" stroke="#ffc46c" stroke-width="1.5" fill="none" />
+  <path transform="translate(735 94) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <rect x="738" y="76" width="74" height="36" rx="5" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="775" y="100" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">x10 42</text>
+  <path d="M26 153H814M26 321H814M281 168V307M550 168V307M550 336V460" stroke="#334e62" stroke-width="1" fill="none" />
+  <path d="M27 169v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="184" font-size="18" font-weight="650" fill="#e7f3ff" text-anchor="start">摩尔定律与功耗墙</text>
+  <!-- An illustrative progression in device count, with a fixed thermal envelope. -->
+  <rect x="32" y="204" width="38" height="38" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <path d="M39 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M47 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M55 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M63 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <rect x="37" y="210" width="27" height="26" rx="1" fill="#5092ad" stroke="#86e8fb" />
+  <text x="51" y="265" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">1×</text>
+  <rect x="84" y="204" width="38" height="38" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <path d="M91 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M99 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M107 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M115 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <rect x="89" y="210" width="13" height="26" rx="1" fill="#5092ad" stroke="#86e8fb" />
+  <rect x="103" y="210" width="13" height="26" rx="1" fill="#5092ad" stroke="#86e8fb" />
+  <text x="103" y="265" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">2×</text>
+  <rect x="136" y="204" width="38" height="38" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <path d="M143 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M151 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M159 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <path d="M167 200v4m0 38v4" stroke="#5685a1" stroke-width="1.5" fill="none" />
+  <rect x="141" y="210" width="6" height="26" rx="1" fill="#5092ad" stroke="#86e8fb" />
+  <rect x="148" y="210" width="6" height="26" rx="1" fill="#5092ad" stroke="#86e8fb" />
+  <rect x="155" y="210" width="6" height="26" rx="1" fill="#5092ad" stroke="#86e8fb" />
+  <rect x="162" y="210" width="6" height="26" rx="1" fill="#5092ad" stroke="#86e8fb" />
+  <text x="155" y="265" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">4×</text>
+  <path d="M180 237h7l7-17 6 9 9-18h21" stroke="#ffc46c" stroke-width="2" fill="none" />
+  <path d="M178 211H260" stroke="#ff8994" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/>
+  <path d="M232 235q-5-5 0-10t0-10" stroke="#ff8994" stroke-width="1.6" fill="none" />
+  <path d="M242 235q-5-5 0-10t0-10" stroke="#ff8994" stroke-width="1.6" fill="none" />
+  <path d="M252 235q-5-5 0-10t0-10" stroke="#ff8994" stroke-width="1.6" fill="none" />
+  <text x="222" y="264" font-size="15" font-weight="400" fill="#ffc46c" text-anchor="middle">散热限额</text>
+  <text x="150" y="299" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">晶体管增多，频率难以同步翻倍</text>
+  <path d="M301 169v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="313" y="184" font-size="18" font-weight="650" fill="#e7f3ff" text-anchor="start">局部性与缓存</text>
+  <text x="412" y="217" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">sum += a[i]</text>
+  <path d="M354 224q-24 0-24-15t24-14" stroke="#ffc46c" stroke-width="1.4" fill="none" />
+  <path transform="translate(354 195) rotate(0) scale(0.85)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <rect x="302" y="232" width="11.4" height="19" rx="2" fill="#ffc46c" stroke="#ffc46c" />
+  <rect x="316.1" y="232" width="11.4" height="19" rx="2" fill="#86e8fb" stroke="#86e8fb" />
+  <rect x="330.2" y="232" width="11.4" height="19" rx="2" fill="#86e8fb" stroke="#86e8fb" />
+  <rect x="344.3" y="232" width="11.4" height="19" rx="2" fill="#86e8fb" stroke="#86e8fb" />
+  <rect x="358.4" y="232" width="11.4" height="19" rx="2" fill="#86e8fb" stroke="#86e8fb" />
+  <rect x="372.5" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="386.6" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="400.7" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="414.8" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="428.9" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="443" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="457.1" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="471.2" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="485.29999999999995" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="499.4" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <rect x="513.5" y="232" width="11.4" height="19" rx="2" fill="#264863" stroke="#86e8fb" />
+  <path d="M302 256v5h223v-5" stroke="#5685a1" stroke-width="1.1" fill="none" />
+  <text x="413" y="280" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">64 B 一块，含 16 个整数</text>
+  <text x="413" y="302" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">复用累计和，顺读相邻项</text>
+  <path d="M571 169v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="583" y="184" font-size="18" font-weight="650" fill="#e7f3ff" text-anchor="start">指令并行</text>
+  <text x="813" y="183" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="end">三级流水线</text>
+  <text x="624" y="209" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <path d="M604 214v63" stroke="#264155" stroke-width="1" fill="none" />
+  <text x="665" y="209" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">2</text>
+  <path d="M645 214v63" stroke="#264155" stroke-width="1" fill="none" />
+  <text x="706" y="209" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">3</text>
+  <path d="M686 214v63" stroke="#264155" stroke-width="1" fill="none" />
+  <text x="747" y="209" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">4</text>
+  <path d="M727 214v63" stroke="#264155" stroke-width="1" fill="none" />
+  <text x="788" y="209" font-size="14" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">5</text>
+  <path d="M768 214v63" stroke="#264155" stroke-width="1" fill="none" />
+  <text x="584" y="230" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">甲</text>
+  <rect x="606" y="215" width="37" height="19" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity=".15"/>
+  <text x="624.5" y="229.5" font-size="14" font-weight="600" fill="#91b8fd" text-anchor="middle">取</text>
+  <rect x="647" y="215" width="37" height="19" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity=".15"/>
+  <text x="665.5" y="229.5" font-size="14" font-weight="600" fill="#86e8fb" text-anchor="middle">译</text>
+  <rect x="688" y="215" width="37" height="19" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".15"/>
+  <text x="706.5" y="229.5" font-size="14" font-weight="600" fill="#ffc46c" text-anchor="middle">算</text>
+  <text x="584" y="252" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">乙</text>
+  <rect x="647" y="237" width="37" height="19" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity=".15"/>
+  <text x="665.5" y="251.5" font-size="14" font-weight="600" fill="#91b8fd" text-anchor="middle">取</text>
+  <rect x="688" y="237" width="37" height="19" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity=".15"/>
+  <text x="706.5" y="251.5" font-size="14" font-weight="600" fill="#86e8fb" text-anchor="middle">译</text>
+  <rect x="729" y="237" width="37" height="19" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".15"/>
+  <text x="747.5" y="251.5" font-size="14" font-weight="600" fill="#ffc46c" text-anchor="middle">算</text>
+  <text x="584" y="274" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">丙</text>
+  <rect x="688" y="259" width="37" height="19" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity=".15"/>
+  <text x="706.5" y="273.5" font-size="14" font-weight="600" fill="#91b8fd" text-anchor="middle">取</text>
+  <rect x="729" y="259" width="37" height="19" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity=".15"/>
+  <text x="747.5" y="273.5" font-size="14" font-weight="600" fill="#86e8fb" text-anchor="middle">译</text>
+  <rect x="770" y="259" width="37" height="19" rx="3" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".15"/>
+  <text x="788.5" y="273.5" font-size="14" font-weight="600" fill="#ffc46c" text-anchor="middle">算</text>
+  <text x="689" y="302" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">三条共 5 拍，单条仍需 3 拍</text>
+  <path d="M27 339v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="354" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">性能衡量　四核能快多少？</text>
+  <rect x="347" y="342" width="11" height="11" rx="2" fill="#ffc46c" stroke="none" />
+  <text x="365" y="353" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">串行</text>
+  <rect x="427" y="342" width="11" height="11" rx="2" fill="#86e8fb" stroke="none" />
+  <text x="445" y="353" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">可并行</text>
+  <text x="29" y="387" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">单核</text>
+  <rect x="79" y="370" width="73" height="23" rx="3" fill="#ffc46c" stroke="none" />
+  <rect x="152" y="370" width="292" height="23" rx="3" fill="#86e8fb" stroke="none" />
+  <text x="115.5" y="387" font-size="16" font-weight="600" fill="#091523" text-anchor="middle" class="code">20</text>
+  <text x="298" y="387" font-size="16" font-weight="600" fill="#091523" text-anchor="middle" class="code">80</text>
+  <text x="455" y="387" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="start" class="code">100 s</text>
+  <text x="29" y="421" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">四核</text>
+  <rect x="79" y="404" width="73" height="23" rx="3" fill="#ffc46c" stroke="none" />
+  <rect x="152" y="404" width="73" height="23" rx="3" fill="#86e8fb" stroke="none" />
+  <text x="115.5" y="421" font-size="16" font-weight="600" fill="#091523" text-anchor="middle" class="code">20</text>
+  <text x="188.5" y="421" font-size="16" font-weight="600" fill="#091523" text-anchor="middle" class="code">20</text>
+  <text x="236" y="421" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="start" class="code">40 s</text>
+  <path d="M228 416H442" stroke="#5685a1" stroke-width="1" fill="none" stroke-dasharray="3 5"/>
+  <text x="455" y="422" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">2.5×</text>
+  <text x="28" y="455" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">串行部分仍要 20 秒，固定任务的加速上限为 5 倍。</text>
+  <path d="M571 339v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="583" y="354" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">冗余与多数表决</text>
+  <rect x="575" y="366" width="48" height="23" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="599" y="383" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">42</text>
+  <path d="M623 378H639L666 393" stroke="#86e8fb" stroke-width="1.45" fill="none" />
+  <rect x="575" y="395" width="48" height="23" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="599" y="412" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">42</text>
+  <path d="M623 407H639L666 407" stroke="#86e8fb" stroke-width="1.45" fill="none" />
+  <rect x="575" y="424" width="48" height="23" rx="4" fill="url(#metal)" stroke="#ff8994" />
+  <text x="599" y="441" font-size="17" font-weight="600" fill="#ff8994" text-anchor="middle" class="code">41</text>
+  <path d="M623 436H639L666 421" stroke="#ff8994" stroke-width="1.45" fill="none" />
+  <path d="M665 381h39l15 26-15 26h-39Z" stroke="#91b8fd" stroke-width="1.4" fill="url(#metal)" />
+  <text x="689" y="413" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle">多数</text>
+  <path d="M719 407H755" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M719 407H755" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(755 407) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="758" y="389" width="52" height="36" rx="6" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="784" y="414" font-size="21" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">42</text>
+  <text x="644" y="457" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">容忍一路算错</text>
+ </g>
+</svg>

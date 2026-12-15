@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">栈帧、堆块与扩容后的指针</title>
+ <desc id="desc">从高到低依次示意栈、堆、静态区和代码。调用时栈顶从 0x8000 下移到 0x7FE0 和 0x7FD0。128 字节堆上先分配三块，再释放中间和右侧小块，合并得到 112 字节。realloc 请求正尺寸失败时保留原块，成功时用新基址和原下标重建内部地址。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+  <pattern id="head" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-2 2l4-4m-2 8 6-6M4 8l4-4" stroke="#ffc46c" stroke-width="1.5"/></pattern>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27 18v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="33" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">进程地址空间示意</text>
+  <rect x="0" y="46" width="267" height="420" rx="0" fill="url(#grid)" stroke="none" />
+  <path d="M267 20V460M290 245H814" stroke="#334e62" stroke-width="1" fill="none" />
+  <path d="M36 442V59" stroke="#5685a1" stroke-width="1.6" fill="none" />
+  <path transform="translate(36 56) rotate(270) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#b6cbe0"/>
+  <text x="49" y="62" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">高地址</text>
+  <text x="49" y="459" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">低地址</text>
+  <!-- A stack growing downwards is one example. Only the two nested frames are drawn to relative scale. -->
+  <rect x="53" y="78" width="194" height="34" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="150" y="101" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle">主函数栈帧</text>
+  <rect x="53" y="112" width="194" height="72" rx="2" fill="#91b8fd" stroke="#91b8fd" fill-opacity=".13"/>
+  <rect x="53" y="184" width="194" height="36" rx="2" fill="#86e8fb" stroke="#86e8fb" fill-opacity=".13"/>
+  <text x="196" y="132" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0x8000</text>
+  <text x="196" y="176" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0x7FE0</text>
+  <text x="196" y="213" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0x7FD0</text>
+  <text x="104" y="152" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle">读取 32 B</text>
+  <text x="104" y="207" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle">转换 16 B</text>
+  <path d="M51 112H41m10 72H41m10 36H41" stroke="#91b8fd" stroke-width="1.35" fill="none" />
+  <path d="M76 228v30" stroke="#91b8fd" stroke-width="1.5" fill="none" />
+  <path transform="translate(76 258) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#91b8fd"/>
+  <text x="89" y="249" font-size="15" font-weight="400" fill="#91b8fd" text-anchor="start">入栈</text>
+  <path d="M228 259V228" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(228 228) rotate(270) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="183" y="249" font-size="15" font-weight="400" fill="#86e8fb" text-anchor="start">返回</text>
+  <rect x="53" y="278" width="194" height="48" rx="5" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="64" y="308" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="start">堆</text>
+  <text x="236" y="308" font-size="15" font-weight="400" fill="#e7f3ff" text-anchor="end">显式释放</text>
+  <rect x="53" y="332" width="194" height="48" rx="5" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="64" y="362" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="start">静态区</text>
+  <text x="236" y="362" font-size="15" font-weight="400" fill="#e7f3ff" text-anchor="end">跨调用保留</text>
+  <rect x="53" y="386" width="194" height="48" rx="5" fill="url(#metal)" stroke="#b6cbe0" />
+  <text x="64" y="416" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="start">代码区</text>
+  <text x="236" y="416" font-size="15" font-weight="400" fill="#e7f3ff" text-anchor="end">指令</text>
+  <path d="M291 18v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="303" y="33" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">128 B 的堆怎样分块和合并？</text>
+  <rect x="681" y="18" width="21" height="16" rx="2" fill="url(#head)" stroke="#ffc46c" />
+  <text x="710" y="32" font-size="15" font-weight="400" fill="#ffc46c" text-anchor="start">块头 8 B</text>
+  <!-- Each byte occupies 3.25 drawing units. Headers are part of the total block lengths. -->
+  <text x="395" y="65" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <path d="M395 70V197" stroke="#334e62" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+  <text x="447" y="65" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">16</text>
+  <path d="M447 70V197" stroke="#334e62" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+  <text x="551" y="65" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">48</text>
+  <path d="M551 70V197" stroke="#334e62" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+  <text x="603" y="65" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">64</text>
+  <path d="M603 70V197" stroke="#334e62" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+  <text x="811" y="65" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="end" class="code">128</text>
+  <path d="M811 70V197" stroke="#334e62" stroke-width="1" fill="none" stroke-dasharray="3 4"/>
+  <text x="292" y="97" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">申请三块</text>
+  <rect x="396" y="76" width="50" height="32" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity="0.23"/>
+  <rect x="396" y="77" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M421 78v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="434" y="98" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle">A</text>
+  <rect x="448" y="76" width="102" height="32" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity="0.23"/>
+  <rect x="448" y="77" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M473 78v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="512" y="98" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle">B</text>
+  <rect x="552" y="76" width="50" height="32" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity="0.23"/>
+  <rect x="552" y="77" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M577 78v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="590" y="98" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle">C</text>
+  <rect x="604" y="76" width="206" height="32" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity="0.07"/>
+  <rect x="604" y="77" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M629 78v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="720" y="98" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle">空闲 64 B</text>
+  <text x="292" y="141" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">释放 B</text>
+  <rect x="396" y="120" width="50" height="32" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity="0.23"/>
+  <rect x="396" y="121" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M421 122v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="434" y="142" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle">A</text>
+  <rect x="448" y="120" width="102" height="32" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity="0.07"/>
+  <rect x="448" y="121" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M473 122v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="512" y="142" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle">空闲</text>
+  <rect x="552" y="120" width="50" height="32" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity="0.23"/>
+  <rect x="552" y="121" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M577 122v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="590" y="142" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle">C</text>
+  <rect x="604" y="120" width="206" height="32" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity="0.07"/>
+  <rect x="604" y="121" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M629 122v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="720" y="142" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle">空闲 64 B</text>
+  <text x="292" y="185" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">再释放 C</text>
+  <rect x="396" y="164" width="50" height="32" rx="3" fill="#91b8fd" stroke="#91b8fd" fill-opacity="0.23"/>
+  <rect x="396" y="165" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M421 166v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="434" y="186" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle">A</text>
+  <rect x="448" y="164" width="362" height="32" rx="3" fill="#86e8fb" stroke="#86e8fb" fill-opacity="0.07"/>
+  <rect x="448" y="165" width="24" height="30" rx="2" fill="url(#head)" stroke="none" />
+  <path d="M473 166v28" stroke="#ffc46c" stroke-width="1" fill="none" />
+  <text x="642" y="186" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle">合并后空闲 112 B</text>
+  <text x="292" y="226" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">A、B、C 分别申请 8、24、8 B。计入块头后占 16、32、16 B。</text>
+  <path d="M291 261v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="303" y="276" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">realloc 扩容后，能沿旧地址找第三项吗？</text>
+  <text x="295" y="308" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">q = realloc(a, 8 * sizeof *a);</text>
+  <text x="807" y="307" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="end">每格 4 B，格内为下标</text>
+  <text x="292" y="340" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="start">原表</text>
+  <text x="405" y="340" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0x2000</text>
+  <path d="M443 334H467" stroke="#91b8fd" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M443 334H467" stroke="#91b8fd" stroke-width="1.5" fill="none" />
+  <path transform="translate(467 334) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#91b8fd"/>
+  <rect x="472" y="321" width="24" height="26" rx="3" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="484" y="339" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">0</text>
+  <rect x="498" y="321" width="24" height="26" rx="3" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="510" y="339" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">1</text>
+  <rect x="524" y="321" width="24" height="26" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="536" y="339" font-size="15" font-weight="600" fill="#091523" text-anchor="middle" class="code">2</text>
+  <rect x="550" y="321" width="24" height="26" rx="3" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="562" y="339" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">3</text>
+  <text x="809" y="340" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="end" class="code">0x2008</text>
+  <path d="M684 334h43" stroke="#91b8fd" stroke-width="1.2" fill="none" />
+  <path transform="translate(727 334) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#91b8fd"/>
+  <text x="292" y="380" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="start">失败</text>
+  <text x="405" y="380" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0x2000</text>
+  <path d="M443 374H467" stroke="#ffc46c" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M443 374H467" stroke="#ffc46c" stroke-width="1.5" fill="none" />
+  <path transform="translate(467 374) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <rect x="472" y="361" width="24" height="26" rx="3" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="484" y="379" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">0</text>
+  <rect x="498" y="361" width="24" height="26" rx="3" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="510" y="379" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="524" y="361" width="24" height="26" rx="3" fill="#ffc46c" stroke="#ffc46c" />
+  <text x="536" y="379" font-size="15" font-weight="600" fill="#091523" text-anchor="middle" class="code">2</text>
+  <rect x="550" y="361" width="24" height="26" rx="3" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="562" y="379" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">3</text>
+  <text x="619" y="379" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">q = NULL</text>
+  <text x="809" y="380" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="end" class="code">0x2008</text>
+  <path d="M684 374h43" stroke="#ffc46c" stroke-width="1.2" fill="none" />
+  <path transform="translate(727 374) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <text x="292" y="420" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="start">成功搬迁</text>
+  <text x="405" y="420" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0x5000</text>
+  <path d="M443 414H467" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M443 414H467" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(467 414) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="472" y="401" width="24" height="26" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="484" y="419" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="498" y="401" width="24" height="26" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="510" y="419" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="524" y="401" width="24" height="26" rx="3" fill="#86e8fb" stroke="#86e8fb" />
+  <text x="536" y="419" font-size="15" font-weight="600" fill="#091523" text-anchor="middle" class="code">2</text>
+  <rect x="550" y="401" width="24" height="26" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="562" y="419" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">3</text>
+  <rect x="576" y="401" width="24" height="26" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="588" y="419" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">4</text>
+  <rect x="602" y="401" width="24" height="26" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="614" y="419" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">5</text>
+  <rect x="628" y="401" width="24" height="26" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="640" y="419" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">6</text>
+  <rect x="654" y="401" width="24" height="26" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="666" y="419" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">7</text>
+  <text x="809" y="420" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">0x5008</text>
+  <path d="M684 414h43" stroke="#86e8fb" stroke-width="1.2" fill="none" />
+  <path transform="translate(727 414) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="291" y="457" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">成功后用新基址加下标 2 重建指针。旧指针即使数值相同也已失效。</text>
+ </g>
+</svg>

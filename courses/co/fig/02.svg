@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">从 32 位字符组到八位补码钟面</title>
+ <desc id="desc">从高到低把 0x41424344 分成四个字节，每四位对应一个十六进制数字。高位在左，按 ASCII 得到 A、B、C、D。八位加法在 127 加一处发生有符号溢出，在 255 加一处无符号回绕。同样的 0xD6，零扩展保留无符号数 214，符号扩展保留补码值 −42。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27 17v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="32" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">32 位怎样切成四个字符？</text>
+  <text x="812" y="31" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="end">高位在左，每 4 位对应一个十六进制数字</text>
+  <rect x="0" y="46" width="840" height="118" rx="0" fill="url(#grid)" stroke="none" />
+  <text x="27" y="71" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">二进制</text>
+  <text x="27" y="119" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">十六进制</text>
+  <text x="27" y="153" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">ASCII</text>
+  <!-- Read the numeric word from most significant byte to least significant byte. No memory byte order is assumed. -->
+  <rect x="113" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="121.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="132" y="49" width="17.6" height="29" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="140.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="151" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="159.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="170" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="178.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="195" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="203.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="214" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="222.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="233" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="241.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="252" y="49" width="17.6" height="29" rx="3" fill="#86e8fb" stroke="#86e8fb" />
+  <text x="260.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <path d="M113 83v5h74v-5m-37 5v6" stroke="#91b8fd" stroke-width="1.15" fill="none" />
+  <text x="150" y="114" font-size="20" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">4</text>
+  <path d="M150 120v7h20" stroke="#5685a1" stroke-width="1.25" fill="none" />
+  <path d="M195 83v5h74v-5m-37 5v6" stroke="#86e8fb" stroke-width="1.15" fill="none" />
+  <text x="232" y="114" font-size="20" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <path d="M232 120v7h-20" stroke="#5685a1" stroke-width="1.25" fill="none" />
+  <rect x="170" y="123" width="42" height="36" rx="6" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="191" y="149" font-size="22" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">A</text>
+  <path d="M280 49v106" stroke="#334e62" stroke-width="1" fill="none" />
+  <rect x="292" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="300.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="311" y="49" width="17.6" height="29" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="319.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="330" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="338.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="349" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="357.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="374" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="382.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="393" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="401.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="412" y="49" width="17.6" height="29" rx="3" fill="#86e8fb" stroke="#86e8fb" />
+  <text x="420.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="431" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="439.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <path d="M292 83v5h74v-5m-37 5v6" stroke="#91b8fd" stroke-width="1.15" fill="none" />
+  <text x="329" y="114" font-size="20" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">4</text>
+  <path d="M329 120v7h20" stroke="#5685a1" stroke-width="1.25" fill="none" />
+  <path d="M374 83v5h74v-5m-37 5v6" stroke="#86e8fb" stroke-width="1.15" fill="none" />
+  <text x="411" y="114" font-size="20" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">2</text>
+  <path d="M411 120v7h-20" stroke="#5685a1" stroke-width="1.25" fill="none" />
+  <rect x="349" y="123" width="42" height="36" rx="6" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="370" y="149" font-size="22" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">B</text>
+  <path d="M459 49v106" stroke="#334e62" stroke-width="1" fill="none" />
+  <rect x="471" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="479.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="490" y="49" width="17.6" height="29" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="498.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="509" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="517.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="528" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="536.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="553" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="561.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="572" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="580.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="591" y="49" width="17.6" height="29" rx="3" fill="#86e8fb" stroke="#86e8fb" />
+  <text x="599.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="610" y="49" width="17.6" height="29" rx="3" fill="#86e8fb" stroke="#86e8fb" />
+  <text x="618.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <path d="M471 83v5h74v-5m-37 5v6" stroke="#91b8fd" stroke-width="1.15" fill="none" />
+  <text x="508" y="114" font-size="20" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">4</text>
+  <path d="M508 120v7h20" stroke="#5685a1" stroke-width="1.25" fill="none" />
+  <path d="M553 83v5h74v-5m-37 5v6" stroke="#86e8fb" stroke-width="1.15" fill="none" />
+  <text x="590" y="114" font-size="20" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">3</text>
+  <path d="M590 120v7h-20" stroke="#5685a1" stroke-width="1.25" fill="none" />
+  <rect x="528" y="123" width="42" height="36" rx="6" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="549" y="149" font-size="22" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">C</text>
+  <path d="M638 49v106" stroke="#334e62" stroke-width="1" fill="none" />
+  <rect x="650" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="658.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="669" y="49" width="17.6" height="29" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="677.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="688" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="696.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="707" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="715.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="732" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="740.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="751" y="49" width="17.6" height="29" rx="3" fill="#86e8fb" stroke="#86e8fb" />
+  <text x="759.8" y="69" font-size="17" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="770" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="778.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <rect x="789" y="49" width="17.6" height="29" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="797.8" y="69" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <path d="M650 83v5h74v-5m-37 5v6" stroke="#91b8fd" stroke-width="1.15" fill="none" />
+  <text x="687" y="114" font-size="20" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">4</text>
+  <path d="M687 120v7h20" stroke="#5685a1" stroke-width="1.25" fill="none" />
+  <path d="M732 83v5h74v-5m-37 5v6" stroke="#86e8fb" stroke-width="1.15" fill="none" />
+  <text x="769" y="114" font-size="20" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">4</text>
+  <path d="M769 120v7h-20" stroke="#5685a1" stroke-width="1.25" fill="none" />
+  <rect x="707" y="123" width="42" height="36" rx="6" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="728" y="149" font-size="22" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">D</text>
+  <path d="M26 174h788M381 189V460" stroke="#334e62" stroke-width="1" fill="none" />
+  <path d="M27 190v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="205" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">八位加法的两道边界</text>
+  <path d="M401 190v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="413" y="205" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">保留原值，左侧应该补什么？</text>
+  <!-- Zero is at the bottom. Increasing an unsigned code moves clockwise. Tick marks occur every four codes. -->
+  <circle cx="195" cy="332" r="94" fill="url(#metal)" stroke="#42667d" />
+  <circle cx="195" cy="332" r="70" fill="#091523" stroke="#365a72" />
+  <path d="M195,422L195,410" stroke="#86e8fb" stroke-width="2.2" fill="none" />
+  <path d="M186.18,421.57L186.67,416.59" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M177.44,420.27L178.42,415.37" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M168.87,418.12L170.33,413.34" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M160.56,415.15L165.15,404.06" stroke="#86e8fb" stroke-width="2.2" fill="none" />
+  <path d="M152.57,411.37L154.93,406.96" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M145,406.83L147.78,402.67" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M137.9,401.57L141.08,397.71" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M131.36,395.64L139.85,387.15" stroke="#86e8fb" stroke-width="2.2" fill="none" />
+  <path d="M125.43,389.1L129.29,385.92" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M120.17,382L124.33,379.22" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M115.63,374.43L120.04,372.07" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M111.85,366.44L122.94,361.85" stroke="#86e8fb" stroke-width="2.2" fill="none" />
+  <path d="M108.88,358.13L113.66,356.67" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M106.73,349.56L111.63,348.58" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M105.43,340.82L110.41,340.33" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M105,332L117,332" stroke="#86e8fb" stroke-width="2.2" fill="none" />
+  <path d="M105.43,323.18L110.41,323.67" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M106.73,314.44L111.63,315.42" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M108.88,305.87L113.66,307.33" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M111.85,297.56L122.94,302.15" stroke="#86e8fb" stroke-width="2.2" fill="none" />
+  <path d="M115.63,289.57L120.04,291.93" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M120.17,282L124.33,284.78" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M125.43,274.9L129.29,278.08" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M131.36,268.36L139.85,276.85" stroke="#86e8fb" stroke-width="2.2" fill="none" />
+  <path d="M137.9,262.43L141.08,266.29" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M145,257.17L147.78,261.33" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M152.57,252.63L154.93,257.04" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M160.56,248.85L165.15,259.94" stroke="#86e8fb" stroke-width="2.2" fill="none" />
+  <path d="M168.87,245.88L170.33,250.66" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M177.44,243.73L178.42,248.63" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M186.18,242.43L186.67,247.41" stroke="#86e8fb" stroke-width="1.05" fill="none" />
+  <path d="M195,242L195,254" stroke="#ffc46c" stroke-width="2.2" fill="none" />
+  <path d="M203.82,242.43L203.33,247.41" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M212.56,243.73L211.58,248.63" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M221.13,245.88L219.67,250.66" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M229.44,248.85L224.85,259.94" stroke="#ffc46c" stroke-width="2.2" fill="none" />
+  <path d="M237.43,252.63L235.07,257.04" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M245,257.17L242.22,261.33" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M252.1,262.43L248.92,266.29" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M258.64,268.36L250.15,276.85" stroke="#ffc46c" stroke-width="2.2" fill="none" />
+  <path d="M264.57,274.9L260.71,278.08" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M269.83,282L265.67,284.78" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M274.37,289.57L269.96,291.93" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M278.15,297.56L267.06,302.15" stroke="#ffc46c" stroke-width="2.2" fill="none" />
+  <path d="M281.12,305.87L276.34,307.33" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M283.27,314.44L278.37,315.42" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M284.57,323.18L279.59,323.67" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M285,332L273,332" stroke="#ffc46c" stroke-width="2.2" fill="none" />
+  <path d="M284.57,340.82L279.59,340.33" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M283.27,349.56L278.37,348.58" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M281.12,358.13L276.34,356.67" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M278.15,366.44L267.06,361.85" stroke="#ffc46c" stroke-width="2.2" fill="none" />
+  <path d="M274.37,374.43L269.96,372.07" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M269.83,382L265.67,379.22" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M264.57,389.1L260.71,385.92" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M258.64,395.64L250.15,387.15" stroke="#ffc46c" stroke-width="2.2" fill="none" />
+  <path d="M252.1,401.57L248.92,397.71" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M245,406.83L242.22,402.67" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M237.43,411.37L235.07,406.96" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M229.44,415.15L224.85,404.06" stroke="#ffc46c" stroke-width="2.2" fill="none" />
+  <path d="M221.13,418.12L219.67,413.34" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M212.56,420.27L211.58,415.37" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M203.82,421.57L203.33,416.59" stroke="#ffc46c" stroke-width="1.05" fill="none" />
+  <path d="M195 236a96 96 0 0 0 0 192" stroke="#86e8fb" stroke-width="2.3" fill="none" />
+  <path d="M195 236a96 96 0 0 1 0 192" stroke="#ffc46c" stroke-width="2.3" fill="none" />
+  <path transform="translate(120 272) rotate(306) scale(1.14)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <path transform="translate(270 392) rotate(126) scale(1.14)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <circle cx="195" cy="236" r="15" fill="url(#halo)" stroke="none" />
+  <circle cx="195" cy="236" r="2.7" fill="#ff8994" stroke="none" />
+  <circle cx="195" cy="428" r="15" fill="url(#halo)" stroke="none" />
+  <circle cx="195" cy="428" r="2.7" fill="#86e8fb" stroke="none" />
+  <path d="M195 237h-49m49 0h49" stroke="#ff8994" stroke-width="1.55" fill="none" />
+  <path transform="translate(244 237) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ff8994"/>
+  <text x="137" y="242" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">127</text>
+  <text x="253" y="242" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="start" class="code">−128</text>
+  <path d="M195 428h49m-49 0h-49" stroke="#86e8fb" stroke-width="1.55" fill="none" />
+  <path transform="translate(146 428) rotate(180) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="137" y="434" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">0</text>
+  <text x="253" y="434" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="start" class="code">255</text>
+  <text x="57" y="330" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0x40</text>
+  <text x="57" y="351" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">64</text>
+  <text x="334" y="330" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">0xC0</text>
+  <text x="334" y="351" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">−64</text>
+  <text x="195" y="304" font-size="16" font-weight="600" fill="#ff8994" text-anchor="middle">补码溢出</text>
+  <text x="195" y="336" font-size="27" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">+1</text>
+  <text x="195" y="366" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle">无符号回绕</text>
+  <text x="195" y="461" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">同一个加法器，两种溢出判据</text>
+  <!-- The low byte stays the same in both extensions. Its old sign bit is replicated only below. -->
+  <rect x="412" y="225" width="27" height="33" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="425.5" y="248" font-size="19" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="442" y="225" width="27" height="33" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="455.5" y="248" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="472" y="225" width="27" height="33" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="485.5" y="248" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="502" y="225" width="27" height="33" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="515.5" y="248" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="538" y="225" width="27" height="33" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="551.5" y="248" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="568" y="225" width="27" height="33" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="581.5" y="248" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="598" y="225" width="27" height="33" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="611.5" y="248" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="628" y="225" width="27" height="33" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="641.5" y="248" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <path d="M412 264v5h117v-5M538 264v5h117v-5" stroke="#5685a1" stroke-width="1.3" fill="none" />
+  <text x="471" y="290" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">D</text>
+  <text x="596" y="290" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">6</text>
+  <text x="736" y="244" font-size="21" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0xD6</text>
+  <text x="736" y="271" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">原始 8 位</text>
+  <text x="409" y="324" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="start">零扩展</text>
+  <text x="498" y="324" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">13 × 16 + 6 = 214</text>
+  <text x="810" y="324" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">0x00D6</text>
+  <rect x="409" y="334" width="194" height="31" rx="4" fill="#86e8fb" stroke="#86e8fb" fill-opacity=".12"/>
+  <rect x="609" y="334" width="201" height="31" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="425" y="355" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <text x="628" y="355" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="448.1" y="355" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <text x="651.1" y="355" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">1</text>
+  <text x="471.2" y="355" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <text x="674.2" y="355" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <text x="494.3" y="355" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <text x="697.3" y="355" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">1</text>
+  <text x="517.4" y="355" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <text x="720.4" y="355" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <text x="540.5" y="355" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <text x="743.5" y="355" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">1</text>
+  <text x="563.6" y="355" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <text x="766.6" y="355" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">1</text>
+  <text x="586.7" y="355" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <text x="789.7" y="355" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <text x="409" y="401" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="start">符号扩展</text>
+  <text x="498" y="401" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">214 − 256 = −42</text>
+  <text x="810" y="401" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="end" class="code">0xFFD6</text>
+  <rect x="409" y="411" width="194" height="31" rx="4" fill="#ffc46c" stroke="#ffc46c" fill-opacity=".12"/>
+  <rect x="609" y="411" width="201" height="31" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="425" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="628" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="448.1" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="651.1" y="432" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">1</text>
+  <text x="471.2" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="674.2" y="432" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <text x="494.3" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="697.3" y="432" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">1</text>
+  <text x="517.4" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="720.4" y="432" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <text x="540.5" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="743.5" y="432" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">1</text>
+  <text x="563.6" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="766.6" y="432" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">1</text>
+  <text x="586.7" y="432" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <text x="789.7" y="432" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">0</text>
+  <text x="506" y="464" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">新添的 8 位</text>
+  <text x="708" y="464" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">原来的 8 位不变</text>
+ </g>
+</svg>

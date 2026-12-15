@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">指针副本、数组步长和字符串的边界</title>
+ <desc id="desc">addValue 只给形参副本加一。addAt 的形参保存 0x1004，沿该地址写回使 main 的 x 从 10 变成 11。四个整数各占四字节，尾后指针 0x3010 不能解引用。Student 的 score 在偏移 4 处。字符数组 CAT 加终止零占四字节，长度为三。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27 17v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="32" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">传的是副本，改的是谁？</text>
+  <text x="812" y="31" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="end">两次调用都从 main 中的 x 取实参</text>
+  <rect x="0" y="42" width="840" height="112" rx="0" fill="url(#grid)" stroke="none" />
+  <!-- Both parameters are passed by value. The second parameter is a copy of the address. -->
+  <rect x="30" y="54" width="163" height="84" rx="8" fill="url(#metal)" stroke="#5685a1" />
+  <text x="112" y="77" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">main</text>
+  <text x="112" y="104" font-size="19" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">x = 10</text>
+  <text x="112" y="127" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">&amp;x = 0x1004</text>
+  <path d="M193 76H286" stroke="#91b8fd" stroke-width="1.6" fill="none" />
+  <path transform="translate(286 76) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#91b8fd"/>
+  <text x="239" y="67" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">10</text>
+  <path d="M193 111H286" stroke="#86e8fb" stroke-width="1.6" fill="none" />
+  <path transform="translate(286 111) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="239" y="134" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0x1004</text>
+  <rect x="291" y="52" width="275" height="36" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="306" y="76" font-size="17" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">addValue(x)</text>
+  <path d="M429 57v26" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="498" y="76" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">x += 1;</text>
+  <path d="M566 70H601" stroke="#91b8fd" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M566 70H601" stroke="#91b8fd" stroke-width="1.5" fill="none" />
+  <path transform="translate(601 70) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#91b8fd"/>
+  <rect x="291" y="100" width="275" height="36" rx="5" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="306" y="124" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">addAt(&amp;x)</text>
+  <path d="M429 105v26" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="498" y="124" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">*p += 1;</text>
+  <path d="M566 118H601" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M566 118H601" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(601 118) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="706" y="76" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle">形参变成 11，原件仍是 10</text>
+  <text x="706" y="124" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle">沿 p 写回，原件变成 11</text>
+  <path d="M496 136v5q0 9-10 9H122q-10 0-10-9" stroke="#ffc46c" stroke-width="1.55" fill="none" />
+  <path transform="translate(112 139) rotate(270) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <circle cx="366" cy="150" r="10" fill="url(#halo)" stroke="none" />
+  <circle cx="366" cy="150" r="2.7" fill="#ffc46c" stroke="none" />
+  <path d="M26 162H814M26 319H814M426 335V464" stroke="#334e62" stroke-width="1" fill="none" />
+  <path d="M27 178v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="193" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">数组里，指针前进一步跨过一个元素</text>
+  <text x="811" y="192" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">int *p = a;</text>
+  <!-- The four adjacent elements share boundaries. Only array-relative addresses are illustrated. -->
+  <text x="40" y="222" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">0x3000</text>
+  <path d="M40 226v43" stroke="#91b8fd" stroke-width="1.45" fill="none" />
+  <rect x="43" y="231" width="140" height="33" rx="3" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="113" y="254" font-size="20" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">12</text>
+  <path d="M76.5 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <path d="M113 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <path d="M149.5 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <text x="113" y="289" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">*p</text>
+  <text x="186" y="222" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">0x3004</text>
+  <path d="M186 226v43" stroke="#91b8fd" stroke-width="1.45" fill="none" />
+  <rect x="189" y="231" width="140" height="33" rx="3" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="259" y="254" font-size="20" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">25</text>
+  <path d="M222.5 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <path d="M259 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <path d="M295.5 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <text x="259" y="289" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">*(p+1)</text>
+  <text x="332" y="222" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">0x3008</text>
+  <path d="M332 226v43" stroke="#86e8fb" stroke-width="1.45" fill="none" />
+  <rect x="335" y="231" width="140" height="33" rx="3" fill="#184b59" stroke="#86e8fb" />
+  <text x="405" y="254" font-size="20" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">38</text>
+  <path d="M368.5 264v-5" stroke="#86e8fb" stroke-width="1" fill="none" />
+  <path d="M405 264v-5" stroke="#86e8fb" stroke-width="1" fill="none" />
+  <path d="M441.5 264v-5" stroke="#86e8fb" stroke-width="1" fill="none" />
+  <text x="405" y="289" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">*(p+2)</text>
+  <text x="478" y="222" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">0x300C</text>
+  <path d="M478 226v43" stroke="#91b8fd" stroke-width="1.45" fill="none" />
+  <rect x="481" y="231" width="140" height="33" rx="3" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="551" y="254" font-size="20" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">41</text>
+  <path d="M514.5 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <path d="M551 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <path d="M587.5 264v-5" stroke="#91b8fd" stroke-width="1" fill="none" />
+  <text x="551" y="289" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">*(p+3)</text>
+  <path d="M624 226v71" stroke="#ff8994" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+  <text x="624" y="222" font-size="16" font-weight="600" fill="#ff8994" text-anchor="start" class="code">0x3010</text>
+  <text x="649" y="253" font-size="16" font-weight="600" fill="#ff8994" text-anchor="start">p + 4 可作终点</text>
+  <text x="649" y="281" font-size="16" font-weight="400" fill="#ff8994" text-anchor="start">禁止解引用</text>
+  <path d="M40 296v6H332v-6" stroke="#86e8fb" stroke-width="1.45" fill="none" />
+  <text x="348" y="308" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">p + 2  =  0x3000 + 2 × 4 B</text>
+  <path d="M27 335v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="350" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">结构体按字段偏移寻址</text>
+  <path d="M450 335v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="462" y="350" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">字符串在哪里停下？</text>
+  <text x="29" y="379" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="start" class="code">Student *p = &amp;s;</text>
+  <text x="399" y="379" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">p-&gt;score += 1;</text>
+  <rect x="30" y="390" width="183" height="34" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="121" y="413" font-size="17" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">id = 7</text>
+  <path d="M30 425v9" stroke="#91b8fd" stroke-width="1.4" fill="none" />
+  <text x="30" y="453" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">+0 B</text>
+  <rect x="216" y="390" width="183" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="307" y="413" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">score 80 → 81</text>
+  <path d="M216 425v9" stroke="#86e8fb" stroke-width="1.4" fill="none" />
+  <text x="216" y="453" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">+4 B</text>
+  <text x="399" y="452" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="end">示例布局</text>
+  <text x="452" y="379" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="start" class="code">char word[] = "CAT";</text>
+  <rect x="452" y="390" width="46" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="475" y="414" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">C</text>
+  <rect x="501" y="390" width="46" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="524" y="414" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">A</text>
+  <rect x="550" y="390" width="46" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="573" y="414" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">T</text>
+  <rect x="599" y="390" width="46" height="34" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="622" y="414" font-size="19" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">\0</text>
+  <path d="M452 429v6h143v-6" stroke="#86e8fb" stroke-width="1.25" fill="none" />
+  <path d="M622 429v6h21" stroke="#ffc46c" stroke-width="1.25" fill="none" />
+  <text x="655" y="440" font-size="15" font-weight="400" fill="#ffc46c" text-anchor="start">终止字节</text>
+  <text x="811" y="410" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="end" class="code">sizeof word = 4</text>
+  <text x="523" y="457" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">strlen(word) = 3</text>
+ </g>
+</svg>

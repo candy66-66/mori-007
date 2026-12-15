@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">泛型代码如何搬运字节、调用比较器和借用对象</title>
+ <desc id="desc">memmove 将前五格向右复制两格，从尾到头可保住尚未读取的源字节。qsort 把两个元素的地址传给升序比较函数。void ** 指向一个 void * 变量，恢复整数指针后才可读取 7。借用链表只保留数据地址，拥有副本的堆结点则须按顺序释放资源。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27 17v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="32" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">泛型搬运怎样保住重叠区？</text>
+  <path d="M442 17v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="454" y="32" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">函数指针怎样传入排序规则？</text>
+  <path d="M420 20V258M26 271H814M420 286V462" stroke="#334e62" stroke-width="1" fill="none" />
+  <rect x="0" y="69" width="840" height="153" rx="0" fill="url(#grid)" stroke="none" />
+  <text x="28" y="60" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">memmove(buf + 2, buf, 5)</text>
+  <!-- Rightward overlap: descending order E D C B A is one safe implementation. Labels refer to byte offsets. -->
+  <text x="48" y="86" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0</text>
+  <rect x="28" y="95" width="41" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="48" y="117" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">A</text>
+  <rect x="28" y="177" width="41" height="32" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="48" y="199" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">A</text>
+  <text x="95" y="86" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1</text>
+  <rect x="75" y="95" width="41" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="95" y="117" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">B</text>
+  <rect x="75" y="177" width="41" height="32" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="95" y="199" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">B</text>
+  <text x="142" y="86" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">2</text>
+  <rect x="122" y="95" width="41" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="142" y="117" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">C</text>
+  <rect x="122" y="177" width="41" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="142" y="199" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">A</text>
+  <text x="189" y="86" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">3</text>
+  <rect x="169" y="95" width="41" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="189" y="117" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">D</text>
+  <rect x="169" y="177" width="41" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="189" y="199" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">B</text>
+  <text x="236" y="86" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">4</text>
+  <rect x="216" y="95" width="41" height="32" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="236" y="117" font-size="19" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">E</text>
+  <rect x="216" y="177" width="41" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="236" y="199" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">C</text>
+  <text x="283" y="86" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">5</text>
+  <rect x="263" y="95" width="41" height="32" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="283" y="117" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">F</text>
+  <rect x="263" y="177" width="41" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="283" y="199" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">D</text>
+  <text x="330" y="86" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">6</text>
+  <rect x="310" y="95" width="41" height="32" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="330" y="117" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">G</text>
+  <rect x="310" y="177" width="41" height="32" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="330" y="199" font-size="19" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">E</text>
+  <text x="377" y="86" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">7</text>
+  <rect x="357" y="95" width="41" height="32" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="377" y="117" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">H</text>
+  <rect x="357" y="177" width="41" height="32" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="377" y="199" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">H</text>
+  <path d="M48 130l92 42" stroke="#86e8fb" stroke-width="1.55" fill="none" />
+  <path transform="translate(140 172) rotate(24.5) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <path d="M95 130l92 42" stroke="#86e8fb" stroke-width="1.55" fill="none" />
+  <path transform="translate(187 172) rotate(24.5) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <path d="M142 130l92 42" stroke="#86e8fb" stroke-width="1.55" fill="none" />
+  <path transform="translate(234 172) rotate(24.5) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <path d="M189 130l92 42" stroke="#86e8fb" stroke-width="1.55" fill="none" />
+  <path transform="translate(281 172) rotate(24.5) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <path d="M236 130l92 42" stroke="#ffc46c" stroke-width="1.55" fill="none" />
+  <path transform="translate(328 172) rotate(24.5) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <text x="28" y="235" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">从 E 开始，依次把 D、C、B、A 送到新位置。</text>
+  <text x="28" y="257" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">等 C 覆盖下标 4 时，原来的 E 已经移到下标 6。</text>
+  <!-- One possible comparator call for a sorting library. The signs indicate order, not mandatory comparison sequence. -->
+  <text x="442" y="60" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">qsort(a, 4, sizeof *a, ascending)</text>
+  <text x="444" y="100" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">原序</text>
+  <rect x="506" y="78" width="71" height="32" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="541" y="100" font-size="18" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">7</text>
+  <rect x="583" y="78" width="71" height="32" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="618" y="100" font-size="18" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">2</text>
+  <rect x="660" y="78" width="71" height="32" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="695" y="100" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">7</text>
+  <rect x="737" y="78" width="71" height="32" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="772" y="100" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">-3</text>
+  <text x="444" y="236" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">升序</text>
+  <rect x="506" y="214" width="71" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="541" y="236" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">-3</text>
+  <rect x="583" y="214" width="71" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="618" y="236" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">2</text>
+  <rect x="660" y="214" width="71" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="695" y="236" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">7</text>
+  <rect x="737" y="214" width="71" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="772" y="236" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">7</text>
+  <path d="M541 110v20M618 110v20" stroke="#ffc46c" stroke-width="1.55" fill="none" />
+  <path transform="translate(541 130) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <path transform="translate(618 130) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <rect x="446" y="134" width="217" height="61" rx="6" fill="url(#metal)" stroke="#5685a1" />
+  <text x="554" y="156" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">ascending(&amp;a[0], &amp;a[1])</text>
+  <text x="554" y="181" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">(7 &gt; 2) - (7 &lt; 2)</text>
+  <path d="M664 164H700" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M664 164H700" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(700 164) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="747" y="158" font-size="22" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">+1</text>
+  <text x="747" y="185" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="middle">7 排在 2 后</text>
+  <path d="M27 290v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="305" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">二级指针要沿地址走两次</text>
+  <path d="M442 290v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="454" y="305" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">借用与拥有，谁来释放？</text>
+  <!-- The middle slot is genuinely a void pointer. It is not an int pointer slot reinterpreted through void **. -->
+  <text x="75" y="336" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">void **pp</text>
+  <rect x="29" y="345" width="93" height="39" rx="5" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="75" y="371" font-size="19" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">&amp;p</text>
+  <text x="214" y="336" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">void *p</text>
+  <path d="M123 365H163" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M123 365H163" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(163 365) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="168" y="345" width="93" height="39" rx="5" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="214" y="371" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">&amp;x</text>
+  <text x="353" y="336" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">int x</text>
+  <path d="M262 365H302" stroke="#ffc46c" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M262 365H302" stroke="#ffc46c" stroke-width="1.5" fill="none" />
+  <path transform="translate(302 365) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <rect x="307" y="345" width="93" height="39" rx="5" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="353" y="371" font-size="19" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">7</text>
+  <text x="28" y="420" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">*pp</text>
+  <text x="169" y="420" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">取出 p 保存的对象地址</text>
+  <text x="28" y="452" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="start" class="code">*(int *)*pp</text>
+  <text x="169" y="452" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">还原类型后读到整数 7</text>
+  <rect x="449" y="326" width="107" height="35" rx="5" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="487" y="349" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">head</text>
+  <path d="M523 327v33" stroke="#5685a1" stroke-width="1" fill="none" />
+  <circle cx="539" cy="343" r="9" fill="url(#halo)" stroke="none" />
+  <circle cx="539" cy="343" r="2.7" fill="#86e8fb" stroke="none" />
+  <path d="M542 343H598" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M542 343H598" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(598 343) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <path d="M487 361v20" stroke="#ffc46c" stroke-width="1.45" fill="none" stroke-dasharray="3 3"/>
+  <path transform="translate(487 384) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <text x="487" y="403" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">a = 4</text>
+  <rect x="604" y="326" width="107" height="35" rx="5" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="642" y="349" font-size="16" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">tail</text>
+  <path d="M678 327v33" stroke="#5685a1" stroke-width="1" fill="none" />
+  <circle cx="694" cy="343" r="9" fill="url(#halo)" stroke="none" />
+  <circle cx="694" cy="343" r="2.7" fill="#86e8fb" stroke="none" />
+  <path d="M697 343H753" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M697 343H753" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(753 343) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <path d="M642 361v20" stroke="#ffc46c" stroke-width="1.45" fill="none" stroke-dasharray="3 3"/>
+  <path transform="translate(642 384) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <text x="642" y="403" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">b = 9</text>
+  <text x="784" y="349" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">NULL</text>
+  <text x="442" y="430" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">借用时由原主人管理数据，结点只存地址。</text>
+  <text x="442" y="454" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">堆上独占副本时，先记下后继，再释放副本和结点。</text>
+ </g>
+</svg>
