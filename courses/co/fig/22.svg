@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">单周期指令的时序图</title>
+  <desc id="desc">加载指令经过五个阶段，最长有效路径为 800 ps，主频上限 1.25 GHz。九个指令位和两个比较标志经查表或组合门电路生成控制字。</desc>
+  <defs>
+    <linearGradient id="night" x2="0.88" y2="1"><stop stop-color="#1d334b"/><stop offset=".5" stop-color="#0f1f31"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+    <linearGradient id="panel" x2="0.18" y2="1"><stop stop-color="#324961"/><stop offset=".09" stop-color="#1d344b"/><stop offset=".55" stop-color="#122538"/><stop offset="1" stop-color="#0b192b"/></linearGradient>
+    <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#95b7dc" stroke-opacity=".042" fill="none"/></pattern>
+    <marker id="cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#65ebe6"/></marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#ffc268"/></marker>
+    <style>
+      text{fill:#ecf5ff;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;font-weight:500}
+      .h{font-size:24px;font-weight:700}.sub{font-size:17px;font-weight:700}.tag{font-family:Consolas,monospace;font-size:15px;font-weight:700}.muted{fill:#afc5de;font-size:14px}
+      .a{fill:#65ebe6}.b{fill:#ffc268}.bad{fill:#ff8780}.ok{fill:#86e9b7}
+      .pane{fill:url(#panel);stroke:#304b63}.trace{stroke:#65ebe6;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .amber{stroke:#ffc268;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .guide{stroke:#51708c;stroke-width:1.5;fill:none}.rule{stroke:#2b445d;stroke-width:1;fill:none}
+      .chip{fill:#123749;stroke:#55d4d8;stroke-width:1.5}.dest{fill:#372e24;stroke:#ffc268;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" rx="19" fill="url(#night)"/><rect width="840" height="480" rx="19" fill="url(#mesh)"/>
+  <rect x="23" y="20" width="77" height="32" rx="8" fill="#193a4d"/>
+  <text x="61" y="41" class="tag a" text-anchor="middle">CO / 22</text>
+  <text x="114" y="44" class="h">单周期指令的时序图</text>
+  <text x="815" y="42" class="muted" text-anchor="end">五段延迟模型　/　1 ps = 10⁻¹² s</text>
+  <rect x="23" y="68" width="794" height="249" rx="12" class="pane"/>
+  <g text-anchor="middle">
+    <text x="67" y="96" class="muted">指令</text><text x="760" y="96" class="muted">延迟 / ps</text>
+    <path d="M115 103v195" class="guide" /><text x="115" y="96" class="muted">0</text>
+    <path d="M187 103v195" class="guide" stroke-dasharray="3 5"/><text x="187" y="96" class="muted">100</text>
+    <path d="M259 103v195" class="guide" stroke-dasharray="3 5"/><text x="259" y="96" class="muted">200</text>
+    <path d="M331 103v195" class="guide" stroke-dasharray="3 5"/><text x="331" y="96" class="muted">300</text>
+    <path d="M403 103v195" class="guide" stroke-dasharray="3 5"/><text x="403" y="96" class="muted">400</text>
+    <path d="M475 103v195" class="guide" stroke-dasharray="3 5"/><text x="475" y="96" class="muted">500</text>
+    <path d="M547 103v195" class="guide" stroke-dasharray="3 5"/><text x="547" y="96" class="muted">600</text>
+    <path d="M619 103v195" class="guide" stroke-dasharray="3 5"/><text x="619" y="96" class="muted">700</text>
+    <path d="M691 103v195" class="amber" /><text x="691" y="96" class="tag b">800</text>
+    <text x="67" y="131" class="tag ">beq</text><rect x="117" y="112" width="140" height="28" rx="5" fill="#234876"/><text x="187" y="131">IF 取指</text><rect x="261" y="112" width="68" height="28" rx="5" fill="#455386"/><text x="295" y="131">ID</text><rect x="333" y="112" width="140" height="28" rx="5" fill="#145666"/><text x="403" y="131">EX 运算</text><text x="760" y="131" class="tag ">500</text>
+    <text x="67" y="169" class="tag ">jal</text><rect x="117" y="150" width="140" height="28" rx="5" fill="#234876"/><text x="187" y="169">IF 取指</text><rect x="261" y="150" width="68" height="28" rx="5" fill="#455386"/><text x="295" y="169">ID</text><rect x="333" y="150" width="140" height="28" rx="5" fill="#145666"/><text x="403" y="169">EX 运算</text><text x="760" y="169" class="tag ">500</text>
+    <text x="67" y="207" class="tag ">add</text><rect x="117" y="188" width="140" height="28" rx="5" fill="#234876"/><text x="187" y="207">IF 取指</text><rect x="261" y="188" width="68" height="28" rx="5" fill="#455386"/><text x="295" y="207">ID</text><rect x="333" y="188" width="140" height="28" rx="5" fill="#145666"/><text x="403" y="207">EX 运算</text><rect x="477" y="188" width="68" height="28" rx="5" fill="#81501f"/><text x="511" y="207">WB</text><text x="760" y="207" class="tag ">600</text>
+    <text x="67" y="245" class="tag ">sw</text><rect x="117" y="226" width="140" height="28" rx="5" fill="#234876"/><text x="187" y="245">IF 取指</text><rect x="261" y="226" width="68" height="28" rx="5" fill="#455386"/><text x="295" y="245">ID</text><rect x="333" y="226" width="140" height="28" rx="5" fill="#145666"/><text x="403" y="245">EX 运算</text><rect x="477" y="226" width="140" height="28" rx="5" fill="#235846"/><text x="547" y="245">MEM 访存</text><text x="760" y="245" class="tag ">700</text>
+    <text x="67" y="283" class="tag b">lw</text><rect x="117" y="264" width="140" height="28" rx="5" fill="#234876"/><text x="187" y="283">IF 取指</text><rect x="261" y="264" width="68" height="28" rx="5" fill="#455386"/><text x="295" y="283">ID</text><rect x="333" y="264" width="140" height="28" rx="5" fill="#145666"/><text x="403" y="283">EX 运算</text><rect x="477" y="264" width="140" height="28" rx="5" fill="#235846"/><text x="547" y="283">MEM 访存</text><rect x="621" y="264" width="68" height="28" rx="5" fill="#81501f"/><text x="655" y="283">WB</text><text x="760" y="283" class="tag b">800</text>
+    <rect x="111" y="261" width="584" height="34" rx="6" class="amber"/>
+  </g>
+  <text x="27" y="344" class="b sub">关键路径　lw　200 + 100 + 200 + 200 + 100 = 800 ps</text>
+  <text x="813" y="344" text-anchor="end" class="sub a">主频上限　1 / 0.8 ns = 1.25 GHz</text>
+  <g text-anchor="middle">
+    <rect x="23" y="366" width="218" height="69" rx="10" class="pane"/>
+    <text x="132" y="393" class="sub">9 位指令字段</text><text x="132" y="418" class="muted">加上 BrEq、BrLT 两位</text>
+    <path d="M242 401h54M535 401h54" class="trace" marker-end="url(#cyan)"/>
+    <rect x="299" y="366" width="235" height="69" rx="10" class="chip"/>
+    <text x="416" y="393" class="sub a">控制译码</text><text x="416" y="418">ROM 查表 / 组合逻辑门</text>
+    <rect x="592" y="366" width="225" height="69" rx="10" class="pane"/>
+    <text x="704" y="393" class="sub">15 位 · 9 组控制线</text><text x="704" y="418" class="muted">PCSel、WBSel、RegWEn 等</text>
+  </g>
+  <text x="26" y="462" class="muted">各行只画最长依赖链，所有指令共享同一时钟周期。jal 的链接值 PC + 4 与跳转目标并行计算。</text>
+</svg>

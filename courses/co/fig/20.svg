@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="t d">
+<title id="t">同一条数据通路，三种写回结果</title>
+<desc id="d">程序计数器驱动取指和加四。寄存器堆读出基址，BSel 选第二个寄存器或立即数，ALU 计算后由 WBSel 选择算术结果或内存数据写回。图中点亮立即数加法。</desc>
+<defs>
+ <linearGradient id="bg" x2=".92" y2="1"><stop stop-color="#102a40"/><stop offset=".45" stop-color="#081422"/><stop offset="1" stop-color="#0a1727"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2=".06" y2="1"><stop stop-color="#1a3249"/><stop offset=".2" stop-color="#112336"/><stop offset=".82" stop-color="#0c1a2d"/><stop offset="1" stop-color="#0a1728"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#2c4962"/><stop offset=".1" stop-color="#1e384c"/><stop offset=".65" stop-color="#11273a"/><stop offset="1" stop-color="#14293b"/></linearGradient>
+ <radialGradient id="ice"><stop stop-color="#19546a"/><stop offset="1" stop-color="#0e2538"/></radialGradient>
+ <radialGradient id="sun"><stop stop-color="#664c2c"/><stop offset="1" stop-color="#252732"/></radialGradient>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".8" fill="#5f8bac" opacity=".23"/></pattern>
+ <marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#67e9f7"/></marker>
+ <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ffc971"/></marker>
+ <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#a1b7cd"/></marker>
+ <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ff8291"/></marker>
+</defs>
+<rect width="840" height="480" fill="url(#bg)"/>
+<rect width="840" height="480" fill="url(#dots)"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="20" width="67" height="29" rx="7" fill="#103345" stroke="#67e9f7"/>
+<text x="57" y="40" font-size="14" font-weight="700" text-anchor="middle" fill="#67e9f7">CO 20</text>
+<text x="106" y="43" font-size="23" font-weight="700" text-anchor="start" fill="#edf7ff">同一条数据通路，三种写回结果</text>
+<path d="M24 65H816" fill="none" stroke="#39536a" stroke-width="1"/>
+<rect x="21" y="82" width="798" height="220" rx="13" fill="url(#plate)" stroke="#39536a"/>
+<text x="42" y="110" font-size="17" font-weight="700" text-anchor="start" fill="#ffc971">addi x5, x6, −12</text>
+<text x="797" y="110" font-size="15" font-weight="500" text-anchor="end" fill="#a1b7cd">PCSel = 0　　 ALUSel = 加法　　 RegWEn = 1</text>
+<rect x="35" y="173" width="52" height="42" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="61" y="199.1" font-size="15" font-weight="650" text-anchor="middle" fill="#67e9f7">PC</text>
+<path d="M88 194H120" fill="none" stroke="#67e9f7" stroke-width="2" marker-end="url(#a0)"/>
+<circle cx="102" cy="194" r="3" fill="#67e9f7" stroke="none" stroke-width="1"/>
+<path d="M102 194V141H83" fill="none" stroke="#67e9f7" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="40" y="127" width="41" height="28" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="60.5" y="145.76" font-size="14" font-weight="650" text-anchor="middle" fill="#67e9f7">+4</text>
+<path d="M40 141H29V166H58V172" fill="none" stroke="#67e9f7" stroke-width="1.6" marker-end="url(#a0)"/>
+<rect x="122" y="173" width="75" height="42" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="159.5" y="198.76" font-size="14" font-weight="650" text-anchor="middle" fill="#67e9f7">IMEM</text>
+<path d="M198 191H246" fill="none" stroke="#67e9f7" stroke-width="2" marker-end="url(#a0)"/>
+<circle cx="218" cy="191" r="3" fill="#67e9f7" stroke="none" stroke-width="1"/>
+<path d="M218 192V222M218 235V246H245" fill="none" stroke="#ffc971" stroke-width="2" marker-end="url(#a1)"/>
+<rect x="248" y="147" width="103" height="66" rx="9" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="299" y="174" font-size="16" font-weight="700" text-anchor="middle" fill="#67e9f7">RegFile</text>
+<text x="299" y="198" font-size="14" font-weight="500" text-anchor="middle" fill="#edf7ff">x6 = 4096</text>
+<rect x="248" y="229" width="103" height="35" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="299.5" y="251.6" font-size="15" font-weight="650" text-anchor="middle" fill="#ffc971">ImmGen</text>
+<path d="M352 162H516" fill="none" stroke="#67e9f7" stroke-width="2.3" marker-end="url(#a0)"/>
+<text x="431" y="151" font-size="14" font-weight="500" text-anchor="middle" fill="#67e9f7">A = 4096</text>
+<path d="M352 196H408" fill="none" stroke="#a1b7cd" stroke-width="1.6" marker-end="url(#a2)" stroke-dasharray="4 4"/>
+<path d="M352 246H381V224H408" fill="none" stroke="#ffc971" stroke-width="2" marker-end="url(#a1)"/>
+<text x="378" y="268" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">−12</text>
+<rect x="410" y="182" width="68" height="58" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="444" y="216.1" font-size="15" font-weight="650" text-anchor="middle" fill="#ffc971">BSel</text>
+<text x="444" y="258" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">选 1</text>
+<path d="M478 211H519" fill="none" stroke="#ffc971" stroke-width="2" marker-end="url(#a1)"/>
+<rect x="520" y="141" width="78" height="91" rx="11" fill="url(#steel)" stroke="#ffc971"/>
+<text x="559" y="178" font-size="17" font-weight="700" text-anchor="middle" fill="#edf7ff">ALU</text>
+<text x="559" y="204" font-size="23" font-weight="500" text-anchor="middle" fill="#ffc971">+ </text>
+<path d="M599 168H620" fill="none" stroke="#a1b7cd" stroke-width="1.6" marker-end="url(#a2)" stroke-dasharray="5 4"/>
+<rect x="622" y="148" width="81" height="41" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="662.5" y="173.26" font-size="14" font-weight="650" text-anchor="middle" fill="#a1b7cd">DMEM</text>
+<path d="M704 168H730" fill="none" stroke="#a1b7cd" stroke-width="1.6" marker-end="url(#a2)" stroke-dasharray="5 4"/>
+<path d="M599 212H730" fill="none" stroke="#ffc971" stroke-width="2" marker-end="url(#a1)"/>
+<text x="661" y="236" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">4084</text>
+<rect x="732" y="148" width="70" height="86" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="767" y="196.1" font-size="15" font-weight="650" text-anchor="middle" fill="#ffc971">WBSel</text>
+<text x="767" y="255" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">选 1</text>
+<path d="M803 193H811V284H205V228H256V214" fill="none" stroke="#ffc971" stroke-width="2.3" marker-end="url(#a1)"/>
+<path d="M218 222Q230 228 218 235" fill="none" stroke="#102034" stroke-width="6"/>
+<path d="M218 222Q230 228 218 235" fill="none" stroke="#ffc971" stroke-width="2"/>
+<text x="125" y="288" font-size="16" font-weight="500" text-anchor="middle" fill="#ffc971">写回 0x0FF4</text>
+<rect x="21" y="317" width="798" height="143" rx="13" fill="url(#plate)" stroke="#39536a"/>
+<text x="138" y="344" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">机器指令（x7 = 20）</text>
+<text x="300" y="344" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">BSel</text>
+<text x="432" y="344" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">ALU 输出</text>
+<text x="566" y="344" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">WBSel</text>
+<text x="715" y="344" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">写入 x5</text>
+<text x="138" y="377" font-size="16" font-weight="500" text-anchor="middle" fill="#edf7ff">add  x5, x6, x7</text>
+<text x="300" y="377" font-size="16" font-weight="500" text-anchor="middle" fill="#edf7ff">0</text>
+<text x="432" y="377" font-size="16" font-weight="500" text-anchor="middle" fill="#edf7ff">0x1014</text>
+<text x="566" y="377" font-size="16" font-weight="500" text-anchor="middle" fill="#edf7ff">1</text>
+<text x="715" y="377" font-size="16" font-weight="500" text-anchor="middle" fill="#67e9f7">0x1014</text>
+<rect x="34" y="388" width="771" height="30" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="138" y="410" font-size="16" font-weight="500" text-anchor="middle" fill="#ffc971">addi x5, x6, −12</text>
+<text x="300" y="410" font-size="16" font-weight="500" text-anchor="middle" fill="#ffc971">1</text>
+<text x="432" y="410" font-size="16" font-weight="500" text-anchor="middle" fill="#ffc971">0x0FF4</text>
+<text x="566" y="410" font-size="16" font-weight="500" text-anchor="middle" fill="#ffc971">1</text>
+<text x="715" y="410" font-size="16" font-weight="500" text-anchor="middle" fill="#ffc971">0x0FF4</text>
+<text x="138" y="443" font-size="16" font-weight="500" text-anchor="middle" fill="#edf7ff">lw  x5, 8(x6)</text>
+<text x="300" y="443" font-size="16" font-weight="500" text-anchor="middle" fill="#edf7ff">1</text>
+<text x="432" y="443" font-size="16" font-weight="500" text-anchor="middle" fill="#edf7ff">0x1008</text>
+<text x="566" y="443" font-size="16" font-weight="500" text-anchor="middle" fill="#edf7ff">0</text>
+<text x="715" y="443" font-size="16" font-weight="500" text-anchor="middle" fill="#67e9f7">0x12345678</text>
+</g>
+</svg>

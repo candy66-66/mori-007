@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="t d">
+<title id="t">一拍内的两道约束，三拍中的一次报告</title>
+<desc id="d">理想时钟周期一千皮秒，旧数据要保留六十皮秒，新数据至迟在九百二十皮秒前稳定。三状态 Mealy 机在连续收到第三个一时报告并复位。</desc>
+<defs>
+ <linearGradient id="bg" x2=".92" y2="1"><stop stop-color="#102a40"/><stop offset=".45" stop-color="#081422"/><stop offset="1" stop-color="#0a1727"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2=".06" y2="1"><stop stop-color="#1a3249"/><stop offset=".2" stop-color="#112336"/><stop offset=".82" stop-color="#0c1a2d"/><stop offset="1" stop-color="#0a1728"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#2c4962"/><stop offset=".1" stop-color="#1e384c"/><stop offset=".65" stop-color="#11273a"/><stop offset="1" stop-color="#14293b"/></linearGradient>
+ <radialGradient id="ice"><stop stop-color="#19546a"/><stop offset="1" stop-color="#0e2538"/></radialGradient>
+ <radialGradient id="sun"><stop stop-color="#664c2c"/><stop offset="1" stop-color="#252732"/></radialGradient>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".8" fill="#5f8bac" opacity=".23"/></pattern>
+ <marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#67e9f7"/></marker>
+ <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ffc971"/></marker>
+ <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#a1b7cd"/></marker>
+ <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ff8291"/></marker>
+</defs>
+<rect width="840" height="480" fill="url(#bg)"/>
+<rect width="840" height="480" fill="url(#dots)"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="20" width="67" height="29" rx="7" fill="#103345" stroke="#67e9f7"/>
+<text x="57" y="40" font-size="14" font-weight="700" text-anchor="middle" fill="#67e9f7">CO 18</text>
+<text x="106" y="43" font-size="23" font-weight="700" text-anchor="start" fill="#edf7ff">一拍内的两道约束，三拍中的一次报告</text>
+<path d="M24 65H816" fill="none" stroke="#39536a" stroke-width="1"/>
+<rect x="23" y="82" width="794" height="189" rx="14" fill="url(#plate)" stroke="#39536a"/>
+<rect x="43" y="97" width="4" height="18" rx="2" fill="#67e9f7" stroke="#67e9f7"/>
+<text x="56" y="112" font-size="16" font-weight="700" text-anchor="start" fill="#67e9f7">01　寄存器 → 组合逻辑 → 寄存器</text>
+<text x="795" y="112" font-size="15" font-weight="500" text-anchor="end" fill="#a1b7cd">1 GHz　·　时刻以 ps 计</text>
+<rect x="68" y="154" width="42" height="22" rx="0" fill="#604729" stroke="none"/>
+<rect x="110" y="154" width="7" height="22" rx="0" fill="#ffc971" stroke="none"/>
+<rect x="117" y="154" width="455" height="22" rx="0" fill="#234761" stroke="none"/>
+<rect x="572" y="154" width="140" height="22" rx="0" fill="#176676" stroke="none"/>
+<rect x="712" y="154" width="56" height="22" rx="0" fill="#604729" stroke="none"/>
+<path d="M68 148V179" fill="none" stroke="#edf7ff" stroke-width="1.8"/>
+<text x="68" y="141" font-size="14" font-weight="500" text-anchor="middle" fill="#edf7ff">0</text>
+<path d="M117 148V179" fill="none" stroke="#ffc971" stroke-width="1.8"/>
+<text x="117" y="141" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">70</text>
+<path d="M572 148V179" fill="none" stroke="#67e9f7" stroke-width="1.8"/>
+<text x="572" y="141" font-size="14" font-weight="500" text-anchor="middle" fill="#67e9f7">720</text>
+<path d="M768 148V179" fill="none" stroke="#edf7ff" stroke-width="1.8"/>
+<text x="768" y="141" font-size="14" font-weight="500" text-anchor="middle" fill="#edf7ff">1000</text>
+<path d="M110 179V189" fill="none" stroke="#ffc971" stroke-width="1.8"/>
+<text x="110" y="206" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">60 保持结束</text>
+<path d="M712 179V189" fill="none" stroke="#ffc971" stroke-width="1.8"/>
+<text x="712" y="206" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">920 建立截止</text>
+<text x="341" y="170" font-size="14" font-weight="500" text-anchor="middle" fill="#edf7ff">可能发生变化</text>
+<text x="641" y="170" font-size="14" font-weight="500" text-anchor="middle" fill="#edf7ff">新值已稳定</text>
+<rect x="45" y="221" width="345" height="33" rx="7" fill="url(#steel)" stroke="#ffc971"/>
+<text x="217.5" y="242.6" font-size="15" font-weight="650" text-anchor="middle" fill="#ffc971">保持余量　70 − 60 = 10 ps</text>
+<rect x="405" y="221" width="386" height="33" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="598" y="242.6" font-size="15" font-weight="650" text-anchor="middle" fill="#67e9f7">建立余量　920 − 720 = 200 ps</text>
+<rect x="23" y="285" width="794" height="175" rx="15" fill="url(#plate)" stroke="#39536a"/>
+<rect x="42" y="300" width="4" height="18" rx="2" fill="#ffc971" stroke="#ffc971"/>
+<text x="55" y="315" font-size="16" font-weight="700" text-anchor="start" fill="#ffc971">02　连续三个 1 · 不重叠检测</text>
+<text x="794" y="315" font-size="14" font-weight="500" text-anchor="end" fill="#a1b7cd">边上标　输入 / 输出</text>
+<path d="M187.0 388.0 L380.0 388.0" fill="none" stroke="#67e9f7" stroke-width="2.3" marker-end="url(#a0)"/>
+<path d="M446.0 388.0 L637.0 388.0" fill="none" stroke="#67e9f7" stroke-width="2.3" marker-end="url(#a0)"/>
+<text x="284" y="377" font-size="16" font-weight="500" text-anchor="middle" fill="#67e9f7">1 / 0</text>
+<text x="540" y="377" font-size="16" font-weight="500" text-anchor="middle" fill="#67e9f7">1 / 0</text>
+<path d="M670 420V443H154V421" fill="none" stroke="#ffc971" stroke-width="2.3" marker-end="url(#a1)"/>
+<text x="413" y="435" font-size="15" font-weight="500" text-anchor="middle" fill="#ffc971">1 / 1</text>
+<path d="M128 370C39 318 45 447 122 400" fill="none" stroke="#a1b7cd" stroke-width="1.7" marker-end="url(#a2)"/>
+<text x="46" y="393" font-size="13" font-weight="500" text-anchor="middle" fill="#a1b7cd">0 / 0</text>
+<path d="M388 366Q290 325 179 367" fill="none" stroke="#a1b7cd" stroke-width="1.5" marker-end="url(#a2)"/>
+<path d="M651 361Q405 302 168 358" fill="none" stroke="#a1b7cd" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="262" y="337" width="46" height="21" rx="6" fill="#102235"/>
+<text x="285" y="353" font-size="13" font-weight="500" text-anchor="middle" fill="#a1b7cd">0 / 0</text>
+<text x="511" y="328" font-size="13" font-weight="500" text-anchor="middle" fill="#a1b7cd">0 / 0</text>
+<circle cx="154" cy="388" r="32" fill="none" stroke="#67e9f7" stroke-opacity=".2" stroke-width="1.3"/>
+<circle cx="154" cy="388" r="29" fill="url(#ice)" stroke="#67e9f7" stroke-width="1.65"/>
+<text x="154" y="393.25" font-size="15" font-weight="700" text-anchor="middle" fill="#67e9f7">S0</text>
+<text x="209" y="413" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">00</text>
+<circle cx="413" cy="388" r="32" fill="none" stroke="#67e9f7" stroke-opacity=".2" stroke-width="1.3"/>
+<circle cx="413" cy="388" r="29" fill="url(#ice)" stroke="#67e9f7" stroke-width="1.65"/>
+<text x="413" y="393.25" font-size="15" font-weight="700" text-anchor="middle" fill="#67e9f7">S1</text>
+<text x="468" y="413" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">01</text>
+<circle cx="670" cy="388" r="32" fill="none" stroke="#67e9f7" stroke-opacity=".2" stroke-width="1.3"/>
+<circle cx="670" cy="388" r="29" fill="url(#ice)" stroke="#67e9f7" stroke-width="1.65"/>
+<text x="670" y="393.25" font-size="15" font-weight="700" text-anchor="middle" fill="#67e9f7">S2</text>
+<text x="725" y="413" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">10</text>
+</g>
+</svg>

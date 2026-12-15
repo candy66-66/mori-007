@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">五级流水线的级间寄存器</title>
+  <desc id="desc">I1 的写地址与结果一起经过级间寄存器。在第五拍，写回级的 I1 与译码级的 I4 同时工作，寄存器堆的写口应由 I1 驱动。</desc>
+  <defs>
+    <linearGradient id="night" x2="0.88" y2="1"><stop stop-color="#1d334b"/><stop offset=".5" stop-color="#0f1f31"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+    <linearGradient id="panel" x2="0.18" y2="1"><stop stop-color="#324961"/><stop offset=".09" stop-color="#1d344b"/><stop offset=".55" stop-color="#122538"/><stop offset="1" stop-color="#0b192b"/></linearGradient>
+    <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#95b7dc" stroke-opacity=".042" fill="none"/></pattern>
+    <marker id="cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#65ebe6"/></marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#ffc268"/></marker>
+    <style>
+      text{fill:#ecf5ff;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;font-weight:500}
+      .h{font-size:24px;font-weight:700}.sub{font-size:17px;font-weight:700}.tag{font-family:Consolas,monospace;font-size:15px;font-weight:700}.muted{fill:#afc5de;font-size:14px}
+      .a{fill:#65ebe6}.b{fill:#ffc268}.bad{fill:#ff8780}.ok{fill:#86e9b7}
+      .pane{fill:url(#panel);stroke:#304b63}.trace{stroke:#65ebe6;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .amber{stroke:#ffc268;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .guide{stroke:#51708c;stroke-width:1.5;fill:none}.rule{stroke:#2b445d;stroke-width:1;fill:none}
+      .chip{fill:#123749;stroke:#55d4d8;stroke-width:1.5}.dest{fill:#372e24;stroke:#ffc268;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" rx="19" fill="url(#night)"/><rect width="840" height="480" rx="19" fill="url(#mesh)"/>
+  <rect x="23" y="20" width="77" height="32" rx="8" fill="#193a4d"/>
+  <text x="61" y="41" class="tag a" text-anchor="middle">CO / 23</text>
+  <text x="114" y="44" class="h">五级流水线的级间寄存器</text>
+  <text x="815" y="42" class="muted" text-anchor="end">I1　/　add x5, x10, x11</text>
+  <rect x="23" y="66" width="794" height="171" rx="12" class="pane"/>
+  <g text-anchor="middle">
+    <path d="M744 120V101H258V118" class="amber" marker-end="url(#gold)"/>
+    <text x="501" y="91" class="b">回送寄存器堆写口　rd = 5　数据 = 9　RegWEn = 1</text>
+    <text x="96" y="95" class="a">跟踪 I1 →</text>
+    <rect x="36" y="120" width="120" height="62" rx="8" class="chip"/><text x="96" y="145" class="sub a">IF 取指</text><text x="96" y="169">指令 + PC</text>
+    <rect x="198" y="120" width="120" height="62" rx="8" class="chip"/><text x="258" y="145" class="sub a">ID 译码</text><text x="258" y="169">读出 4 和 5</text>
+    <rect x="360" y="120" width="120" height="62" rx="8" class="chip"/><text x="420" y="145" class="sub a">EX 执行</text><text x="420" y="169">4 + 5 = 9</text>
+    <rect x="522" y="120" width="120" height="62" rx="8" class="chip"/><text x="582" y="145" class="sub a">MEM 访存</text><text x="582" y="169">传递结果 9</text>
+    <rect x="684" y="120" width="120" height="62" rx="8" class="dest"/><text x="744" y="145" class="sub b">WB 写回</text><text x="744" y="169">x5 ← 9</text>
+    <path d="M156 151h40" class="trace" marker-end="url(#cyan)"/><rect x="170" y="114" width="14" height="73" rx="3" fill="#91b8d9" stroke="#d2e7fd"/><path d="M170 175l7 7 7-7" fill="none" stroke="#25415d" stroke-width="2"/><text x="177" y="206" class="tag">IF/ID</text><text x="177" y="226" class="muted">指令含 rd</text>
+    <path d="M318 151h40" class="trace" marker-end="url(#cyan)"/><rect x="332" y="114" width="14" height="73" rx="3" fill="#91b8d9" stroke="#d2e7fd"/><path d="M332 175l7 7 7-7" fill="none" stroke="#25415d" stroke-width="2"/><text x="339" y="206" class="tag">ID/EX</text><text x="339" y="226" class="muted">rd = 5</text>
+    <path d="M480 151h40" class="trace" marker-end="url(#cyan)"/><rect x="494" y="114" width="14" height="73" rx="3" fill="#91b8d9" stroke="#d2e7fd"/><path d="M494 175l7 7 7-7" fill="none" stroke="#25415d" stroke-width="2"/><text x="501" y="206" class="tag">EX/MEM</text><text x="501" y="226" class="muted">5 与 9</text>
+    <path d="M642 151h40" class="trace" marker-end="url(#cyan)"/><rect x="656" y="114" width="14" height="73" rx="3" fill="#91b8d9" stroke="#d2e7fd"/><path d="M656 175l7 7 7-7" fill="none" stroke="#25415d" stroke-width="2"/><text x="663" y="206" class="tag">MEM/WB</text><text x="663" y="226" class="muted">5 与 9</text>
+  </g>
+  <g text-anchor="middle"><text x="112" y="259" class="muted">C1</text><text x="174" y="259" class="muted">C2</text><text x="236" y="259" class="muted">C3</text><text x="298" y="259" class="muted">C4</text><text x="360" y="259" class="b tag">C5</text><text x="422" y="259" class="muted">C6</text><text x="484" y="259" class="muted">C7</text><text x="546" y="259" class="muted">C8</text><text x="608" y="259" class="muted">C9</text><text x="66" y="287" text-anchor="end" class="tag">I1</text><rect x="83" y="269" width="58" height="25" rx="5" fill="#254975"/><text x="112" y="286" class="tag">IF</text><rect x="145" y="269" width="58" height="25" rx="5" fill="#4b4d8d"/><text x="174" y="286" class="tag">ID</text><rect x="207" y="269" width="58" height="25" rx="5" fill="#175668"/><text x="236" y="286" class="tag">EX</text><rect x="269" y="269" width="58" height="25" rx="5" fill="#235846"/><text x="298" y="286" class="tag">MEM</text><rect x="331" y="269" width="58" height="25" rx="5" fill="#7c5429"/><text x="360" y="286" class="tag">WB</text>
+    <text x="66" y="315" text-anchor="end" class="tag">I2</text><rect x="145" y="297" width="58" height="25" rx="5" fill="#254975"/><text x="174" y="314" class="tag">IF</text><rect x="207" y="297" width="58" height="25" rx="5" fill="#4b4d8d"/><text x="236" y="314" class="tag">ID</text><rect x="269" y="297" width="58" height="25" rx="5" fill="#175668"/><text x="298" y="314" class="tag">EX</text><rect x="331" y="297" width="58" height="25" rx="5" fill="#235846"/><text x="360" y="314" class="tag">MEM</text><rect x="393" y="297" width="58" height="25" rx="5" fill="#7c5429"/><text x="422" y="314" class="tag">WB</text>
+    <text x="66" y="343" text-anchor="end" class="tag">I3</text><rect x="207" y="325" width="58" height="25" rx="5" fill="#254975"/><text x="236" y="342" class="tag">IF</text><rect x="269" y="325" width="58" height="25" rx="5" fill="#4b4d8d"/><text x="298" y="342" class="tag">ID</text><rect x="331" y="325" width="58" height="25" rx="5" fill="#175668"/><text x="360" y="342" class="tag">EX</text><rect x="393" y="325" width="58" height="25" rx="5" fill="#235846"/><text x="422" y="342" class="tag">MEM</text><rect x="455" y="325" width="58" height="25" rx="5" fill="#7c5429"/><text x="484" y="342" class="tag">WB</text>
+    <text x="66" y="371" text-anchor="end" class="tag">I4</text><rect x="269" y="353" width="58" height="25" rx="5" fill="#254975"/><text x="298" y="370" class="tag">IF</text><rect x="331" y="353" width="58" height="25" rx="5" fill="#4b4d8d"/><text x="360" y="370" class="tag">ID</text><rect x="393" y="353" width="58" height="25" rx="5" fill="#175668"/><text x="422" y="370" class="tag">EX</text><rect x="455" y="353" width="58" height="25" rx="5" fill="#235846"/><text x="484" y="370" class="tag">MEM</text><rect x="517" y="353" width="58" height="25" rx="5" fill="#7c5429"/><text x="546" y="370" class="tag">WB</text>
+    <text x="66" y="399" text-anchor="end" class="tag">I5</text><rect x="331" y="381" width="58" height="25" rx="5" fill="#254975"/><text x="360" y="398" class="tag">IF</text><rect x="393" y="381" width="58" height="25" rx="5" fill="#4b4d8d"/><text x="422" y="398" class="tag">ID</text><rect x="455" y="381" width="58" height="25" rx="5" fill="#175668"/><text x="484" y="398" class="tag">EX</text><rect x="517" y="381" width="58" height="25" rx="5" fill="#235846"/><text x="546" y="398" class="tag">MEM</text><rect x="579" y="381" width="58" height="25" rx="5" fill="#7c5429"/><text x="608" y="398" class="tag">WB</text><rect x="329" y="266" width="62" height="142" rx="6" class="amber"/></g>
+  <rect x="655" y="250" width="162" height="159" rx="10" class="pane"/>
+  <g text-anchor="middle">
+    <text x="736" y="277" class="sub b">C5 同拍</text>
+    <text x="736" y="305">I1 写回 x5</text><text x="736" y="330">I4 译码 x8</text>
+    <path d="M672 347h128" class="guide"/>
+    <text x="736" y="373" class="a">写地址取自</text><text x="736" y="396" class="tag a">MEM/WB.rd</text>
+  </g>
+  <text x="27" y="439" class="sub">单条延迟　5 × 200 = 1000 ps</text><text x="815" y="439" text-anchor="end" class="sub a">稳态每 200 ps 完成一条　·　每秒 50 亿条</text>
+  <text x="27" y="464" class="muted">忽略额外寄存器开销且无停顿。五条共用 9 拍，完成时刻依次为 1000、1200、1400、1600、1800 ps。</text>
+</svg>
