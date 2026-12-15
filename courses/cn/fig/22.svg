@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">主机收包与远程写入的四条路径</title>
+<desc id="desc">对照 TCP 收包、用户态直接读取接收队列、驱动入口过滤和单边远程写。接收环存放的是描述符，数据留在缓冲区。</desc>
+<defs>
+ <linearGradient id="base" x2=".2" y2="1"><stop stop-color="#102436"/><stop offset=".5" stop-color="#0b1725"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="steel" x2=".18" y2="1"><stop stop-color="#24445e"/><stop offset="1" stop-color="#0f2031"/></linearGradient>
+ <linearGradient id="streak"><stop stop-color="#49d4fa" stop-opacity="0"/><stop offset="1" stop-color="#86f6ff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#64dbff" stop-opacity=".6"/><stop offset="1" stop-color="#52ccff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#6c9bbf" opacity=".2"/></pattern>
+ <style>
+ text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;fill:#edf6ff;font-size:16px}
+ .h{font-size:23px;font-weight:700}.b{font-weight:600;font-size:17px}.s{font-size:15px;fill:#b3c9dc}.m{font:600 16px Consolas,monospace}
+ .ice{fill:#88f0ff}.gold{fill:#ffcb78}.rose{fill:#ff978c}
+ .wire,.aux,.thin{fill:none;stroke:#76eaff;stroke-width:2}.aux{stroke:#ffc267;stroke-dasharray:5 5;stroke-width:1.7}.thin{stroke:#37516a;stroke-width:1}
+ </style>
+ <g id="pulse"><ellipse rx="22" ry="16" fill="url(#glow)"/><path d="M-31-2H0V2H-31Z" fill="url(#streak)"/><rect x="-6" y="-4" width="12" height="8" rx="2" fill="#d3ffff"/><path d="M-2-3V3" stroke="#2d6982"/></g>
+ <g id="arrow"><path d="M-6-4 4 0-6 4-4 0Z" fill="#90ebff"/></g>
+ <g id="node"><rect x="-52" y="-18" width="104" height="36" rx="7" stroke="currentColor" fill="url(#steel)"/></g>
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect y="57" width="840" height="375" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M26 20v18" stroke="#82edff" stroke-width="4"/>
+ <text class="h" x="41" y="37">主机收包与远程写入的四条路径</text>
+ <text class="s" x="815" y="35" text-anchor="end">100 Gb/s · 最小帧到达间隔 <tspan class="b gold">6.72 ns</tspan></text>
+<path class="thin" d="M24 56H816M24 147H816M24 238H816M24 329H816M24 425H816M164 68V413"/>
+<g class="b">
+ <text class="b" x="26" y="96">传统内核栈</text><text class="s" x="26" y="119">接收 TCP 数据</text>
+ <text class="b ice" x="26" y="187">DPDK 旁路</text><text class="s" x="26" y="210">用户态轮询</text>
+ <text class="b ice" x="26" y="278">原生 XDP</text><text class="s" x="26" y="301">驱动入口决策</text>
+ <text class="b gold" x="26" y="369">RDMA 写</text><text class="s" x="26" y="392">单边操作</text>
+</g>
+<g transform="translate(0 91)" text-anchor="middle"><path class="wire" d="M237 0H758"/><use xlink:href="#node" x="237" color="#77def5"/><text x="237" y="6">网卡 DMA</text><use xlink:href="#arrow" x="311"/><text x="302" y="41" class="s gold">中断唤醒</text><use xlink:href="#node" x="367" color="#f2bb71"/><text x="367" y="6">驱动收包</text><use xlink:href="#arrow" x="441"/><text x="432" y="41" class="s gold">构造 skb</text><use xlink:href="#node" x="497" color="#f2bb71"/><text x="497" y="6">内核协议栈</text><use xlink:href="#arrow" x="571"/><text x="562" y="41" class="s gold">TCP 重组</text><use xlink:href="#node" x="627" color="#f2bb71"/><text x="627" y="6">套接字缓冲</text><use xlink:href="#arrow" x="701"/><text x="692" y="41" class="s gold">复制载荷</text><use xlink:href="#node" x="757" color="#77def5"/><text x="757" y="6">应用读取</text></g>
+<g transform="translate(0 182)" text-anchor="middle"><path class="wire" d="M237 0H758"/><use xlink:href="#node" x="237" color="#77def5"/><text x="237" y="6">网卡 DMA</text><use xlink:href="#arrow" x="311"/><text x="302" y="41" class="s">填入载荷</text><use xlink:href="#node" x="367" color="#77def5"/><text x="367" y="6">预分配池</text><use xlink:href="#arrow" x="441"/><text x="432" y="41" class="s">更新描述符</text><use xlink:href="#node" x="497" color="#77def5"/><text x="497" y="6">接收环</text><use xlink:href="#arrow" x="571"/><text x="562" y="41" class="s">批量取指针</text><use xlink:href="#node" x="627" color="#77def5"/><text x="627" y="6">轮询线程</text><use xlink:href="#arrow" x="701"/><text x="692" y="41" class="s">原地处理</text><use xlink:href="#node" x="757" color="#77def5"/><text x="757" y="6">用户态应用</text></g>
+<g transform="translate(0 364)" text-anchor="middle"><path class="wire" d="M237 0H758"/><use xlink:href="#node" x="237" color="#77def5"/><text x="237" y="6">本地内存</text><use xlink:href="#arrow" x="311"/><text x="302" y="41" class="s">读取数据</text><use xlink:href="#node" x="367" color="#77def5"/><text x="367" y="6">本地 RNIC</text><use xlink:href="#arrow" x="441"/><text x="432" y="41" class="s">分包发送</text><use xlink:href="#node" x="497" color="#77def5"/><text x="497" y="6">网络</text><use xlink:href="#arrow" x="571"/><text x="562" y="41" class="s">到达对端</text><use xlink:href="#node" x="627" color="#77def5"/><text x="627" y="6">对端 RNIC</text><use xlink:href="#arrow" x="701"/><text x="692" y="41" class="s">验权后写入</text><use xlink:href="#node" x="757" color="#77def5"/><text x="757" y="6">已注册内存</text></g>
+<g text-anchor="middle" color="#77def5">
+ <path class="wire" d="M237 284H419M430 284C480 284 470 264 520 264H656M430 284C480 284 470 305 520 305H656"/>
+ <use xlink:href="#node" x="237" y="284"/><text x="237" y="290">接收驱动</text>
+ <use xlink:href="#pulse" x="319" y="284"/><use xlink:href="#arrow" x="343" y="284"/>
+ <path d="M348 284l49-33 49 33-49 33Z" stroke="#7ee3fd" fill="url(#steel)"/><text x="397" y="290">eBPF</text>
+ <text x="550" y="256" class="m ice">PASS</text><text x="550" y="297" class="m gold">DROP</text>
+ <use xlink:href="#arrow" x="651" y="264"/><use xlink:href="#arrow" x="651" y="305"/>
+ <text x="735" y="270">交给内核协议栈</text><text class="gold" x="735" y="311">就地丢弃并回收</text>
+</g>
+<text x="26" y="458" class="s"><tspan class="ice b">看数据走哪条路</tspan>　旁路改变处理位置，XDP 提前筛选，RDMA 把传输交给网卡。</text>
+</g>
+</svg>

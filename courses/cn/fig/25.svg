@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">无线争用取决于接收点</title>
+<desc id="desc">左图两个发送者互不可闻，右图两个接收点都在交叉干扰范围外。下方为 A 经 DIFS 和退避后发起预约，B 返回 CTS，C 设置 NAV 直至 ACK 的时序。</desc>
+<defs>
+ <linearGradient id="base" x2=".2" y2="1"><stop stop-color="#102436"/><stop offset=".5" stop-color="#0b1725"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+ <linearGradient id="steel" x2=".18" y2="1"><stop stop-color="#24445e"/><stop offset="1" stop-color="#0f2031"/></linearGradient>
+ <linearGradient id="streak"><stop stop-color="#49d4fa" stop-opacity="0"/><stop offset="1" stop-color="#86f6ff"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#64dbff" stop-opacity=".6"/><stop offset="1" stop-color="#52ccff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#6c9bbf" opacity=".2"/></pattern>
+ <style>
+ text{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;fill:#edf6ff;font-size:16px}
+ .h{font-size:23px;font-weight:700}.b{font-weight:600;font-size:17px}.s{font-size:15px;fill:#b3c9dc}.m{font:600 16px Consolas,monospace}
+ .ice{fill:#88f0ff}.gold{fill:#ffcb78}.rose{fill:#ff978c}
+ .wire,.aux,.thin{fill:none;stroke:#76eaff;stroke-width:2}.aux{stroke:#ffc267;stroke-dasharray:5 5;stroke-width:1.7}.thin{stroke:#37516a;stroke-width:1}
+ </style>
+ <g id="pulse"><ellipse rx="22" ry="16" fill="url(#glow)"/><path d="M-31-2H0V2H-31Z" fill="url(#streak)"/><rect x="-6" y="-4" width="12" height="8" rx="2" fill="#d3ffff"/><path d="M-2-3V3" stroke="#2d6982"/></g>
+ <g id="arrow"><path d="M-6-4 4 0-6 4-4 0Z" fill="#90ebff"/></g>
+ 
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect y="57" width="840" height="375" fill="url(#grid)"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path d="M26 20v18" stroke="#82edff" stroke-width="4"/>
+ <text class="h" x="41" y="37">无线争用取决于接收点</text>
+ <text class="s" x="814" y="35" text-anchor="end">相邻 8 m · 圆半径 10 m · 阈值模型</text>
+<path class="thin" d="M26 55H814M420 65V251M26 262H814"/>
+<g text-anchor="middle">
+<text class="b rose" x="214" y="79">隐藏终端 · A 和 C 听不见彼此</text>
+<text class="b ice" x="622" y="79">暴露终端 · C 听见了 B</text>
+<text x="214" y="244" class="s">A、C 同发，接收点 B 受干扰</text>
+<text x="622" y="244" class="s">只看数据帧，A 和 D 原可同时接收</text><g stroke="#88f0ff" fill="#88f0ff" transform="translate(162 155)"><circle r="65" fill-opacity=".06" stroke-opacity=".75"/><circle r="44" fill-opacity=".03" stroke-opacity=".36" stroke-dasharray="4 4"/><circle r="23" fill-opacity=".05" stroke-opacity=".4"/></g><g stroke="#ffcb78" fill="#ffcb78" transform="translate(266 155)"><circle r="65" fill-opacity=".06" stroke-opacity=".75"/><circle r="44" fill-opacity=".03" stroke-opacity=".36" stroke-dasharray="4 4"/><circle r="23" fill-opacity=".05" stroke-opacity=".4"/></g><circle cx="162" cy="155" r="14" fill="url(#steel)" stroke="#b8d6ec"/><text x="162" y="161" class="m">A</text><circle cx="214" cy="155" r="14" fill="#69293b" stroke="#ff978c"/><text x="214" y="161" class="m">B</text><circle cx="266" cy="155" r="14" fill="url(#steel)" stroke="#b8d6ec"/><text x="266" y="161" class="m">C</text><g stroke="#88f0ff" fill="#88f0ff" transform="translate(596 155)"><circle r="65" fill-opacity=".06" stroke-opacity=".75"/><circle r="44" fill-opacity=".03" stroke-opacity=".36" stroke-dasharray="4 4"/><circle r="23" fill-opacity=".05" stroke-opacity=".4"/></g><g stroke="#ffcb78" fill="#ffcb78" transform="translate(648 155)"><circle r="65" fill-opacity=".06" stroke-opacity=".75"/><circle r="44" fill-opacity=".03" stroke-opacity=".36" stroke-dasharray="4 4"/><circle r="23" fill-opacity=".05" stroke-opacity=".4"/></g><circle cx="544" cy="155" r="14" fill="url(#steel)" stroke="#b8d6ec"/><text x="544" y="161" class="m">A</text><circle cx="596" cy="155" r="14" fill="url(#steel)" stroke="#b8d6ec"/><text x="596" y="161" class="m">B</text><circle cx="648" cy="155" r="14" fill="url(#steel)" stroke="#b8d6ec"/><text x="648" y="161" class="m">C</text><circle cx="700" cy="155" r="14" fill="url(#steel)" stroke="#b8d6ec"/><text x="700" y="161" class="m">D</text><path d="M177 155h22m-7-4 7 4-7 4M581 155h-22m7-4-7 4 7 4" class="wire"/>
+<path d="M251 155h-22m7-4-7 4 7 4M663 155h22m-7-4 7 4-7 4" fill="none" stroke="#ffcb78" stroke-width="2"/>
+<path d="M611 155h22" stroke="#ff978c" stroke-width="1.8" stroke-dasharray="3 4"/>
+<path d="M208 127l12 12m-12 0 12-12M208 174l12 12m-12 0 12-12" stroke="#ff978c" stroke-width="2"/>
+<text class="s ice" x="505" y="160">收</text><text class="s gold" x="739" y="160">收</text>
+</g>
+<text x="26" y="291" class="b">隐藏终端的预约过程</text><text x="814" y="291" text-anchor="end" class="s">时间向右 · 省略传播时间，间隔未按比例绘制</text>
+<g text-anchor="middle">
+<text class="s" x="53" y="343">A 发送</text><text x="53" y="384" class="s">B 回复</text><text x="53" y="425" class="s">C 监听</text>
+<path class="thin" d="M103 338H809M103 379H809M103 420H809"/>
+<path class="thin" d="M251 311V438M324 311V438M368 311V438M441 311V438M485 311V438M676 311V438M720 311V438M794 311V438" stroke-dasharray="4 4"/>
+<text class="s" x="136" y="318">DIFS</text><text class="s" x="209" y="318">退避</text>
+<text class="s" x="346" y="318">SIFS</text><text class="s" x="463" y="318">SIFS</text><text class="s" x="698" y="318">SIFS</text>
+<path d="M105 331v14m0-7h61m0-7v14" stroke="#7c9bb9" fill="none"/>
+<path d="M171 327H247v22H171ZM190 327v22M209 327v22M228 327v22" fill="#213852" stroke="#6391af"/><rect x="251" y="325" width="73" height="26" rx="4" fill="#88f0ff" fill-opacity=".12" stroke="#88f0ff"/><text x="287.5" y="344" class="ice">RTS</text><rect x="368" y="366" width="73" height="26" rx="4" fill="#ffcb78" fill-opacity=".12" stroke="#ffcb78"/><text x="404.5" y="385" class="gold">CTS</text><rect x="485" y="325" width="191" height="26" rx="4" fill="#88f0ff" fill-opacity=".12" stroke="#88f0ff"/><text x="580.5" y="344" class="ice">DATA</text><rect x="720" y="366" width="74" height="26" rx="4" fill="#ffcb78" fill-opacity=".12" stroke="#ffcb78"/><text x="757" y="385" class="gold">ACK</text><rect x="441" y="407" width="353" height="26" rx="4" fill="#ffcb78" fill-opacity=".12" stroke="#ffcb78"/><text x="617.5" y="426" class="gold">NAV 计时 · 暂缓发起新传输</text><path d="M404 393V420H438l-6-4m6 4-6 4" class="aux"/>
+<text x="249" y="425" class="s">听不到 A 的 RTS，能听到 B 的 CTS</text>
+</g>
+<text x="26" y="461" class="s">短帧间隔 SIFS 让接收方优先回应。C 根据 CTS 中的剩余时长设置 NAV，覆盖本次交换。</text>
+</g>
+</svg>
