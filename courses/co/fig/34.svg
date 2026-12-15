@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">同一条缓存行，写权限如何转手</title><desc id="desc">不同变量也可能共用一条行。将两个独立热点放到不同行，能避免它们反复争抢写权限。</desc>
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#122337"/><stop offset=".56" stop-color="#0a1625"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+<linearGradient id="plate" x2=".25" y2="1"><stop stop-color="#20364b"/><stop offset="1" stop-color="#0d1b2c"/></linearGradient>
+<linearGradient id="rim" x2="1" y2=".4"><stop stop-color="#639196"/><stop offset="1" stop-color="#203748"/></linearGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle r=".8" cx="8" cy="8" fill="#98acce" opacity=".16"/></pattern>
+<marker id="m63ece3" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#63ece3"/></marker>
+<marker id="mffc36f" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc36f"/></marker>
+<marker id="m92b8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#92b8ff"/></marker>
+<marker id="mff847d" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff847d"/></marker>
+<marker id="ma5b9cd" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a5b9cd"/></marker>
+</defs>
+<rect width="840" height="480" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="838" height="478" rx="17" fill="url(#grid)" stroke="url(#rim)"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="28" y="45" fill="#eff7ff" font-size="24" text-anchor="start" font-weight="700">同一条缓存行，写权限如何转手</text>
+<text x="809" y="43" fill="#a5b9cd" font-size="15" text-anchor="end" font-weight="700">CS 61C   /   34</text>
+<path d="M28 66H812" stroke="#365269" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="104" fill="#63ece3" font-size="17" text-anchor="start" font-weight="700">01   总线上可见的三次交接</text>
+<text x="476" y="104" fill="#ffc36f" font-size="17" text-anchor="start" font-weight="700">02   两个计数器的位置</text>
+<path d="M449 90V391" stroke="#365269" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="140" fill="#a5b9cd" font-size="16" text-anchor="middle">事务</text>
+<text x="248" y="140" fill="#a5b9cd" font-size="16" text-anchor="middle">核 0</text>
+<text x="370" y="140" fill="#a5b9cd" font-size="16" text-anchor="middle">核 1</text>
+<text x="100" y="181" fill="#eff7ff" font-size="16" text-anchor="middle">两核读过</text>
+<rect x="194" y="156" width="108" height="38" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="248" y="180.44" fill="#63ece3" font-size="16" text-anchor="middle">S · 20</text>
+<path d="M248 196v18" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<rect x="316" y="156" width="108" height="38" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="370" y="180.44" fill="#63ece3" font-size="16" text-anchor="middle">S · 20</text>
+<path d="M370 196v18" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<text x="100" y="242" fill="#eff7ff" font-size="16" text-anchor="middle">核 0 升级</text>
+<rect x="194" y="217" width="108" height="38" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="248" y="241.44" fill="#ffc36f" font-size="16" text-anchor="middle">M · 40</text>
+<path d="M248 257v18" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<rect x="316" y="217" width="108" height="38" rx="10" stroke="#a5b9cd" fill="url(#plate)"/>
+<text x="370" y="241.44" fill="#a5b9cd" font-size="16" text-anchor="middle">I</text>
+<path d="M370 257v18" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<text x="100" y="303" fill="#eff7ff" font-size="16" text-anchor="middle">核 1 读</text>
+<rect x="194" y="278" width="108" height="38" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="248" y="302.44" fill="#63ece3" font-size="16" text-anchor="middle">S · 40</text>
+<path d="M248 318v18" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<rect x="316" y="278" width="108" height="38" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="370" y="302.44" fill="#63ece3" font-size="16" text-anchor="middle">S · 40</text>
+<path d="M370 318v18" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<text x="100" y="364" fill="#eff7ff" font-size="16" text-anchor="middle">核 1 升级</text>
+<rect x="194" y="339" width="108" height="38" rx="10" stroke="#a5b9cd" fill="url(#plate)"/>
+<text x="248" y="363.44" fill="#a5b9cd" font-size="16" text-anchor="middle">I</text>
+<rect x="316" y="339" width="108" height="38" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="370" y="363.44" fill="#ffc36f" font-size="16" text-anchor="middle">M · 60</text>
+<text x="638" y="151" fill="#a5b9cd" font-size="16" text-anchor="middle">同一行 · 64 B</text>
+<rect x="480" y="168" width="61" height="40" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="510.5" y="193.44" fill="#ffc36f" font-size="16" text-anchor="middle">x₀</text>
+<rect x="545" y="168" width="61" height="40" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="575.5" y="193.44" fill="#ffc36f" font-size="16" text-anchor="middle">x₁</text>
+<rect x="610" y="168" width="191" height="40" rx="10" stroke="#a5b9cd" fill="url(#plate)"/>
+<text x="705.5" y="193.44" fill="#a5b9cd" font-size="16" text-anchor="middle">其余 56 B</text>
+<path d="M514 209v29h63v-26" stroke="#ffc36f" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mffc36f)"/>
+<text x="627" y="259" fill="#ffc36f" font-size="16" text-anchor="middle">交替写入，引发整行失效</text>
+<rect x="480" y="294" width="151" height="49" rx="10" stroke="#365269" fill="url(#plate)"/>
+<rect x="480" y="294" width="65" height="49" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="512.5" y="323.94" fill="#63ece3" font-size="16" text-anchor="middle">x₀</text>
+<text x="587" y="324" fill="#a5b9cd" font-size="14" text-anchor="middle">填充</text>
+<text x="555" y="371" fill="#63ece3" font-size="16" text-anchor="middle">核 0 独写</text>
+<rect x="651" y="294" width="151" height="49" rx="10" stroke="#365269" fill="url(#plate)"/>
+<rect x="651" y="294" width="65" height="49" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="683.5" y="323.94" fill="#63ece3" font-size="16" text-anchor="middle">x₁</text>
+<text x="758" y="324" fill="#a5b9cd" font-size="14" text-anchor="middle">填充</text>
+<text x="726" y="371" fill="#63ece3" font-size="16" text-anchor="middle">核 1 独写</text>
+<rect x="25" y="414" width="790" height="46" rx="11" stroke="#2c465a" fill="#102437"/>
+<circle cx="47" cy="437" r="4" fill="#63ece3"/>
+<text x="63" y="443" fill="#eff7ff" font-size="16" text-anchor="start">不同变量也可能共用一条行。将两个独立热点放到不同行，能避免它们反复争抢写权限。</text>
+</g>
+</svg>

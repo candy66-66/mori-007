@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">四个线程怎样分完一段循环</title><desc id="desc">先保证每项只处理一次，再缩短等待最久的线程。锁只保护最后的合并。</desc>
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#122337"/><stop offset=".56" stop-color="#0a1625"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+<linearGradient id="plate" x2=".25" y2="1"><stop stop-color="#20364b"/><stop offset="1" stop-color="#0d1b2c"/></linearGradient>
+<linearGradient id="rim" x2="1" y2=".4"><stop stop-color="#639196"/><stop offset="1" stop-color="#203748"/></linearGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle r=".8" cx="8" cy="8" fill="#98acce" opacity=".16"/></pattern>
+<marker id="m63ece3" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#63ece3"/></marker>
+<marker id="mffc36f" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc36f"/></marker>
+<marker id="m92b8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#92b8ff"/></marker>
+<marker id="mff847d" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff847d"/></marker>
+<marker id="ma5b9cd" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a5b9cd"/></marker>
+</defs>
+<rect width="840" height="480" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="838" height="478" rx="17" fill="url(#grid)" stroke="url(#rim)"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="28" y="45" fill="#eff7ff" font-size="24" text-anchor="start" font-weight="700">四个线程怎样分完一段循环</text>
+<text x="809" y="43" fill="#a5b9cd" font-size="15" text-anchor="end" font-weight="700">CS 61C   /   32</text>
+<path d="M28 66H812" stroke="#365269" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="103" fill="#63ece3" font-size="17" text-anchor="start" font-weight="700">01   十二项任务分给四个线程</text>
+<text x="47" y="153" fill="#63ece3" font-size="16" text-anchor="middle">T0</text>
+<rect x="80" y="131" width="51" height="33" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="105.5" y="152.94" fill="#63ece3" font-size="16" text-anchor="middle">1</text>
+<rect x="139" y="131" width="51" height="33" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="164.5" y="152.94" fill="#63ece3" font-size="16" text-anchor="middle">2</text>
+<rect x="198" y="131" width="51" height="33" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="223.5" y="152.94" fill="#63ece3" font-size="16" text-anchor="middle">3</text>
+<path d="M251 147h38" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="293" y="131" width="70" height="33" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="328" y="152.94" fill="#63ece3" font-size="16" text-anchor="middle">6</text>
+<text x="47" y="202" fill="#ffc36f" font-size="16" text-anchor="middle">T1</text>
+<rect x="80" y="180" width="51" height="33" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="105.5" y="201.94" fill="#ffc36f" font-size="16" text-anchor="middle">4</text>
+<rect x="139" y="180" width="51" height="33" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="164.5" y="201.94" fill="#ffc36f" font-size="16" text-anchor="middle">5</text>
+<rect x="198" y="180" width="51" height="33" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="223.5" y="201.94" fill="#ffc36f" font-size="16" text-anchor="middle">6</text>
+<path d="M251 196h38" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="293" y="180" width="70" height="33" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="328" y="201.94" fill="#63ece3" font-size="16" text-anchor="middle">15</text>
+<text x="47" y="251" fill="#92b8ff" font-size="16" text-anchor="middle">T2</text>
+<rect x="80" y="229" width="51" height="33" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="105.5" y="250.94" fill="#92b8ff" font-size="16" text-anchor="middle">7</text>
+<rect x="139" y="229" width="51" height="33" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="164.5" y="250.94" fill="#92b8ff" font-size="16" text-anchor="middle">8</text>
+<rect x="198" y="229" width="51" height="33" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="223.5" y="250.94" fill="#92b8ff" font-size="16" text-anchor="middle">9</text>
+<path d="M251 245h38" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="293" y="229" width="70" height="33" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="328" y="250.94" fill="#63ece3" font-size="16" text-anchor="middle">24</text>
+<text x="47" y="300" fill="#eff7ff" font-size="16" text-anchor="middle">T3</text>
+<rect x="80" y="278" width="51" height="33" rx="10" stroke="#eff7ff" fill="url(#plate)"/>
+<text x="105.5" y="299.94" fill="#eff7ff" font-size="16" text-anchor="middle">10</text>
+<rect x="139" y="278" width="51" height="33" rx="10" stroke="#eff7ff" fill="url(#plate)"/>
+<text x="164.5" y="299.94" fill="#eff7ff" font-size="16" text-anchor="middle">11</text>
+<rect x="198" y="278" width="51" height="33" rx="10" stroke="#eff7ff" fill="url(#plate)"/>
+<text x="223.5" y="299.94" fill="#eff7ff" font-size="16" text-anchor="middle">12</text>
+<path d="M251 294h38" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="293" y="278" width="70" height="33" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="328" y="299.94" fill="#63ece3" font-size="16" text-anchor="middle">33</text>
+<path d="M364 147H385V294H364 M364 196H385 M364 245H385 M385 220H412" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="385" cy="220" r="4" fill="#63ece3"/>
+<rect x="394" y="196" width="64" height="48" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="426" y="227.14" fill="#63ece3" font-size="21" text-anchor="middle">78</text>
+<text x="246" y="360" fill="#a5b9cd" font-size="16" text-anchor="middle">连续下标分组，先求四份局部和</text>
+<path d="M481 95V385" stroke="#365269" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="503" y="103" fill="#ffc36f" font-size="17" text-anchor="start" font-weight="700">02   32 次加一的代价</text>
+<text x="505" y="147" fill="#eff7ff" font-size="16" text-anchor="start">单核直接累加</text>
+<text x="800" y="147" fill="#92b8ff" font-size="16" text-anchor="end">32 拍</text>
+<rect x="505" y="162" width="291" height="15" rx="4" stroke="#365269" fill="#102232"/>
+<rect x="505" y="162" width="97" height="15" rx="4" stroke="#92b8ff" fill="#92b8ff"/>
+<text x="505" y="225" fill="#eff7ff" font-size="16" text-anchor="start">四核逐项上锁</text>
+<text x="800" y="225" fill="#ff847d" font-size="16" text-anchor="end">96 拍</text>
+<rect x="505" y="240" width="291" height="15" rx="4" stroke="#365269" fill="#102232"/>
+<rect x="505" y="240" width="291" height="15" rx="4" stroke="#ff847d" fill="#ff847d"/>
+<text x="505" y="303" fill="#eff7ff" font-size="16" text-anchor="start">先局部累加再合并</text>
+<text x="800" y="303" fill="#63ece3" font-size="16" text-anchor="end">20 拍</text>
+<rect x="505" y="318" width="291" height="15" rx="4" stroke="#365269" fill="#102232"/>
+<rect x="505" y="318" width="60.625" height="15" rx="4" stroke="#63ece3" fill="#63ece3"/>
+<text x="650" y="364" fill="#a5b9cd" font-size="16" text-anchor="middle">8 拍计算 ＋ 4 × 3 拍合并</text>
+<rect x="25" y="414" width="790" height="46" rx="11" stroke="#2c465a" fill="#102437"/>
+<circle cx="47" cy="437" r="4" fill="#63ece3"/>
+<text x="63" y="443" fill="#eff7ff" font-size="16" text-anchor="start">先保证每项只处理一次，再缩短等待最久的线程。锁只保护最后的合并。</text>
+</g>
+</svg>

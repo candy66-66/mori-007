@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">Sv32   /   从虚拟地址找到物理页框</title><desc id="desc">普通 4 KiB 页。两级索引各选择一个四字节表项，低 12 位页内偏移全程原样保留。</desc>
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#122337"/><stop offset=".56" stop-color="#0a1625"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+<linearGradient id="plate" x2=".25" y2="1"><stop stop-color="#20364b"/><stop offset="1" stop-color="#0d1b2c"/></linearGradient>
+<linearGradient id="rim" x2="1" y2=".4"><stop stop-color="#639196"/><stop offset="1" stop-color="#203748"/></linearGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle r=".8" cx="8" cy="8" fill="#98acce" opacity=".16"/></pattern>
+<marker id="m63ece3" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#63ece3"/></marker>
+<marker id="mffc36f" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc36f"/></marker>
+<marker id="m92b8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#92b8ff"/></marker>
+<marker id="mff847d" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff847d"/></marker>
+<marker id="ma5b9cd" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a5b9cd"/></marker>
+</defs>
+<rect width="840" height="480" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="838" height="478" rx="17" fill="url(#grid)" stroke="url(#rim)"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="28" y="45" fill="#eff7ff" font-size="24" text-anchor="start" font-weight="700">Sv32   /   从虚拟地址找到物理页框</text>
+<text x="809" y="43" fill="#a5b9cd" font-size="15" text-anchor="end" font-weight="700">CS 61C   /   35</text>
+<path d="M28 66H812" stroke="#365269" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="102" fill="#eff7ff" font-size="16" text-anchor="start">VA</text>
+<text x="30" y="124" fill="#a5b9cd" font-size="14" text-anchor="start">0x12345ABC</text>
+<rect x="145" y="87" width="202.25" height="48" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="246.125" y="116.44" fill="#63ece3" font-size="16" text-anchor="middle">VPN[1]   72</text>
+<rect x="351.25" y="87" width="202.25" height="48" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="452.375" y="116.44" fill="#92b8ff" font-size="16" text-anchor="middle">VPN[0]   837</text>
+<rect x="557.5" y="87" width="243.5" height="48" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="679.25" y="116.44" fill="#ffc36f" font-size="16" text-anchor="middle">偏移   0xABC</text>
+<path d="M245 136v42" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<path d="M454 136v29h138v82H380v9" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<path d="M678 136V337" stroke="#ffc36f" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mffc36f)" stroke-dasharray="5 5"/>
+<text x="32" y="196" fill="#63ece3" font-size="17" text-anchor="start" font-weight="700">根页表</text>
+<text x="32" y="218" fill="#a5b9cd" font-size="14" text-anchor="start">satp 给出起点</text>
+<rect x="146" y="181" width="261" height="47" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="276.5" y="209.94" fill="#63ece3" font-size="16" text-anchor="middle">0x01000000 + 72 × 4</text>
+<path d="M410 204h24" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="437" y="181" width="137" height="47" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="505.5" y="209.94" fill="#63ece3" font-size="16" text-anchor="middle">下级框 0x2000</text>
+<path d="M507 229v11H276v14" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<text x="32" y="277" fill="#92b8ff" font-size="17" text-anchor="start" font-weight="700">下级页表</text>
+<text x="32" y="298" fill="#a5b9cd" font-size="14" text-anchor="start">取合法叶项</text>
+<rect x="146" y="257" width="261" height="47" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="276.5" y="285.94" fill="#92b8ff" font-size="16" text-anchor="middle">0x02000000 + 837 × 4</text>
+<path d="M410 281h24" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="437" y="257" width="180" height="47" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="527" y="285.94" fill="#92b8ff" font-size="16" text-anchor="middle">数据框 0xBEEF</text>
+<path d="M527 306v16H350v16" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<text x="30" y="361" fill="#eff7ff" font-size="16" text-anchor="start">PA</text>
+<text x="30" y="386" fill="#a5b9cd" font-size="14" text-anchor="start">0x0BEEFABC</text>
+<rect x="145" y="341" width="423.05882352941177" height="52" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="356.52941176470586" y="372.44" fill="#92b8ff" font-size="16" text-anchor="middle">PPN    0xBEEF</text>
+<rect x="572.0588235294117" y="341" width="228.94117647058823" height="52" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="686.5294117647059" y="372.44" fill="#ffc36f" font-size="16" text-anchor="middle">偏移    0xABC</text>
+<rect x="25" y="414" width="790" height="46" rx="11" stroke="#2c465a" fill="#102437"/>
+<circle cx="47" cy="437" r="4" fill="#63ece3"/>
+<text x="63" y="443" fill="#eff7ff" font-size="16" text-anchor="start">普通 4 KiB 页。两级索引各选择一个四字节表项，低 12 位页内偏移全程原样保留。</text>
+</g>
+</svg>

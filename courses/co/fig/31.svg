@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">一条向量指令，四条独立通道</title><desc id="desc">向量宽度决定一次算几项。依赖链和数据搬运决定下一条指令能多早开始。</desc>
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#122337"/><stop offset=".56" stop-color="#0a1625"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+<linearGradient id="plate" x2=".25" y2="1"><stop stop-color="#20364b"/><stop offset="1" stop-color="#0d1b2c"/></linearGradient>
+<linearGradient id="rim" x2="1" y2=".4"><stop stop-color="#639196"/><stop offset="1" stop-color="#203748"/></linearGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle r=".8" cx="8" cy="8" fill="#98acce" opacity=".16"/></pattern>
+<marker id="m63ece3" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#63ece3"/></marker>
+<marker id="mffc36f" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc36f"/></marker>
+<marker id="m92b8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#92b8ff"/></marker>
+<marker id="mff847d" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff847d"/></marker>
+<marker id="ma5b9cd" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a5b9cd"/></marker>
+</defs>
+<rect width="840" height="480" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="838" height="478" rx="17" fill="url(#grid)" stroke="url(#rim)"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="28" y="45" fill="#eff7ff" font-size="24" text-anchor="start" font-weight="700">一条向量指令，四条独立通道</text>
+<text x="809" y="43" fill="#a5b9cd" font-size="15" text-anchor="end" font-weight="700">CS 61C   /   31</text>
+<path d="M28 66H812" stroke="#365269" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="103" fill="#63ece3" font-size="17" text-anchor="start" font-weight="700">01   列主序矩阵乘加</text>
+<text x="465" y="103" fill="#ffc36f" font-size="17" text-anchor="start" font-weight="700">02   加载 32 B 的两种路径</text>
+<path d="M437 91V389" stroke="#365269" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="159" fill="#a5b9cd" font-size="16" text-anchor="start">A 的列</text>
+<text x="34" y="237" fill="#a5b9cd" font-size="16" text-anchor="start">广播 B</text>
+<text x="34" y="315" fill="#a5b9cd" font-size="16" text-anchor="start">累加 C</text>
+<rect x="106" y="130" width="66" height="45" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="139" y="158.96" fill="#92b8ff" font-size="19" text-anchor="middle">1</text>
+<path d="M139 176v28" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="106" y="208" width="66" height="45" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="139" y="236.28" fill="#ffc36f" font-size="17" text-anchor="middle">× 2</text>
+<path d="M139 254v28" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="106" y="286" width="66" height="45" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="139" y="314.62" fill="#63ece3" font-size="18" text-anchor="middle">+ 2</text>
+<rect x="186" y="130" width="66" height="45" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="219" y="158.96" fill="#92b8ff" font-size="19" text-anchor="middle">2</text>
+<path d="M219 176v28" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="186" y="208" width="66" height="45" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="219" y="236.28" fill="#ffc36f" font-size="17" text-anchor="middle">× 2</text>
+<path d="M219 254v28" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="186" y="286" width="66" height="45" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="219" y="314.62" fill="#63ece3" font-size="18" text-anchor="middle">+ 4</text>
+<rect x="266" y="130" width="66" height="45" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="299" y="158.96" fill="#92b8ff" font-size="19" text-anchor="middle">3</text>
+<path d="M299 176v28" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="266" y="208" width="66" height="45" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="299" y="236.28" fill="#ffc36f" font-size="17" text-anchor="middle">× 2</text>
+<path d="M299 254v28" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="266" y="286" width="66" height="45" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="299" y="314.62" fill="#63ece3" font-size="18" text-anchor="middle">+ 6</text>
+<rect x="346" y="130" width="66" height="45" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="379" y="158.96" fill="#92b8ff" font-size="19" text-anchor="middle">4</text>
+<path d="M379 176v28" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="346" y="208" width="66" height="45" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="379" y="236.28" fill="#ffc36f" font-size="17" text-anchor="middle">× 2</text>
+<path d="M379 254v28" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="346" y="286" width="66" height="45" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="379" y="314.62" fill="#63ece3" font-size="18" text-anchor="middle">+ 8</text>
+<text x="256" y="371" fill="#eff7ff" font-size="16" text-anchor="middle">四行同时更新，系数只取一次</text>
+<text x="465" y="144" fill="#a5b9cd" font-size="15" text-anchor="start">偏移 16 B  ·  读一行</text>
+<rect x="465" y="157" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="508" y="157" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="551" y="157" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="594" y="157" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="637" y="157" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="680" y="157" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="723" y="157" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="766" y="157" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="508" y="157" width="84" height="39" rx="5" stroke="#63ece3" fill="#166265"/>
+<path d="M636 149v55" stroke="#eff7ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="636" y="223" fill="#a5b9cd" font-size="14" text-anchor="middle">64 B 边界</text>
+<text x="465" y="254" fill="#a5b9cd" font-size="15" text-anchor="start">偏移 48 B  ·  读两行</text>
+<rect x="465" y="267" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="508" y="267" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="551" y="267" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="594" y="267" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="637" y="267" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="680" y="267" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="723" y="267" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="766" y="267" width="41" height="39" rx="4" stroke="#365269" fill="#132739"/>
+<rect x="594" y="267" width="84" height="39" rx="5" stroke="#ffc36f" fill="#604728"/>
+<path d="M636 259v55" stroke="#eff7ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="636" y="333" fill="#a5b9cd" font-size="14" text-anchor="middle">64 B 边界</text>
+<text x="638" y="371" fill="#ffc36f" font-size="17" text-anchor="middle">冷流量     64 B   →   128 B</text>
+<rect x="25" y="414" width="790" height="46" rx="11" stroke="#2c465a" fill="#102437"/>
+<circle cx="47" cy="437" r="4" fill="#63ece3"/>
+<text x="63" y="443" fill="#eff7ff" font-size="16" text-anchor="start">向量宽度决定一次算几项。依赖链和数据搬运决定下一条指令能多早开始。</text>
+</g>
+</svg>

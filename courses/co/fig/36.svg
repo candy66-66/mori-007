@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">一次 lw 的三种地址切法</title><desc id="desc">同一段偏移 0xABC 拆出组号 42 和行内偏移 60。小端读取四字节，写回 s5 = 0x12345678。</desc>
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#122337"/><stop offset=".56" stop-color="#0a1625"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+<linearGradient id="plate" x2=".25" y2="1"><stop stop-color="#20364b"/><stop offset="1" stop-color="#0d1b2c"/></linearGradient>
+<linearGradient id="rim" x2="1" y2=".4"><stop stop-color="#639196"/><stop offset="1" stop-color="#203748"/></linearGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle r=".8" cx="8" cy="8" fill="#98acce" opacity=".16"/></pattern>
+<marker id="m63ece3" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#63ece3"/></marker>
+<marker id="mffc36f" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc36f"/></marker>
+<marker id="m92b8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#92b8ff"/></marker>
+<marker id="mff847d" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff847d"/></marker>
+<marker id="ma5b9cd" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a5b9cd"/></marker>
+</defs>
+<rect width="840" height="480" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="838" height="478" rx="17" fill="url(#grid)" stroke="url(#rim)"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="28" y="45" fill="#eff7ff" font-size="24" text-anchor="start" font-weight="700">一次 lw 的三种地址切法</text>
+<text x="809" y="43" fill="#a5b9cd" font-size="15" text-anchor="end" font-weight="700">CS 61C   /   36</text>
+<path d="M28 66H812" stroke="#365269" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="104" fill="#63ece3" font-size="17" text-anchor="start" font-weight="700">01   虚址 0x12345ABC</text>
+<text x="811" y="104" fill="#a5b9cd" font-size="15" text-anchor="end">32 位虚址   /   4 KiB 页</text>
+<text x="73" y="148" fill="#eff7ff" font-size="17" text-anchor="middle">TLB</text>
+<rect x="128" y="121" width="340" height="44" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="298" y="148.44" fill="#63ece3" font-size="16" text-anchor="middle">标签  0x1234</text>
+<rect x="472" y="121" width="82" height="44" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="513" y="148.44" fill="#92b8ff" font-size="16" text-anchor="middle">组 5</text>
+<rect x="558" y="121" width="254" height="44" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="685" y="148.44" fill="#ffc36f" font-size="16" text-anchor="middle">页内偏移  0xABC</text>
+<path d="M235 167v33" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<path d="M511 167v33" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<path d="M681 167v110" stroke="#ffc36f" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mffc36f)" stroke-dasharray="5 5"/>
+<text x="73" y="227" fill="#eff7ff" font-size="17" text-anchor="middle">翻译</text>
+<rect x="128" y="203" width="218" height="39" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="237" y="227.94" fill="#63ece3" font-size="16" text-anchor="middle">命中或遍历两级页表</text>
+<path d="M347 222h39" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<rect x="389" y="203" width="165" height="39" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="471.5" y="227.94" fill="#92b8ff" font-size="16" text-anchor="middle">PPN  0xBEEF</text>
+<path d="M473 244v32" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<text x="73" y="305" fill="#eff7ff" font-size="17" text-anchor="middle">L1</text>
+<rect x="128" y="280" width="389.14285714285717" height="43" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="322.57142857142856" y="306.94" fill="#92b8ff" font-size="16" text-anchor="middle">物理标签  0xBEEF</text>
+<rect x="521.1428571428571" y="280" width="143.42857142857142" height="43" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="592.8571428571428" y="306.94" fill="#63ece3" font-size="16" text-anchor="middle">组 42</text>
+<rect x="668.5714285714286" y="280" width="143.42857142857142" height="43" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="740.2857142857142" y="306.94" fill="#ffc36f" font-size="16" text-anchor="middle">偏移 60</text>
+<text x="73" y="379" fill="#a5b9cd" font-size="16" text-anchor="middle">第 2 路</text>
+<rect x="128" y="351" width="682" height="39" rx="6" stroke="#365269" fill="#132538"/>
+<text x="341" y="377" fill="#a5b9cd" font-size="15" text-anchor="middle">0 … 59   /   同一缓存行中的前 60 字节</text>
+<rect x="560" y="351" width="58" height="39" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="589" y="376.28" fill="#ffc36f" font-size="17" text-anchor="middle">78</text>
+<rect x="623" y="351" width="58" height="39" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="652" y="376.28" fill="#ffc36f" font-size="17" text-anchor="middle">56</text>
+<rect x="686" y="351" width="58" height="39" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="715" y="376.28" fill="#ffc36f" font-size="17" text-anchor="middle">34</text>
+<rect x="749" y="351" width="58" height="39" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="778" y="376.28" fill="#ffc36f" font-size="17" text-anchor="middle">12</text>
+<path d="M739 324v10H589v15" stroke="#ffc36f" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mffc36f)"/>
+<rect x="25" y="414" width="790" height="46" rx="11" stroke="#2c465a" fill="#102437"/>
+<circle cx="47" cy="437" r="4" fill="#63ece3"/>
+<text x="63" y="443" fill="#eff7ff" font-size="16" text-anchor="start">同一段偏移 0xABC 拆出组号 42 和行内偏移 60。小端读取四字节，写回 s5 = 0x12345678。</text>
+</g>
+</svg>

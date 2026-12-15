@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">锁字的胜者与数据的可见顺序</title><desc id="desc">上图是原子交换争锁，下图是一次性消息发布。读端必须确实看到写端发布的 1。</desc>
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#122337"/><stop offset=".56" stop-color="#0a1625"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+<linearGradient id="plate" x2=".25" y2="1"><stop stop-color="#20364b"/><stop offset="1" stop-color="#0d1b2c"/></linearGradient>
+<linearGradient id="rim" x2="1" y2=".4"><stop stop-color="#639196"/><stop offset="1" stop-color="#203748"/></linearGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle r=".8" cx="8" cy="8" fill="#98acce" opacity=".16"/></pattern>
+<marker id="m63ece3" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#63ece3"/></marker>
+<marker id="mffc36f" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc36f"/></marker>
+<marker id="m92b8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#92b8ff"/></marker>
+<marker id="mff847d" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff847d"/></marker>
+<marker id="ma5b9cd" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a5b9cd"/></marker>
+</defs>
+<rect width="840" height="480" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="838" height="478" rx="17" fill="url(#grid)" stroke="url(#rim)"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="28" y="45" fill="#eff7ff" font-size="24" text-anchor="start" font-weight="700">锁字的胜者与数据的可见顺序</text>
+<text x="809" y="43" fill="#a5b9cd" font-size="15" text-anchor="end" font-weight="700">CS 61C   /   33</text>
+<path d="M28 66H812" stroke="#365269" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="102" fill="#63ece3" font-size="17" text-anchor="start" font-weight="700">01   原子交换只允许一个胜者</text>
+<rect x="34" y="125" width="123" height="44" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="95.5" y="152.78" fill="#92b8ff" font-size="17" text-anchor="middle">初值 0</text>
+<path d="M159 147h33" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="196" y="125" width="123" height="44" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="257.5" y="152.78" fill="#63ece3" font-size="17" text-anchor="middle">核甲写 1</text>
+<path d="M321 147h33" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="358" y="125" width="123" height="44" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="419.5" y="152.78" fill="#92b8ff" font-size="17" text-anchor="middle">锁字 1</text>
+<path d="M483 147h33" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="520" y="125" width="123" height="44" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="581.5" y="152.78" fill="#ffc36f" font-size="17" text-anchor="middle">核乙写 1</text>
+<path d="M645 147h33" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<rect x="682" y="125" width="123" height="44" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="743.5" y="152.78" fill="#92b8ff" font-size="17" text-anchor="middle">仍为 1</text>
+<text x="258" y="196" fill="#63ece3" font-size="16" text-anchor="middle">取回 0，进入</text>
+<text x="582" y="196" fill="#ffc36f" font-size="16" text-anchor="middle">取回 1，等待</text>
+<path d="M30 219H810" stroke="#365269" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="251" fill="#ffc36f" font-size="17" text-anchor="start" font-weight="700">02   发布和读取各守一道顺序</text>
+<text x="62" y="297" fill="#eff7ff" font-size="16" text-anchor="middle">写核</text>
+<rect x="118" y="271" width="180" height="41" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="208" y="297.28" fill="#63ece3" font-size="17" text-anchor="middle">写 data = 42</text>
+<rect x="370" y="271" width="180" height="41" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="460" y="297.28" fill="#63ece3" font-size="17" text-anchor="middle">fence w,w</text>
+<rect x="622" y="271" width="180" height="41" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="712" y="297.28" fill="#63ece3" font-size="17" text-anchor="middle">写 flag = 1</text>
+<path d="M300 292h65" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<path d="M552 292h65" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<text x="62" y="376" fill="#eff7ff" font-size="16" text-anchor="middle">读核</text>
+<rect x="118" y="350" width="180" height="41" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="208" y="376.28" fill="#ffc36f" font-size="17" text-anchor="middle">读 data → 42</text>
+<rect x="370" y="350" width="180" height="41" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="460" y="376.28" fill="#ffc36f" font-size="17" text-anchor="middle">fence r,r</text>
+<rect x="622" y="350" width="180" height="41" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="712" y="376.28" fill="#ffc36f" font-size="17" text-anchor="middle">读 flag → 1</text>
+<path d="M367 371h-65" stroke="#ffc36f" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mffc36f)"/>
+<path d="M619 371h-65" stroke="#ffc36f" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mffc36f)"/>
+<path d="M712 313v34" stroke="#92b8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m92b8ff)"/>
+<text x="728" y="337" fill="#a5b9cd" font-size="14" text-anchor="start">读到</text>
+<rect x="25" y="414" width="790" height="46" rx="11" stroke="#2c465a" fill="#102437"/>
+<circle cx="47" cy="437" r="4" fill="#63ece3"/>
+<text x="63" y="443" fill="#eff7ff" font-size="16" text-anchor="start">上图是原子交换争锁，下图是一次性消息发布。读端必须确实看到写端发布的 1。</text>
+</g>
+</svg>
