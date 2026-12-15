@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="ttl desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="ttl">四个虚拟窗口，四处物理落点</title>
+<desc id="desc">最高两位选择一行段表。数据段长度为 0x1400，虚拟地址 0x4050 中的偏移 0x0050 合法。加物理基址 0x4800 得到 0x4850。各行按映射关系排列，行高不代表容量。</desc>
+<defs>
+<radialGradient id="b" cx="16%" cy="0%" r="104%">
+<stop stop-color="#113044"/>
+<stop offset=".68" stop-color="#07111e"/>
+<stop offset="1" stop-color="#050e19"/>
+</radialGradient>
+<linearGradient id="glass" x2="0" y2="1">
+<stop stop-color="#122438"/>
+<stop offset="1" stop-color="#0a1626"/>
+</linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" stroke="#7fa9bf" fill="none" stroke-opacity=".085"/>
+</pattern>
+<marker id="ice" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#62e4e7"/>
+</marker>
+<marker id="gold" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#ffc27b"/>
+</marker>
+<marker id="alert" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#ff7d75"/>
+</marker>
+  <linearGradient id="night" x2="0" y2="1">
+    <stop stop-color="#0f2031"/>
+<stop offset=".6" stop-color="#0a1625"/>
+<stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1">
+    <stop stop-color="#284a61"/>
+<stop offset=".55" stop-color="#142d41"/>
+<stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="trail">
+<stop stop-color="#62d8f3" stop-opacity="0"/>
+<stop offset="1" stop-color="#a2f5ff"/>
+</linearGradient>
+  <radialGradient id="halo">
+<stop stop-color="#66e6ff" stop-opacity=".55"/>
+<stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+</radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+<circle cx="1" cy="1" r=".7" fill="#89bcdd" opacity=".21"/>
+</pattern>
+  <pattern id="ticks" width="9" height="6" patternUnits="userSpaceOnUse">
+<path d="M1 0V5" stroke="#879cb4" stroke-opacity=".6"/>
+</pattern>
+
+</defs>
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#night)" stroke="none"/>
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#dots)" stroke="none"/>
+<path d="M28 18V37" fill="none" stroke="#62e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="36" fill="#ecf5ff" font-size="22" text-anchor="start" font-weight="650">四个虚拟窗口，四处物理落点</text>
+<text x="812" y="34" fill="#a9bcd3" font-size="15" text-anchor="end" font-weight="550">第 14 讲　·　分段地址翻译</text>
+<path d="M28 52L812 52" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29 70v16" fill="none" stroke="#62e4e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="41" y="84" fill="#ecf5ff" font-size="18" text-anchor="start" font-weight="650">段号 · 虚拟起点</text>
+<path d="M279 70v16" fill="none" stroke="#ffc27b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="291" y="84" fill="#ecf5ff" font-size="18" text-anchor="start" font-weight="650">段名 · 有效长度</text>
+<path d="M625 70v16" fill="none" stroke="#62e4e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="637" y="84" fill="#ecf5ff" font-size="18" text-anchor="start" font-weight="650">段名 · 物理起点</text>
+<path d="M480 298C546 298 555 124 620 124" fill="none" stroke="#0b1624" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 298C546 298 555 124 620 124" fill="none" stroke="#ffc27b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gold)"/>
+<path d="M480 240C546 240 555 298 620 298" fill="none" stroke="#0b1624" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 240C546 240 555 298 620 298" fill="none" stroke="#9fbefa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<path d="M480 124C546 124 555 182 620 182" fill="none" stroke="#0b1624" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 124C546 124 555 182 620 182" fill="none" stroke="#9fbefa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<path d="M480 182C546 182 555 240 620 240" fill="none" stroke="#0b1624" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 182C546 182 555 240 620 240" fill="none" stroke="#62e4e7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<g transform="translate(570 227) rotate(26)">
+<ellipse rx="21" ry="14" fill="url(#halo)"/>
+<path d="M-38-2H0V2H-38Z" fill="url(#trail)"/>
+<rect x="-3" y="-3" width="6" height="6" rx="2" fill="#bcf8ff"/>
+</g>
+<rect x="28" y="102" width="182" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="63" y="130" fill="#9fbefa" font-size="17" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">00</text>
+<path d="M96 112L96 136" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153" y="130" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x0000</text>
+<path d="M211 124L274 124" fill="none" stroke="#9fbefa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<rect x="278" y="102" width="200" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="325" y="130" fill="#9fbefa" font-size="17" text-anchor="middle" font-weight="600">代码段</text>
+<path d="M369 112L369 136" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="423" y="130" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x0800</text>
+<rect x="625" y="102" width="187" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="668" y="130" fill="#ffc27b" font-size="17" text-anchor="middle" font-weight="600">栈段</text>
+<path d="M707 112L707 136" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="759" y="130" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x0000</text>
+<rect x="28" y="160" width="182" height="44" rx="6" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="63" y="188" fill="#62e4e7" font-size="17" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">01</text>
+<path d="M96 170L96 194" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153" y="188" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x4000</text>
+<path d="M211 182L274 182" fill="none" stroke="#62e4e7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<g transform="translate(256 182) rotate(0)">
+<ellipse rx="21" ry="14" fill="url(#halo)"/>
+<path d="M-38-2H0V2H-38Z" fill="url(#trail)"/>
+<rect x="-3" y="-3" width="6" height="6" rx="2" fill="#bcf8ff"/>
+</g>
+<rect x="278" y="160" width="200" height="44" rx="6" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="325" y="188" fill="#62e4e7" font-size="17" text-anchor="middle" font-weight="600">数据段</text>
+<path d="M369 170L369 194" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="423" y="188" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x1400</text>
+<rect x="625" y="160" width="187" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="668" y="188" fill="#9fbefa" font-size="17" text-anchor="middle" font-weight="600">代码段</text>
+<path d="M707 170L707 194" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="759" y="188" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x4000</text>
+<rect x="28" y="218" width="182" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="63" y="246" fill="#9fbefa" font-size="17" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">10</text>
+<path d="M96 228L96 252" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153" y="246" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x8000</text>
+<path d="M211 240L274 240" fill="none" stroke="#9fbefa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<rect x="278" y="218" width="200" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="325" y="246" fill="#9fbefa" font-size="17" text-anchor="middle" font-weight="600">共享段</text>
+<path d="M369 228L369 252" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="423" y="246" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x1000</text>
+<rect x="625" y="218" width="187" height="44" rx="6" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="668" y="246" fill="#62e4e7" font-size="17" text-anchor="middle" font-weight="600">数据段</text>
+<path d="M707 228L707 252" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="759" y="246" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x4800</text>
+<rect x="28" y="276" width="182" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="63" y="304" fill="#ffc27b" font-size="17" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">11</text>
+<path d="M96 286L96 310" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153" y="304" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0xC000</text>
+<path d="M211 298L274 298" fill="none" stroke="#ffc27b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gold)"/>
+<rect x="278" y="276" width="200" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="325" y="304" fill="#ffc27b" font-size="17" text-anchor="middle" font-weight="600">栈段</text>
+<path d="M369 286L369 310" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="423" y="304" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0x3000</text>
+<rect x="625" y="276" width="187" height="44" rx="6" fill="url(#glass)" stroke="#35516e"/>
+<text x="668" y="304" fill="#9fbefa" font-size="17" text-anchor="middle" font-weight="600">共享段</text>
+<path d="M707 286L707 310" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="759" y="304" fill="#ecf5ff" font-size="18" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0xF000</text>
+<path d="M28 339L812 339" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="29" y="370" fill="#ecf5ff" font-size="17" text-anchor="start" font-weight="650">虚拟地址 0x4050</text>
+<text x="278" y="370" fill="#ecf5ff" font-size="17" text-anchor="start" font-weight="650">偏移小于长度，允许读</text>
+<text x="563" y="370" fill="#ecf5ff" font-size="17" text-anchor="start" font-weight="650">物理基址加段内偏移</text>
+<rect x="28" y="388" width="68" height="40" rx="6" fill="#0e2c39" stroke="#62e4e7"/>
+<text x="62" y="414.3" fill="#62e4e7" font-size="18" text-anchor="middle" font-weight="600">01</text>
+<rect x="101" y="388" width="110" height="40" rx="6" fill="#332a21" stroke="#ffc27b"/>
+<text x="156" y="414.3" fill="#ffc27b" font-size="18" text-anchor="middle" font-weight="600">0x0050</text>
+<path d="M216 408L268 408" fill="none" stroke="#62e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<rect x="278" y="388" width="202" height="40" rx="8" fill="url(#metal)" stroke="#ffc27b"/>
+<path d="M287 390h184" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="379" y="414.3" fill="#ffc27b" font-size="18" text-anchor="middle" font-weight="600">0x0050 &lt; 0x1400</text>
+<path d="M485 408L551 408" fill="none" stroke="#62e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<rect x="562" y="388" width="250" height="40" rx="8" fill="url(#metal)" stroke="#62e4e7"/>
+<path d="M571 390h232" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="687" y="413.95" fill="#62e4e7" font-size="17" text-anchor="middle" font-weight="600">0x4800 + 0x0050 = 0x4850</text>
+<text x="62" y="455" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="500">段号</text>
+<text x="156" y="455" fill="#ffc27b" font-size="15" text-anchor="middle" font-weight="500">段内偏移</text>
+<text x="379" y="455" fill="#a9bcd3" font-size="15" text-anchor="middle" font-weight="500">数据段的读权限已通过</text>
+<text x="687" y="455" fill="#a9bcd3" font-size="15" text-anchor="middle" font-weight="500">同一偏移，起点不同</text>
+</svg>

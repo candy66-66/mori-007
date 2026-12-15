@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">一次两级页表遍历</title>
+<desc id="desc">32 位虚拟地址拆成两个 10 位索引和 12 位偏移。目录基址为 0x1000，第 1 项指向 0x8000。再读第 3 项得到页框 0x2A，保留页内偏移 0xABC，得到数据地址 0x2AABC。</desc>
+<defs>
+<linearGradient id="night" x2="0.19" y2="1"><stop offset="0" stop-color="#0f2030"/><stop offset="0.5" stop-color="#091624"/><stop offset="1" stop-color="#070f1b"/></linearGradient>
+<linearGradient id="metal" x2="0.19" y2="1"><stop offset="0" stop-color="#29485d"/><stop offset="0.5" stop-color="#162f45"/><stop offset="1" stop-color="#0c1c2e"/></linearGradient>
+<linearGradient id="cold" x2="0.19" y2="1"><stop offset="0" stop-color="#174359"/><stop offset="0.5" stop-color="#103142"/><stop offset="1" stop-color="#0b202d"/></linearGradient>
+<linearGradient id="amber" x2="0.19" y2="1"><stop offset="0" stop-color="#4b3926"/><stop offset="0.5" stop-color="#30291e"/><stop offset="1" stop-color="#211e1b"/></linearGradient>
+<linearGradient id="indigo" x2="0.19" y2="1"><stop offset="0" stop-color="#253d5f"/><stop offset="0.5" stop-color="#1b2e49"/><stop offset="1" stop-color="#0e1d36"/></linearGradient>
+<linearGradient id="warning" x2="0.19" y2="1"><stop offset="0" stop-color="#482d35"/><stop offset="0.5" stop-color="#301e2a"/><stop offset="1" stop-color="#201724"/></linearGradient>
+<linearGradient id="flare"><stop stop-color="#4cddfe" stop-opacity="0"/><stop offset="1" stop-color="#bdfaff"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#76ebff" stop-opacity=".45"/><stop offset="1" stop-color="#75eaff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}.num{font-family:Consolas,"SFMono-Regular","DejaVu Sans Mono",monospace}</style>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#night)" stroke="none"/>
+<rect x="0" y="51" width="840" height="368" rx="0" fill="url(#grid)" stroke="none"/>
+<path d="M27 20L27 37" stroke="#86e8fb" stroke-width="3" fill="none"/>
+<text x="40" y="36" text-anchor="start" fill="#e8f3fe" font-size="22" font-weight="650">一次两级页表遍历</text>
+<text x="711" y="35" text-anchor="end" fill="#b2c9df" font-size="15" font-weight="500">虚拟地址 0x00403ABC　·　4 KiB 页</text>
+<path d="M729 21L729 36" stroke="#49617a" stroke-width="1.4" fill="none"/>
+<text x="812" y="35" text-anchor="end" fill="#86e8fb" font-size="16" font-weight="600" class="num">OS / 15</text>
+<path d="M26 53L814 53" stroke="#334e66" stroke-width="1" fill="none"/>
+<rect x="26" y="70" width="243" height="66" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M33 72L262 72" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="41" y="94" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="600">目录下标</text>
+<text x="255" y="94" text-anchor="end" fill="#86e8fb" font-size="15" font-weight="600">10 位</text>
+<rect x="37" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="47.3" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="59.1" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="69.4" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="81.2" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="91.5" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="103.30000000000001" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="113.60000000000001" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="125.4" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="135.70000000000002" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="147.5" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="157.8" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="169.60000000000002" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="179.90000000000003" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="191.70000000000002" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="202.00000000000003" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="213.8" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="224.10000000000002" y="121" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">0</text>
+<rect x="235.9" y="104" width="20.6" height="23" rx="3" fill="#86e8fb" stroke="none"/>
+<text x="246.20000000000002" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<path d="M147.5 137L147.5 160" stroke="#86e8fb" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(147.5 160) rotate(90)" fill="#86e8fb"/>
+<rect x="273" y="70" width="243" height="66" rx="7" fill="url(#indigo)" stroke="#94baff"/>
+<path d="M280 72L509 72" stroke="#94baff" stroke-width="1" fill="none" opacity=".28"/>
+<text x="288" y="94" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="600">二级下标</text>
+<text x="502" y="94" text-anchor="end" fill="#94baff" font-size="15" font-weight="600">10 位</text>
+<rect x="284" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="294.3" y="121" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">0</text>
+<rect x="306.1" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="316.40000000000003" y="121" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">0</text>
+<rect x="328.2" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="338.5" y="121" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">0</text>
+<rect x="350.3" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="360.6" y="121" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">0</text>
+<rect x="372.4" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="382.7" y="121" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">0</text>
+<rect x="394.5" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="404.8" y="121" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">0</text>
+<rect x="416.6" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="426.90000000000003" y="121" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">0</text>
+<rect x="438.70000000000005" y="104" width="20.6" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="449.00000000000006" y="121" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">0</text>
+<rect x="460.8" y="104" width="20.6" height="23" rx="3" fill="#94baff" stroke="none"/>
+<text x="471.1" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<rect x="482.9" y="104" width="20.6" height="23" rx="3" fill="#94baff" stroke="none"/>
+<text x="493.2" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<path d="M394.5 137L394.5 160" stroke="#94baff" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(394.5 160) rotate(90)" fill="#94baff"/>
+<rect x="520" y="70" width="294" height="66" rx="7" fill="url(#amber)" stroke="#ffc46c"/>
+<path d="M527 72L807 72" stroke="#ffc46c" stroke-width="1" fill="none" opacity=".28"/>
+<text x="535" y="94" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="600">页内偏移</text>
+<text x="800" y="94" text-anchor="end" fill="#ffc46c" font-size="15" font-weight="600">12 位</text>
+<rect x="531" y="104" width="21.166666666666668" height="23" rx="3" fill="#ffc46c" stroke="none"/>
+<text x="541.5833333333334" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<rect x="553.6666666666666" y="104" width="21.166666666666668" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="564.25" y="121" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600" class="num">0</text>
+<rect x="576.3333333333334" y="104" width="21.166666666666668" height="23" rx="3" fill="#ffc46c" stroke="none"/>
+<text x="586.9166666666667" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<rect x="599" y="104" width="21.166666666666668" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="609.5833333333334" y="121" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600" class="num">0</text>
+<rect x="621.6666666666666" y="104" width="21.166666666666668" height="23" rx="3" fill="#ffc46c" stroke="none"/>
+<text x="632.25" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<rect x="644.3333333333334" y="104" width="21.166666666666668" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="654.9166666666667" y="121" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600" class="num">0</text>
+<rect x="667" y="104" width="21.166666666666668" height="23" rx="3" fill="#ffc46c" stroke="none"/>
+<text x="677.5833333333334" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<rect x="689.6666666666667" y="104" width="21.166666666666668" height="23" rx="3" fill="#ffc46c" stroke="none"/>
+<text x="700.2500000000001" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<rect x="712.3333333333334" y="104" width="21.166666666666668" height="23" rx="3" fill="#ffc46c" stroke="none"/>
+<text x="722.9166666666667" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<rect x="735" y="104" width="21.166666666666668" height="23" rx="3" fill="#ffc46c" stroke="none"/>
+<text x="745.5833333333334" y="121" text-anchor="middle" fill="#081321" font-size="16" font-weight="600" class="num">1</text>
+<rect x="757.6666666666667" y="104" width="21.166666666666668" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="768.2500000000001" y="121" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600" class="num">0</text>
+<rect x="780.3333333333334" y="104" width="21.166666666666668" height="23" rx="3" fill="#0b1b2b" stroke="none"/>
+<text x="790.9166666666667" y="121" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600" class="num">0</text>
+<path d="M667 137L667 160" stroke="#ffc46c" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(667 160) rotate(90)" fill="#ffc46c"/>
+<rect x="26" y="162" width="243" height="178" rx="10" fill="#0c1c2c" stroke="#365570"/>
+<circle cx="50" cy="187" r="12" fill="#081321" stroke="#86e8fb" stroke-width="1.5"/>
+<text x="50" y="192" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">1</text>
+<text x="72" y="193" text-anchor="start" fill="#86e8fb" font-size="18" font-weight="600">页目录</text>
+<text x="255" y="192" text-anchor="end" fill="#e8f3fe" font-size="16" font-weight="500">下标 1</text>
+<text x="147.5" y="222" text-anchor="middle" fill="#b2c9df" font-size="16" font-weight="500">CR3 → 0x1000</text>
+<rect x="38" y="235" width="219" height="38" rx="6" fill="url(#cold)" stroke="#86e8fb"/>
+<text x="147.5" y="260" text-anchor="middle" fill="#86e8fb" font-size="17" font-weight="600" class="num">0x1004 → 0x00008007</text>
+<text x="147.5" y="297" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="500">取出下一级表基址</text>
+<text x="147.5" y="324" text-anchor="middle" fill="#e8f3fe" font-size="21" font-weight="600" class="num">0x8000</text>
+<rect x="273" y="162" width="243" height="178" rx="10" fill="#0c1c2c" stroke="#365570"/>
+<circle cx="297" cy="187" r="12" fill="#081321" stroke="#94baff" stroke-width="1.5"/>
+<text x="297" y="192" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">2</text>
+<text x="319" y="193" text-anchor="start" fill="#94baff" font-size="18" font-weight="600">二级页表</text>
+<text x="502" y="192" text-anchor="end" fill="#e8f3fe" font-size="16" font-weight="500">下标 3</text>
+<text x="394.5" y="222" text-anchor="middle" fill="#b2c9df" font-size="16" font-weight="500">基址  0x8000</text>
+<rect x="285" y="235" width="219" height="38" rx="6" fill="url(#indigo)" stroke="#94baff"/>
+<text x="394.5" y="260" text-anchor="middle" fill="#94baff" font-size="17" font-weight="600" class="num">0x800C → 0x0002A007</text>
+<text x="394.5" y="297" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="500">取出物理页首</text>
+<text x="394.5" y="324" text-anchor="middle" fill="#e8f3fe" font-size="21" font-weight="600" class="num">0x2A000</text>
+<rect x="520" y="162" width="294" height="178" rx="10" fill="#0c1c2c" stroke="#365570"/>
+<circle cx="544" cy="187" r="12" fill="#081321" stroke="#ffc46c" stroke-width="1.5"/>
+<text x="544" y="192" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600" class="num">3</text>
+<text x="566" y="193" text-anchor="start" fill="#ffc46c" font-size="18" font-weight="600">页内定位</text>
+<text x="799" y="193" text-anchor="end" fill="#ffc46c" font-size="18" font-weight="600" class="num">0xABC</text>
+<text x="537" y="222" text-anchor="start" fill="#b2c9df" font-size="14" font-weight="500" class="num">0x2A000</text>
+<text x="797" y="222" text-anchor="end" fill="#b2c9df" font-size="14" font-weight="500" class="num">0x2AFFF</text>
+<rect x="537" y="235" width="14.7" height="38" rx="2" fill="#213e55" stroke="none"/>
+<rect x="553.3" y="235" width="14.7" height="38" rx="2" fill="#294a61" stroke="none"/>
+<rect x="569.6" y="235" width="14.7" height="38" rx="2" fill="#213e55" stroke="none"/>
+<rect x="585.9" y="235" width="14.7" height="38" rx="2" fill="#294a61" stroke="none"/>
+<rect x="602.2" y="235" width="14.7" height="38" rx="2" fill="#213e55" stroke="none"/>
+<rect x="618.5" y="235" width="14.7" height="38" rx="2" fill="#294a61" stroke="none"/>
+<rect x="634.8" y="235" width="14.7" height="38" rx="2" fill="#213e55" stroke="none"/>
+<rect x="651.1" y="235" width="14.7" height="38" rx="2" fill="#294a61" stroke="none"/>
+<rect x="667.4" y="235" width="14.7" height="38" rx="2" fill="#213e55" stroke="none"/>
+<rect x="683.7" y="235" width="14.7" height="38" rx="2" fill="#294a61" stroke="none"/>
+<rect x="700" y="235" width="14.7" height="38" rx="2" fill="#ffbf65" stroke="none"/>
+<rect x="716.3" y="235" width="14.7" height="38" rx="2" fill="#294a61" stroke="none"/>
+<rect x="732.6" y="235" width="14.7" height="38" rx="2" fill="#213e55" stroke="none"/>
+<rect x="748.9" y="235" width="14.7" height="38" rx="2" fill="#294a61" stroke="none"/>
+<rect x="765.2" y="235" width="14.7" height="38" rx="2" fill="#213e55" stroke="none"/>
+<rect x="781.5" y="235" width="14.7" height="38" rx="2" fill="#294a61" stroke="none"/>
+<path d="M707.35 293L707.35 274" stroke="#ffc46c" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(707.35 274) rotate(-90)" fill="#ffc46c"/>
+<text x="667" y="320" text-anchor="middle" fill="#ffc46c" font-size="20" font-weight="600" class="num">0x2A000 + 0xABC</text>
+<path d="M147 340V352H395V340M395 352H667V340" stroke="#4c708b" stroke-width="1.4" fill="none"/>
+<text x="28" y="390" text-anchor="start" fill="#b2c9df" font-size="16" font-weight="600">两次读表</text>
+<text x="140" y="390" text-anchor="start" fill="#86e8fb" font-size="18" font-weight="600" class="num">0x1000 + 1 × 4</text>
+<path d="M292 384L321 384" stroke="#86e8fb" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(321 384) rotate(0)" fill="#86e8fb"/>
+<text x="337" y="390" text-anchor="start" fill="#86e8fb" font-size="18" font-weight="600" class="num">0x1004</text>
+<path d="M451 371L451 397" stroke="#48657d" stroke-width="1.4" fill="none"/>
+<text x="490" y="390" text-anchor="start" fill="#94baff" font-size="18" font-weight="600" class="num">0x8000 + 3 × 4</text>
+<path d="M648 384L678 384" stroke="#94baff" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(678 384) rotate(0)" fill="#94baff"/>
+<text x="694" y="390" text-anchor="start" fill="#94baff" font-size="18" font-weight="600" class="num">0x800C</text>
+<path d="M26 422L814 422" stroke="#334e66" stroke-width="1" fill="none"/>
+<text x="28" y="455" text-anchor="start" fill="#86e8fb" font-size="17" font-weight="600">数据地址　0x2AABC</text>
+<text x="812" y="455" text-anchor="end" fill="#e8f3fe" font-size="16" font-weight="500">低 12 位保持不变。0x800C 中存放的是页表项。</text>
+</g>
+</svg>

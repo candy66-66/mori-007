@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="ttl desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="ttl">进入内核和换线程，是两步决定</title>
+<desc id="desc">时钟中断先在甲的内核栈上保存用户现场。若仍运行甲，恢复原现场；若选择乙，保存甲的内核现场并切到乙的内核栈，先恢复内核执行，再恢复用户态。下图对比先到先服务中的队首顺序。</desc>
+<defs>
+<radialGradient id="b" cx="16%" cy="0%" r="104%">
+<stop stop-color="#113044"/>
+<stop offset=".68" stop-color="#07111e"/>
+<stop offset="1" stop-color="#050e19"/>
+</radialGradient>
+<linearGradient id="glass" x2="0" y2="1">
+<stop stop-color="#122438"/>
+<stop offset="1" stop-color="#0a1626"/>
+</linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" stroke="#7fa9bf" fill="none" stroke-opacity=".085"/>
+</pattern>
+<marker id="ice" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#62e4e7"/>
+</marker>
+<marker id="gold" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#ffc27b"/>
+</marker>
+<marker id="alert" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#ff7d75"/>
+</marker>
+  <linearGradient id="night" x2="0" y2="1">
+    <stop stop-color="#0f2031"/>
+<stop offset=".6" stop-color="#0a1625"/>
+<stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1">
+    <stop stop-color="#284a61"/>
+<stop offset=".55" stop-color="#142d41"/>
+<stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="trail">
+<stop stop-color="#62d8f3" stop-opacity="0"/>
+<stop offset="1" stop-color="#a2f5ff"/>
+</linearGradient>
+  <radialGradient id="halo">
+<stop stop-color="#66e6ff" stop-opacity=".55"/>
+<stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+</radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+<circle cx="1" cy="1" r=".7" fill="#89bcdd" opacity=".21"/>
+</pattern>
+  <pattern id="ticks" width="9" height="6" patternUnits="userSpaceOnUse">
+<path d="M1 0V5" stroke="#879cb4" stroke-opacity=".6"/>
+</pattern>
+
+</defs>
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#night)" stroke="none"/>
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#dots)" stroke="none"/>
+<path d="M28 18V37" fill="none" stroke="#62e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="36" fill="#ecf5ff" font-size="22" text-anchor="start" font-weight="650">进入内核和换线程，是两步决定</text>
+<text x="812" y="34" fill="#a9bcd3" font-size="15" text-anchor="end" font-weight="550">第 10 讲　·　双层切换与调度</text>
+<path d="M28 50L812 50" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 64v16" fill="none" stroke="#62e4e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="78" fill="#ecf5ff" font-size="18" text-anchor="start" font-weight="650">第一层　进出内核</text>
+<text x="811" y="78" fill="#a9bcd3" font-size="15" text-anchor="end" font-weight="500">单核示意　·　两条线程各有自己的内核栈</text>
+<rect x="74" y="97" width="182" height="34" rx="8" fill="url(#metal)" stroke="#62e4e7"/>
+<path d="M83 99h164" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="165" y="119.6" fill="#62e4e7" font-size="16" text-anchor="middle" font-weight="600">甲的用户代码</text>
+<rect x="584" y="97" width="182" height="34" rx="8" fill="url(#metal)" stroke="#ffc27b"/>
+<path d="M593 99h164" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="675" y="119.6" fill="#ffc27b" font-size="16" text-anchor="middle" font-weight="600">乙的用户代码</text>
+<path d="M112 132L112 178" fill="none" stroke="#62e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<path d="M217 178L217 133" fill="none" stroke="#62e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<path d="M676 178L676 133" fill="none" stroke="#ffc27b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gold)"/>
+<text x="95" y="159" fill="#62e4e7" font-size="14" text-anchor="end" font-weight="500">时钟中断</text>
+<text x="232" y="159" fill="#62e4e7" font-size="14" text-anchor="start" font-weight="500">仍选甲，原路返回</text>
+<text x="692" y="159" fill="#ffc27b" font-size="14" text-anchor="start" font-weight="500">恢复乙的用户现场</text>
+<rect x="52" y="178" width="226" height="104" rx="8" fill="url(#glass)" stroke="#35516e"/>
+<rect x="562" y="178" width="226" height="104" rx="8" fill="url(#glass)" stroke="#35516e"/>
+<rect x="63" y="187" width="204" height="32" rx="8" fill="url(#metal)" stroke="#62e4e7"/>
+<path d="M72 189h186" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="165" y="208.25" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">甲的中断帧</text>
+<rect x="63" y="240" width="204" height="32" rx="8" fill="url(#metal)" stroke="#62e4e7"/>
+<path d="M72 242h186" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="165" y="261.25" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">甲的内核现场</text>
+<path d="M165 220L165 239" fill="none" stroke="#62e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ice)"/>
+<rect x="573" y="187" width="204" height="32" rx="8" fill="url(#metal)" stroke="#ffc27b"/>
+<path d="M582 189h186" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="675" y="208.25" fill="#ffc27b" font-size="15" text-anchor="middle" font-weight="600">乙的中断帧</text>
+<rect x="573" y="240" width="204" height="32" rx="8" fill="url(#metal)" stroke="#ffc27b"/>
+<path d="M582 242h186" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="675" y="261.25" fill="#ffc27b" font-size="15" text-anchor="middle" font-weight="600">乙的内核现场</text>
+<path d="M675 239L675 220" fill="none" stroke="#ffc27b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gold)"/>
+<text x="420" y="201" fill="#ecf5ff" font-size="17" text-anchor="middle" font-weight="650">第二层　切换内核栈</text>
+<text x="420" y="227" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="500">保存甲的栈指针，装入乙的栈指针</text>
+<path d="M278 256L560 256" fill="none" stroke="#ffc27b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gold)"/>
+<g transform="translate(350 256) rotate(0)">
+<ellipse rx="21" ry="14" fill="url(#halo)"/>
+<path d="M-38-2H0V2H-38Z" fill="url(#trail)"/>
+<rect x="-3" y="-3" width="6" height="6" rx="2" fill="#bcf8ff"/>
+</g>
+<rect x="370" y="241" width="102" height="30" rx="6" fill="#332a21" stroke="#ffc27b"/>
+<text x="421" y="261.25" fill="#ffc27b" font-size="15" text-anchor="middle" font-weight="600">调度选乙</text>
+<path d="M28 298L812 298" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 312v16" fill="none" stroke="#62e4e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="326" fill="#ecf5ff" font-size="18" text-anchor="start" font-weight="650">同时到达时，排在队首的是谁？</text>
+<text x="810" y="326" fill="#a9bcd3" font-size="14" text-anchor="end" font-weight="500">忽略切换成本，单位为毫秒</text>
+<text x="28" y="365" fill="#ecf5ff" font-size="16" text-anchor="start" font-weight="500">长任务先跑</text>
+<text x="28" y="409" fill="#ecf5ff" font-size="16" text-anchor="start" font-weight="500">短任务先跑</text>
+<rect x="142" y="344" width="357" height="31" rx="5" fill="url(#metal)" stroke="#ffc27b"/>
+<text x="321" y="365" fill="#ffc27b" font-size="15" text-anchor="middle" font-weight="600">24</text>
+<rect x="502" y="344" width="27" height="31" rx="5" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="516" y="365" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">2</text>
+<rect x="532" y="344" width="27" height="31" rx="5" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="546" y="365" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">2</text>
+<rect x="562" y="344" width="27" height="31" rx="5" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="576" y="365" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">2</text>
+<text x="614" y="365" fill="#a9bcd3" font-size="15" text-anchor="start" font-weight="500">平均等待</text>
+<text x="807" y="365" fill="#ffc27b" font-size="17" text-anchor="end" font-weight="650">19.5 毫秒</text>
+<rect x="142" y="388" width="27" height="31" rx="5" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="156" y="409" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">2</text>
+<rect x="172" y="388" width="27" height="31" rx="5" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="186" y="409" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">2</text>
+<rect x="202" y="388" width="27" height="31" rx="5" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="216" y="409" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">2</text>
+<rect x="232" y="388" width="357" height="31" rx="5" fill="url(#metal)" stroke="#ffc27b"/>
+<text x="411" y="409" fill="#ffc27b" font-size="15" text-anchor="middle" font-weight="600">24</text>
+<text x="614" y="409" fill="#a9bcd3" font-size="15" text-anchor="start" font-weight="500">平均等待</text>
+<text x="807" y="409" fill="#62e4e7" font-size="17" text-anchor="end" font-weight="650">3 毫秒</text>
+<rect x="142" y="427" width="450" height="5" rx="0" fill="url(#ticks)" stroke="none"/>
+<text x="142" y="451" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="500">0</text>
+<text x="232" y="451" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="500">6</text>
+<text x="322" y="451" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="500">12</text>
+<text x="412" y="451" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="500">18</text>
+<text x="502" y="451" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="500">24</text>
+<text x="592" y="451" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="500">30</text>
+<text x="615" y="451" fill="#ecf5ff" font-size="15" text-anchor="start" font-weight="500">两次都在第 30 毫秒完成</text>
+</svg>

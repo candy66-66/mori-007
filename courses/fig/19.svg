@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">机械硬盘的一次随机读</title>
+<desc id="desc">蓝色同半径的磁道组成柱面，金色短弧为目标扇区。磁头先移到对应半径，再等待目标扇区转到下方，最后传输数据。平均寻道取五毫秒，合计约九点二四九毫秒。</desc>
+<defs>
+<linearGradient id="night" x2="0.19" y2="1"><stop offset="0" stop-color="#0f2030"/><stop offset="0.5" stop-color="#091624"/><stop offset="1" stop-color="#070f1b"/></linearGradient>
+<linearGradient id="metal" x2="0.19" y2="1"><stop offset="0" stop-color="#29485d"/><stop offset="0.5" stop-color="#162f45"/><stop offset="1" stop-color="#0c1c2e"/></linearGradient>
+<linearGradient id="cold" x2="0.19" y2="1"><stop offset="0" stop-color="#174359"/><stop offset="0.5" stop-color="#103142"/><stop offset="1" stop-color="#0b202d"/></linearGradient>
+<linearGradient id="amber" x2="0.19" y2="1"><stop offset="0" stop-color="#4b3926"/><stop offset="0.5" stop-color="#30291e"/><stop offset="1" stop-color="#211e1b"/></linearGradient>
+<linearGradient id="indigo" x2="0.19" y2="1"><stop offset="0" stop-color="#253d5f"/><stop offset="0.5" stop-color="#1b2e49"/><stop offset="1" stop-color="#0e1d36"/></linearGradient>
+<linearGradient id="warning" x2="0.19" y2="1"><stop offset="0" stop-color="#482d35"/><stop offset="0.5" stop-color="#301e2a"/><stop offset="1" stop-color="#201724"/></linearGradient>
+<linearGradient id="flare"><stop stop-color="#4cddfe" stop-opacity="0"/><stop offset="1" stop-color="#bdfaff"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#76ebff" stop-opacity=".45"/><stop offset="1" stop-color="#75eaff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}.num{font-family:Consolas,"SFMono-Regular","DejaVu Sans Mono",monospace}</style>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#night)" stroke="none"/>
+<rect x="0" y="51" width="840" height="368" rx="0" fill="url(#grid)" stroke="none"/>
+<path d="M27 20L27 37" stroke="#86e8fb" stroke-width="3" fill="none"/>
+<text x="40" y="36" text-anchor="start" fill="#e8f3fe" font-size="22" font-weight="650">机械硬盘的一次随机读</text>
+<text x="711" y="35" text-anchor="end" fill="#b2c9df" font-size="15" font-weight="500">7200 r/min　·　读取 4 KiB　·　50 MB/s</text>
+<path d="M729 21L729 36" stroke="#49617a" stroke-width="1.4" fill="none"/>
+<text x="812" y="35" text-anchor="end" fill="#86e8fb" font-size="16" font-weight="600" class="num">OS / 19</text>
+<path d="M26 53L814 53" stroke="#334e66" stroke-width="1" fill="none"/>
+<path d="M44 275v8a163 68 0 0 0 326 0v-8Z" stroke="#638499" stroke-width="1.3" fill="url(#metal)"/>
+<ellipse cx="207" cy="275" rx="163" ry="68" fill="url(#metal)" stroke="#94bad2" stroke-width="1.3" />
+<path d="M237 275L358 275" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M233 281.3L337.8 306.5" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M222 285.8L282.5 329.6" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M207 287.5L207 338" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M192 285.8L131.5 329.6" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M181 281.3L76.2 306.5" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M177 275L56 275" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M181 268.7L76.2 243.5" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M192 264.2L131.5 220.4" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M207 262.5L207 212" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M222 264.2L282.5 220.4" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M233 268.7L337.8 243.5" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<ellipse cx="207" cy="275" rx="49" ry="20.441717791411044" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="275" rx="69" ry="28.78527607361963" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="275" rx="90" ry="37.54601226993865" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="275" rx="130" ry="54.23312883435583" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="275" rx="149" ry="62.15950920245399" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="275" rx="110" ry="45.88957055214724" fill="none" stroke="#86e8fb" stroke-width="5" stroke-opacity=".2"/>
+<ellipse cx="207" cy="275" rx="110" ry="45.88957055214724" fill="none" stroke="#86e8fb" stroke-width="1.8" />
+<ellipse cx="207" cy="275" rx="34" ry="14" fill="#0a1726" stroke="#8398ac" stroke-width="1.3" />
+<ellipse cx="207" cy="275" rx="24" ry="9" fill="url(#metal)" stroke="#9ab8ce" stroke-width="1" />
+<ellipse cx="207" cy="275" rx="9" ry="3" fill="#afc7dc" stroke="none" stroke-width="1.2" />
+<path d="M97 163V275a110 45.9 0 0 0 220 0V163Z" stroke="none" stroke-width="0" fill="#4da9cc" opacity=".13"/>
+<path d="M185 163V275a22 8 0 0 0 44 0V163Z" stroke="#527189" stroke-width="1.4" fill="url(#metal)"/>
+<path d="M44 163v8a163 68 0 0 0 326 0v-8Z" stroke="#638499" stroke-width="1.3" fill="url(#metal)"/>
+<ellipse cx="207" cy="163" rx="163" ry="68" fill="url(#metal)" stroke="#94bad2" stroke-width="1.3" />
+<path d="M237 163L358 163" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M233 169.3L337.8 194.5" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M222 173.8L282.5 217.6" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M207 175.5L207 226" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M192 173.8L131.5 217.6" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M181 169.3L76.2 194.5" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M177 163L56 163" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M181 156.7L76.2 131.5" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M192 152.2L131.5 108.4" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M207 150.5L207 100" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M222 152.2L282.5 108.4" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<path d="M233 156.7L337.8 131.5" stroke="#58778e" stroke-width="0.8" fill="none"/>
+<ellipse cx="207" cy="163" rx="49" ry="20.441717791411044" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="163" rx="69" ry="28.78527607361963" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="163" rx="90" ry="37.54601226993865" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="163" rx="130" ry="54.23312883435583" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="163" rx="149" ry="62.15950920245399" fill="none" stroke="#5c8097" stroke-width="1" />
+<ellipse cx="207" cy="163" rx="110" ry="45.88957055214724" fill="none" stroke="#86e8fb" stroke-width="5" stroke-opacity=".2"/>
+<ellipse cx="207" cy="163" rx="110" ry="45.88957055214724" fill="none" stroke="#86e8fb" stroke-width="1.8" />
+<ellipse cx="207" cy="163" rx="34" ry="14" fill="#0a1726" stroke="#8398ac" stroke-width="1.3" />
+<ellipse cx="207" cy="163" rx="24" ry="9" fill="url(#metal)" stroke="#9ab8ce" stroke-width="1" />
+<ellipse cx="207" cy="163" rx="9" ry="3" fill="#afc7dc" stroke="none" stroke-width="1.2" />
+<path d="M97 163L97 275" stroke="#86e8fb" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
+<circle cx="97" cy="163" r="3" fill="#86e8fb" stroke="none" stroke-width="1.2"/>
+<circle cx="97" cy="275" r="3" fill="#86e8fb" stroke="none" stroke-width="1.2"/>
+<path d="M317 163L317 275" stroke="#86e8fb" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
+<circle cx="317" cy="163" r="3" fill="#86e8fb" stroke="none" stroke-width="1.2"/>
+<circle cx="317" cy="275" r="3" fill="#86e8fb" stroke="none" stroke-width="1.2"/>
+<path d="M307.5 144.3L370 94L386 107L313.5 147.3Z" stroke="#cedbe6" stroke-width="1.3" fill="url(#metal)"/>
+<circle cx="378" cy="101" r="12" fill="url(#metal)" stroke="#a1bacf" stroke-width="1.4"/>
+<circle cx="378" cy="101" r="5" fill="#5a798e" stroke="#e4f0fa" stroke-width="1.2"/>
+<rect x="299.5" y="140.3" width="16" height="8" fill="#ffd38d" stroke="#ffe2ac" rx="2" transform="rotate(-15 307.5 144.3)"/>
+<path d="M307.5 256.3L370 206L386 219L313.5 259.3Z" stroke="#cedbe6" stroke-width="1.3" fill="url(#metal)"/>
+<circle cx="378" cy="213" r="12" fill="url(#metal)" stroke="#a1bacf" stroke-width="1.4"/>
+<circle cx="378" cy="213" r="5" fill="#5a798e" stroke="#e4f0fa" stroke-width="1.2"/>
+<rect x="299.5" y="252.3" width="16" height="8" fill="#ffd38d" stroke="#ffe2ac" rx="2" transform="rotate(-15 307.5 256.3)"/>
+<path d="M112.7,139.4A110 45.89 0 0 1 152,123.3" stroke="#ffc46c" stroke-width="7" fill="none"/>
+<path d="M92.1,134.2A134 55.90 0 0 1 291.3,119.6" stroke="#ffc46c" stroke-width="1.6" fill="none" stroke-dasharray="4 5"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(291.3 119.6) rotate(26)" fill="#ffc46c"/>
+<text x="99" y="86" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="600">目标扇区</text>
+<path d="M99 94V109L122 130" stroke="#ffc46c" stroke-width="1.25" fill="none"/>
+<text x="312" y="85" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="600">磁头</text>
+<path d="M307 93V124L306 137" stroke="#ffc46c" stroke-width="1.2" fill="none"/>
+<path d="M97 246H49V236" stroke="#86e8fb" stroke-width="1.2" fill="none"/>
+<rect x="17" y="202" width="78" height="28" rx="4" fill="#081321" stroke="none"/>
+<text x="24" y="222" text-anchor="start" fill="#86e8fb" font-size="15" font-weight="600">同一柱面</text>
+<path d="M196 324V359H153" stroke="#86e8fb" stroke-width="1.2" fill="none"/>
+<text x="76" y="364" text-anchor="start" fill="#86e8fb" font-size="15" font-weight="600">同半径磁道</text>
+<path d="M408 73L408 368" stroke="#365367" stroke-width="1.3" fill="none"/>
+<circle cx="441" cy="92" r="12" fill="#081321" stroke="#94baff" stroke-width="1.5"/>
+<text x="441" y="97" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">1</text>
+<text x="464" y="98" text-anchor="start" fill="#94baff" font-size="19" font-weight="600">寻道</text>
+<text x="812" y="98" text-anchor="end" fill="#94baff" font-size="21" font-weight="600" class="num">5.000 ms</text>
+<text x="464" y="126" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="500">磁臂移动到目标磁道</text>
+<text x="464" y="151" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">取平均寻道时间</text>
+<path d="M432 168L814 168" stroke="#2a4456" stroke-width="1.4" fill="none"/>
+<circle cx="441" cy="195" r="12" fill="#081321" stroke="#ffc46c" stroke-width="1.5"/>
+<text x="441" y="200" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600" class="num">2</text>
+<text x="464" y="201" text-anchor="start" fill="#ffc46c" font-size="19" font-weight="600">旋转等待</text>
+<text x="812" y="201" text-anchor="end" fill="#ffc46c" font-size="21" font-weight="600" class="num">4.167 ms</text>
+<text x="464" y="229" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="500">到位后再等半圈</text>
+<text x="464" y="254" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">1000 ÷ 120 ÷ 2</text>
+<path d="M432 271L814 271" stroke="#2a4456" stroke-width="1.4" fill="none"/>
+<circle cx="441" cy="298" r="12" fill="#081321" stroke="#86e8fb" stroke-width="1.5"/>
+<text x="441" y="303" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">3</text>
+<text x="464" y="304" text-anchor="start" fill="#86e8fb" font-size="19" font-weight="600">传输</text>
+<text x="812" y="304" text-anchor="end" fill="#86e8fb" font-size="21" font-weight="600" class="num">0.082 ms</text>
+<text x="464" y="332" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="500">连续读出 4096 字节</text>
+<text x="464" y="357" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">4096 ÷ 50 000 000 × 1000</text>
+<rect x="27" y="390" width="425" height="10" rx="3" fill="#94baff" stroke="none"/>
+<rect x="454" y="390" width="351" height="10" rx="3" fill="#ffc46c" stroke="none"/>
+<rect x="807" y="390" width="7" height="10" rx="2" fill="#86e8fb" stroke="none"/>
+<path d="M26 422L814 422" stroke="#334e66" stroke-width="1" fill="none"/>
+<text x="28" y="455" text-anchor="start" fill="#86e8fb" font-size="17" font-weight="600">合计约 9.249 ms</text>
+<text x="812" y="455" text-anchor="end" fill="#e8f3fe" font-size="16" font-weight="500">本例不计排队和控制器开销。实际传输不到总时间的 1%。</text>
+</g>
+</svg>

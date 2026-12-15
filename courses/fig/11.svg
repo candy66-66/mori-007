@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="ttl desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="ttl">同一颗核上，四个任务怎样轮流跑？</title>
+<desc id="desc">时间片为二十，四个任务同时到达。任务一分三段计算，中间两段等待共七十二；任务二第一轮提前完成。下方对比最短剩余时间和多级反馈队列。</desc>
+<defs>
+<radialGradient id="b" cx="16%" cy="0%" r="104%">
+<stop stop-color="#113044"/>
+<stop offset=".68" stop-color="#07111e"/>
+<stop offset="1" stop-color="#050e19"/>
+</radialGradient>
+<linearGradient id="glass" x2="0" y2="1">
+<stop stop-color="#122438"/>
+<stop offset="1" stop-color="#0a1626"/>
+</linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" stroke="#7fa9bf" fill="none" stroke-opacity=".085"/>
+</pattern>
+<marker id="ice" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#62e4e7"/>
+</marker>
+<marker id="gold" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#ffc27b"/>
+</marker>
+<marker id="alert" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+<path d="M0 0L9 4.5 0 9 2 4.5Z" fill="#ff7d75"/>
+</marker>
+  <linearGradient id="night" x2="0" y2="1">
+    <stop stop-color="#0f2031"/>
+<stop offset=".6" stop-color="#0a1625"/>
+<stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1">
+    <stop stop-color="#284a61"/>
+<stop offset=".55" stop-color="#142d41"/>
+<stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="trail">
+<stop stop-color="#62d8f3" stop-opacity="0"/>
+<stop offset="1" stop-color="#a2f5ff"/>
+</linearGradient>
+  <radialGradient id="halo">
+<stop stop-color="#66e6ff" stop-opacity=".55"/>
+<stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+</radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+<circle cx="1" cy="1" r=".7" fill="#89bcdd" opacity=".21"/>
+</pattern>
+  <pattern id="ticks" width="9" height="6" patternUnits="userSpaceOnUse">
+<path d="M1 0V5" stroke="#879cb4" stroke-opacity=".6"/>
+</pattern>
+
+</defs>
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#night)" stroke="none"/>
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#dots)" stroke="none"/>
+<path d="M28 18V37" fill="none" stroke="#62e4e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="36" fill="#ecf5ff" font-size="22" text-anchor="start" font-weight="650">同一颗核上，四个任务怎样轮流跑？</text>
+<text x="812" y="34" fill="#a9bcd3" font-size="15" text-anchor="end" font-weight="550">第 11 讲　·　时间片轮转</text>
+<path d="M28 52L812 52" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="76" fill="#a9bcd3" font-size="15" text-anchor="start" font-weight="500">四项同时到达　·　每片最多 20 个时间单位　·　忽略切换成本</text>
+<text x="811" y="76" fill="#ffc27b" font-size="14" text-anchor="end" font-weight="500">横轴按时间等比例绘制</text>
+<rect x="114" y="88" width="685" height="5" rx="0" fill="url(#ticks)" stroke="none"/>
+<text x="28" y="142" fill="#62e4e7" font-size="16" text-anchor="start" font-weight="650">任务一</text>
+<rect x="114" y="122" width="685" height="28" rx="4" fill="#102035" stroke="#1e3b54"/>
+<text x="28" y="181" fill="#ffc27b" font-size="16" text-anchor="start" font-weight="650">任务二</text>
+<rect x="114" y="161" width="685" height="28" rx="4" fill="#102035" stroke="#1e3b54"/>
+<text x="28" y="220" fill="#9fbefa" font-size="16" text-anchor="start" font-weight="650">任务三</text>
+<rect x="114" y="200" width="685" height="28" rx="4" fill="#102035" stroke="#1e3b54"/>
+<text x="28" y="259" fill="#bdcee2" font-size="16" text-anchor="start" font-weight="650">任务四</text>
+<rect x="114" y="239" width="685" height="28" rx="4" fill="#102035" stroke="#1e3b54"/>
+<text x="114" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">0</text>
+<path d="M114 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="203.60000000000002" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">20</text>
+<path d="M203.60000000000002 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="239.44" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">28</text>
+<path d="M239.44 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="329.04" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">48</text>
+<path d="M329.04 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="418.64000000000004" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">68</text>
+<path d="M418.64000000000004 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="508.24" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">88</text>
+<path d="M508.24 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="597.84" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">108</text>
+<path d="M597.84 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="615.76" y="291" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">112</text>
+<path d="M615.76 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="674" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">125</text>
+<path d="M674 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="763.6" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">145</text>
+<path d="M763.6 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<text x="799.44" y="110" fill="#a9bcd3" font-size="14" text-anchor="middle" font-weight="600" font-family="Consolas, monospace">153</text>
+<path d="M799.44 115v155" fill="none" stroke="#52718d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<rect x="115" y="122" width="87.60000000000002" height="28" rx="4" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="158.8" y="141" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">20</text>
+<rect x="204.60000000000002" y="161" width="33.839999999999975" height="28" rx="4" fill="url(#metal)" stroke="#ffc27b"/>
+<text x="221.52" y="180" fill="#ffc27b" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">8</text>
+<rect x="240.44" y="200" width="87.60000000000002" height="28" rx="4" fill="url(#metal)" stroke="#9fbefa"/>
+<text x="284.24" y="219" fill="#9fbefa" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">20</text>
+<rect x="330.04" y="239" width="87.60000000000002" height="28" rx="4" fill="url(#metal)" stroke="#bdcee2"/>
+<text x="373.84000000000003" y="258" fill="#bdcee2" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">20</text>
+<rect x="419.64000000000004" y="122" width="87.59999999999997" height="28" rx="4" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="463.44000000000005" y="141" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">20</text>
+<rect x="509.24" y="200" width="87.60000000000002" height="28" rx="4" fill="url(#metal)" stroke="#9fbefa"/>
+<text x="553.04" y="219" fill="#9fbefa" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">20</text>
+<rect x="598.84" y="239" width="15.919999999999959" height="28" rx="4" fill="url(#metal)" stroke="#bdcee2"/>
+<text x="606.8" y="258" fill="#bdcee2" font-size="13" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">4</text>
+<rect x="616.76" y="122" width="56.24000000000001" height="28" rx="4" fill="url(#metal)" stroke="#62e4e7"/>
+<text x="644.88" y="141" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">13</text>
+<rect x="675" y="200" width="87.60000000000002" height="28" rx="4" fill="url(#metal)" stroke="#9fbefa"/>
+<text x="718.8" y="219" fill="#9fbefa" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">20</text>
+<rect x="764.6" y="200" width="33.84000000000003" height="28" rx="4" fill="url(#metal)" stroke="#9fbefa"/>
+<text x="781.52" y="219" fill="#9fbefa" font-size="15" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">8</text>
+<path d="M208.60000000000002 136L413.64000000000004 136" fill="none" stroke="#a9bcd3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<rect x="277.12" y="124" width="68" height="24" rx="4" fill="#102035" stroke="none"/>
+<text x="311.12" y="141" fill="#ecf5ff" font-size="15" text-anchor="middle" font-weight="500">等 48</text>
+<path d="M513.24 136L610.76 136" fill="none" stroke="#a9bcd3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/>
+<rect x="528" y="124" width="68" height="24" rx="4" fill="#102035" stroke="none"/>
+<text x="562" y="141" fill="#ecf5ff" font-size="15" text-anchor="middle" font-weight="500">等 24</text>
+<text x="28" y="298" fill="#62e4e7" font-size="15" text-anchor="start" font-weight="500">任务一等了 48 ＋ 24 ＝ 72。</text>
+<text x="812" y="316" fill="#9fbefa" font-size="14" text-anchor="end" font-weight="500">任务三在 145 处无人竞争，继续运行。</text>
+<path d="M28 333L812 333" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 345v16" fill="none" stroke="#62e4e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="359" fill="#ecf5ff" font-size="18" text-anchor="start" font-weight="650">最短剩余时间</text>
+<path d="M429 345v16" fill="none" stroke="#ffc27b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="441" y="359" fill="#ecf5ff" font-size="18" text-anchor="start" font-weight="650">多级反馈队列</text>
+<text x="28" y="386" fill="#ecf5ff" font-size="15" text-anchor="start" font-weight="500">新来者只需 2 格，当前任务还剩 5 格。</text>
+<text x="28" y="431" fill="#62e4e7" font-size="14" text-anchor="start" font-weight="500">先跑</text>
+<rect x="73" y="410" width="33" height="29" rx="5" fill="url(#metal)" stroke="#62e4e7"/>
+<rect x="110" y="410" width="33" height="29" rx="5" fill="url(#metal)" stroke="#62e4e7"/>
+<rect x="147" y="410" width="33" height="29" rx="5" fill="url(#metal)" stroke="#9fbefa"/>
+<rect x="184" y="410" width="33" height="29" rx="5" fill="url(#metal)" stroke="#9fbefa"/>
+<rect x="221" y="410" width="33" height="29" rx="5" fill="url(#metal)" stroke="#9fbefa"/>
+<rect x="258" y="410" width="33" height="29" rx="5" fill="url(#metal)" stroke="#9fbefa"/>
+<rect x="295" y="410" width="33" height="29" rx="5" fill="url(#metal)" stroke="#9fbefa"/>
+<text x="108" y="457" fill="#62e4e7" font-size="14" text-anchor="middle" font-weight="500">短任务</text>
+<text x="238" y="457" fill="#9fbefa" font-size="14" text-anchor="middle" font-weight="500">原任务的剩余部分</text>
+<path d="M401 347L401 457" fill="none" stroke="#35516e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="430.5" y="378" width="99" height="34" rx="8" fill="url(#metal)" stroke="#62e4e7"/>
+<path d="M439.5 380h81" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="400.25" fill="#62e4e7" font-size="15" text-anchor="middle" font-weight="600">高优先级</text>
+<path d="M532 395L562 395" fill="none" stroke="#ffc27b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gold)"/>
+<rect x="565.5" y="378" width="99" height="34" rx="8" fill="url(#metal)" stroke="#9fbefa"/>
+<path d="M574.5 380h81" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="615" y="400.25" fill="#9fbefa" font-size="15" text-anchor="middle" font-weight="600">中优先级</text>
+<path d="M667 395L697 395" fill="none" stroke="#ffc27b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gold)"/>
+<rect x="700.5" y="378" width="99" height="34" rx="8" fill="url(#metal)" stroke="#ffc27b"/>
+<path d="M709.5 380h81" fill="none" stroke="#81acbd" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="750" y="400.25" fill="#ffc27b" font-size="15" text-anchor="middle" font-weight="600">低优先级</text>
+<text x="430" y="438" fill="#ecf5ff" font-size="15" text-anchor="start" font-weight="500">用完本层预算后降级，定期提升可缓解饥饿。</text>
+</svg>

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">Raft 如何修复分叉的日志</title>
+<desc id="desc">领导人和跟随者前三格相同。领导人尝试核对第五、第四格，均被拒绝。第三格任期二匹配后，从第四格起删除冲突的未提交后缀，追加任期四的 d、e、f。</desc>
+<defs>
+<linearGradient id="night" x2="0.19" y2="1"><stop offset="0" stop-color="#0f2030"/><stop offset="0.5" stop-color="#091624"/><stop offset="1" stop-color="#070f1b"/></linearGradient>
+<linearGradient id="metal" x2="0.19" y2="1"><stop offset="0" stop-color="#29485d"/><stop offset="0.5" stop-color="#162f45"/><stop offset="1" stop-color="#0c1c2e"/></linearGradient>
+<linearGradient id="cold" x2="0.19" y2="1"><stop offset="0" stop-color="#174359"/><stop offset="0.5" stop-color="#103142"/><stop offset="1" stop-color="#0b202d"/></linearGradient>
+<linearGradient id="amber" x2="0.19" y2="1"><stop offset="0" stop-color="#4b3926"/><stop offset="0.5" stop-color="#30291e"/><stop offset="1" stop-color="#211e1b"/></linearGradient>
+<linearGradient id="indigo" x2="0.19" y2="1"><stop offset="0" stop-color="#253d5f"/><stop offset="0.5" stop-color="#1b2e49"/><stop offset="1" stop-color="#0e1d36"/></linearGradient>
+<linearGradient id="warning" x2="0.19" y2="1"><stop offset="0" stop-color="#482d35"/><stop offset="0.5" stop-color="#301e2a"/><stop offset="1" stop-color="#201724"/></linearGradient>
+<linearGradient id="flare"><stop stop-color="#4cddfe" stop-opacity="0"/><stop offset="1" stop-color="#bdfaff"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#76ebff" stop-opacity=".45"/><stop offset="1" stop-color="#75eaff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}.num{font-family:Consolas,"SFMono-Regular","DejaVu Sans Mono",monospace}</style>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#night)" stroke="none"/>
+<rect x="0" y="51" width="840" height="368" rx="0" fill="url(#grid)" stroke="none"/>
+<path d="M27 20L27 37" stroke="#86e8fb" stroke-width="3" fill="none"/>
+<text x="40" y="36" text-anchor="start" fill="#e8f3fe" font-size="22" font-weight="650">Raft 如何修复分叉的日志</text>
+<text x="711" y="35" text-anchor="end" fill="#b2c9df" font-size="15" font-weight="500">领导人任期 4　·　先核对前一条</text>
+<path d="M729 21L729 36" stroke="#49617a" stroke-width="1.4" fill="none"/>
+<text x="812" y="35" text-anchor="end" fill="#86e8fb" font-size="16" font-weight="600" class="num">OS / 21</text>
+<path d="M26 53L814 53" stroke="#334e66" stroke-width="1" fill="none"/>
+<text x="27" y="82" text-anchor="start" fill="#b2c9df" font-size="16" font-weight="500">日志索引</text>
+<text x="195" y="82" text-anchor="middle" fill="#86e8fb" font-size="18" font-weight="600" class="num">1</text>
+<text x="291" y="82" text-anchor="middle" fill="#86e8fb" font-size="18" font-weight="600" class="num">2</text>
+<text x="387" y="82" text-anchor="middle" fill="#86e8fb" font-size="18" font-weight="600" class="num">3</text>
+<text x="483" y="82" text-anchor="middle" fill="#ffc46c" font-size="18" font-weight="600" class="num">4</text>
+<text x="579" y="82" text-anchor="middle" fill="#ffc46c" font-size="18" font-weight="600" class="num">5</text>
+<text x="675" y="82" text-anchor="middle" fill="#ffc46c" font-size="18" font-weight="600" class="num">6</text>
+<text x="771" y="82" text-anchor="middle" fill="#ffc46c" font-size="18" font-weight="600" class="num">7</text>
+<rect x="146" y="91" width="288" height="235" rx="9" fill="#4cd7df" stroke="#67cdde" fill-opacity=".045" stroke-dasharray="5 5"/>
+<path d="M437 89L437 329" stroke="#5d727e" stroke-width="1" fill="none"/>
+<text x="26" y="123" text-anchor="start" fill="#e8f3fe" font-size="18" font-weight="600">领导人</text>
+<text x="26" y="149" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">正确记录</text>
+<rect x="154" y="98" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M161 100L229 100" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="195" y="120" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 1</text>
+<text x="195" y="148" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">a</text>
+<rect x="250" y="98" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M257 100L325 100" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="291" y="120" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 1</text>
+<text x="291" y="148" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">b</text>
+<rect x="346" y="98" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M353 100L421 100" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="387" y="120" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 2</text>
+<text x="387" y="148" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">c</text>
+<rect x="442" y="98" width="82" height="62" rx="7" fill="url(#amber)" stroke="#ffc46c"/>
+<path d="M449 100L517 100" stroke="#ffc46c" stroke-width="1" fill="none" opacity=".28"/>
+<text x="483" y="120" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="550">任期 4</text>
+<text x="483" y="148" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">d</text>
+<rect x="538" y="98" width="82" height="62" rx="7" fill="url(#amber)" stroke="#ffc46c"/>
+<path d="M545 100L613 100" stroke="#ffc46c" stroke-width="1" fill="none" opacity=".28"/>
+<text x="579" y="120" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="550">任期 4</text>
+<text x="579" y="148" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">e</text>
+<rect x="634" y="98" width="82" height="62" rx="7" fill="url(#amber)" stroke="#ffc46c"/>
+<path d="M641 100L709 100" stroke="#ffc46c" stroke-width="1" fill="none" opacity=".28"/>
+<text x="675" y="120" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="550">任期 4</text>
+<text x="675" y="148" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">f</text>
+<rect x="730" y="98" width="82" height="62" rx="7" fill="#0d1827" stroke="#58748c" stroke-dasharray="4 6"/>
+<text x="771" y="135" text-anchor="middle" fill="#7092ab" font-size="16" font-weight="500">空</text>
+<text x="26" y="202" text-anchor="start" fill="#e8f3fe" font-size="18" font-weight="600">跟随者</text>
+<text x="26" y="228" text-anchor="start" fill="#ff8d87" font-size="15" font-weight="500">冲突未提交</text>
+<rect x="154" y="177" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M161 179L229 179" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="195" y="199" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 1</text>
+<text x="195" y="227" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">a</text>
+<rect x="250" y="177" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M257 179L325 179" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="291" y="199" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 1</text>
+<text x="291" y="227" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">b</text>
+<rect x="346" y="177" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M353 179L421 179" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="387" y="199" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 2</text>
+<text x="387" y="227" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">c</text>
+<rect x="442" y="177" width="82" height="62" rx="7" fill="url(#warning)" stroke="#ff8d87"/>
+<path d="M449 179L517 179" stroke="#ff8d87" stroke-width="1" fill="none" opacity=".28"/>
+<text x="483" y="199" text-anchor="middle" fill="#ff8d87" font-size="15" font-weight="550">任期 3</text>
+<text x="483" y="227" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">p</text>
+<rect x="538" y="177" width="82" height="62" rx="7" fill="url(#warning)" stroke="#ff8d87"/>
+<path d="M545 179L613 179" stroke="#ff8d87" stroke-width="1" fill="none" opacity=".28"/>
+<text x="579" y="199" text-anchor="middle" fill="#ff8d87" font-size="15" font-weight="550">任期 3</text>
+<text x="579" y="227" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">q</text>
+<rect x="634" y="177" width="82" height="62" rx="7" fill="url(#warning)" stroke="#ff8d87"/>
+<path d="M641 179L709 179" stroke="#ff8d87" stroke-width="1" fill="none" opacity=".28"/>
+<text x="675" y="199" text-anchor="middle" fill="#ff8d87" font-size="15" font-weight="550">任期 3</text>
+<text x="675" y="227" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">r</text>
+<rect x="730" y="177" width="82" height="62" rx="7" fill="url(#warning)" stroke="#ff8d87"/>
+<path d="M737 179L805 179" stroke="#ff8d87" stroke-width="1" fill="none" opacity=".28"/>
+<text x="771" y="199" text-anchor="middle" fill="#ff8d87" font-size="15" font-weight="550">任期 3</text>
+<text x="771" y="227" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">s</text>
+<text x="26" y="281" text-anchor="start" fill="#e8f3fe" font-size="18" font-weight="600">修复后</text>
+<text x="26" y="307" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">跟随者日志</text>
+<rect x="154" y="256" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M161 258L229 258" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="195" y="278" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 1</text>
+<text x="195" y="306" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">a</text>
+<rect x="250" y="256" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M257 258L325 258" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="291" y="278" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 1</text>
+<text x="291" y="306" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">b</text>
+<rect x="346" y="256" width="82" height="62" rx="7" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M353 258L421 258" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="387" y="278" text-anchor="middle" fill="#86e8fb" font-size="15" font-weight="550">任期 2</text>
+<text x="387" y="306" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">c</text>
+<rect x="442" y="256" width="82" height="62" rx="7" fill="url(#amber)" stroke="#ffc46c"/>
+<path d="M449 258L517 258" stroke="#ffc46c" stroke-width="1" fill="none" opacity=".28"/>
+<text x="483" y="278" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="550">任期 4</text>
+<text x="483" y="306" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">d</text>
+<rect x="538" y="256" width="82" height="62" rx="7" fill="url(#amber)" stroke="#ffc46c"/>
+<path d="M545 258L613 258" stroke="#ffc46c" stroke-width="1" fill="none" opacity=".28"/>
+<text x="579" y="278" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="550">任期 4</text>
+<text x="579" y="306" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">e</text>
+<rect x="634" y="256" width="82" height="62" rx="7" fill="url(#amber)" stroke="#ffc46c"/>
+<path d="M641 258L709 258" stroke="#ffc46c" stroke-width="1" fill="none" opacity=".28"/>
+<text x="675" y="278" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="550">任期 4</text>
+<text x="675" y="306" text-anchor="middle" fill="#e8f3fe" font-size="23" font-weight="600" class="num">f</text>
+<rect x="730" y="256" width="82" height="62" rx="7" fill="#0d1827" stroke="#58748c" stroke-dasharray="4 6"/>
+<text x="771" y="293" text-anchor="middle" fill="#7092ab" font-size="16" font-weight="500">空</text>
+<path d="M483 241L483 254" stroke="#ffc46c" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(483 254) rotate(90)" fill="#ffc46c"/>
+<path d="M579 241L579 254" stroke="#ffc46c" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(579 254) rotate(90)" fill="#ffc46c"/>
+<path d="M675 241L675 254" stroke="#ffc46c" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(675 254) rotate(90)" fill="#ffc46c"/>
+<path d="M27 338L815 338" stroke="#38536a" stroke-width="1.4" fill="none"/>
+<text x="26" y="366" text-anchor="start" fill="#e8f3fe" font-size="17" font-weight="600">核对顺序</text>
+<text x="26" y="393" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">索引 / 任期</text>
+<rect x="150" y="351" width="74" height="30" rx="15" fill="url(#warning)" stroke="#ff8d87"/>
+<text x="187" y="371" text-anchor="middle" fill="#ff8d87" font-size="16" font-weight="600" class="num">5 / 4</text>
+<text x="235" y="372" text-anchor="start" fill="#ff8d87" font-size="16" font-weight="600">拒绝</text>
+<path d="M288 366L351 366" stroke="#7092ab" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(351 366) rotate(0)" fill="#7092ab"/>
+<text x="150" y="403" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">跟随者第 5 格是任期 3</text>
+<rect x="368" y="351" width="74" height="30" rx="15" fill="url(#warning)" stroke="#ff8d87"/>
+<text x="405" y="371" text-anchor="middle" fill="#ff8d87" font-size="16" font-weight="600" class="num">4 / 4</text>
+<text x="453" y="372" text-anchor="start" fill="#ff8d87" font-size="16" font-weight="600">拒绝</text>
+<path d="M506 366L569 366" stroke="#7092ab" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(569 366) rotate(0)" fill="#7092ab"/>
+<text x="368" y="403" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">跟随者第 4 格是任期 3</text>
+<rect x="586" y="351" width="74" height="30" rx="15" fill="url(#cold)" stroke="#86e8fb"/>
+<text x="623" y="371" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">3 / 2</text>
+<text x="671" y="372" text-anchor="start" fill="#86e8fb" font-size="16" font-weight="600">匹配</text>
+<text x="586" y="403" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">从第 4 格追加 d、e、f</text>
+<path d="M26 422L814 422" stroke="#334e66" stroke-width="1" fill="none"/>
+<text x="28" y="455" text-anchor="start" fill="#86e8fb" font-size="17" font-weight="600">保留 a、b、c</text>
+<text x="812" y="455" text-anchor="end" fill="#e8f3fe" font-size="16" font-weight="500">只替换从第 4 格开始冲突的未提交后缀。</text>
+</g>
+</svg>

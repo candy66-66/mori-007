@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">同一串访问，多一框反而多缺一页</title>
+<desc id="desc">12 次访问 A B C D A B E A B C D E，三框缺页九次，四框缺页十次。第七次访问后，三框从旧到新是 A B E，四框是 B C D E。第八九次访问时，三框命中而四框连续缺页。</desc>
+<defs>
+<linearGradient id="night" x2="0.19" y2="1"><stop offset="0" stop-color="#0f2030"/><stop offset="0.5" stop-color="#091624"/><stop offset="1" stop-color="#070f1b"/></linearGradient>
+<linearGradient id="metal" x2="0.19" y2="1"><stop offset="0" stop-color="#29485d"/><stop offset="0.5" stop-color="#162f45"/><stop offset="1" stop-color="#0c1c2e"/></linearGradient>
+<linearGradient id="cold" x2="0.19" y2="1"><stop offset="0" stop-color="#174359"/><stop offset="0.5" stop-color="#103142"/><stop offset="1" stop-color="#0b202d"/></linearGradient>
+<linearGradient id="amber" x2="0.19" y2="1"><stop offset="0" stop-color="#4b3926"/><stop offset="0.5" stop-color="#30291e"/><stop offset="1" stop-color="#211e1b"/></linearGradient>
+<linearGradient id="indigo" x2="0.19" y2="1"><stop offset="0" stop-color="#253d5f"/><stop offset="0.5" stop-color="#1b2e49"/><stop offset="1" stop-color="#0e1d36"/></linearGradient>
+<linearGradient id="warning" x2="0.19" y2="1"><stop offset="0" stop-color="#482d35"/><stop offset="0.5" stop-color="#301e2a"/><stop offset="1" stop-color="#201724"/></linearGradient>
+<linearGradient id="flare"><stop stop-color="#4cddfe" stop-opacity="0"/><stop offset="1" stop-color="#bdfaff"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#76ebff" stop-opacity=".45"/><stop offset="1" stop-color="#75eaff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}.num{font-family:Consolas,"SFMono-Regular","DejaVu Sans Mono",monospace}</style>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#night)" stroke="none"/>
+<rect x="0" y="51" width="840" height="368" rx="0" fill="url(#grid)" stroke="none"/>
+<path d="M27 20L27 37" stroke="#86e8fb" stroke-width="3" fill="none"/>
+<text x="40" y="36" text-anchor="start" fill="#e8f3fe" font-size="22" font-weight="650">同一串访问，多一框反而多缺一页</text>
+<text x="711" y="35" text-anchor="end" fill="#b2c9df" font-size="15" font-weight="500">FIFO　·　初始为空，命中不换序</text>
+<path d="M729 21L729 36" stroke="#49617a" stroke-width="1.4" fill="none"/>
+<text x="812" y="35" text-anchor="end" fill="#86e8fb" font-size="16" font-weight="600" class="num">OS / 17</text>
+<path d="M26 53L814 53" stroke="#334e66" stroke-width="1" fill="none"/>
+<text x="28" y="84" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">访问次序</text>
+<text x="28" y="113" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="600">虚拟页</text>
+<rect x="474" y="63" width="104" height="228" rx="9" fill="#9ceaf3" stroke="#88ddeb" fill-opacity=".045" stroke-dasharray="4 5"/>
+<text x="136" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">1</text>
+<text x="136" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">A</text>
+<text x="188" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">2</text>
+<text x="188" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">B</text>
+<text x="240" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">3</text>
+<text x="240" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">C</text>
+<text x="292" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">4</text>
+<text x="292" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">D</text>
+<text x="344" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">5</text>
+<text x="344" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">A</text>
+<text x="396" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">6</text>
+<text x="396" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">B</text>
+<text x="448" y="84" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="600" class="num">7</text>
+<text x="448" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">E</text>
+<text x="500" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">8</text>
+<text x="500" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">A</text>
+<text x="552" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">9</text>
+<text x="552" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">B</text>
+<text x="604" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">10</text>
+<text x="604" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">C</text>
+<text x="656" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">11</text>
+<text x="656" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">D</text>
+<text x="708" y="84" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="600" class="num">12</text>
+<text x="708" y="114" text-anchor="middle" fill="#e8f3fe" font-size="22" font-weight="600" class="num">E</text>
+<path d="M111 96L111 286" stroke="#385470" stroke-width="1.4" fill="none"/>
+<text x="28" y="154" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="600">3 个页框</text>
+<text x="28" y="184" text-anchor="start" fill="#b2c9df" font-size="14" font-weight="500">累计缺页</text>
+<rect x="114" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="136" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="136" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">1</text>
+<rect x="166" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="188" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="188" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">2</text>
+<rect x="218" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="240" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="240" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">3</text>
+<rect x="270" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="292" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="292" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">4</text>
+<rect x="322" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="344" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="344" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">5</text>
+<rect x="374" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="396" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="396" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">6</text>
+<rect x="426" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="448" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="448" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">7</text>
+<rect x="478" y="130" width="44" height="64" rx="6" fill="url(#cold)" stroke="#86e8fb" stroke-opacity="1"/>
+<text x="500" y="154" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600">中</text>
+<text x="500" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">7</text>
+<rect x="530" y="130" width="44" height="64" rx="6" fill="url(#cold)" stroke="#86e8fb" stroke-opacity="1"/>
+<text x="552" y="154" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600">中</text>
+<text x="552" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">7</text>
+<rect x="582" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="604" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="604" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">8</text>
+<rect x="634" y="130" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="656" y="154" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="656" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">9</text>
+<rect x="686" y="130" width="44" height="64" rx="6" fill="url(#cold)" stroke="#86e8fb" stroke-opacity="0.58"/>
+<text x="708" y="154" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600">中</text>
+<text x="708" y="181" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">9</text>
+<rect x="746" y="130" width="68" height="64" rx="8" fill="url(#metal)" stroke="#7092ab"/>
+<text x="780" y="161" text-anchor="middle" fill="#86e8fb" font-size="25" font-weight="600" class="num">9</text>
+<text x="780" y="183" text-anchor="middle" fill="#b2c9df" font-size="14" font-weight="500">次</text>
+<text x="28" y="242" text-anchor="start" fill="#e8f3fe" font-size="16" font-weight="600">4 个页框</text>
+<text x="28" y="272" text-anchor="start" fill="#b2c9df" font-size="14" font-weight="500">累计缺页</text>
+<rect x="114" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="136" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="136" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">1</text>
+<rect x="166" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="188" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="188" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">2</text>
+<rect x="218" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="240" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="240" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">3</text>
+<rect x="270" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="292" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="292" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">4</text>
+<rect x="322" y="218" width="44" height="64" rx="6" fill="url(#cold)" stroke="#86e8fb" stroke-opacity="0.58"/>
+<text x="344" y="242" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600">中</text>
+<text x="344" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">4</text>
+<rect x="374" y="218" width="44" height="64" rx="6" fill="url(#cold)" stroke="#86e8fb" stroke-opacity="0.58"/>
+<text x="396" y="242" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600">中</text>
+<text x="396" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">4</text>
+<rect x="426" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="448" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="448" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">5</text>
+<rect x="478" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="1"/>
+<text x="500" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="500" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">6</text>
+<rect x="530" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="1"/>
+<text x="552" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="552" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">7</text>
+<rect x="582" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="604" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="604" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">8</text>
+<rect x="634" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="656" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="656" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">9</text>
+<rect x="686" y="218" width="44" height="64" rx="6" fill="url(#amber)" stroke="#ffc46c" stroke-opacity="0.58"/>
+<text x="708" y="242" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">缺</text>
+<text x="708" y="269" text-anchor="middle" fill="#e8f3fe" font-size="19" font-weight="600" class="num">10</text>
+<rect x="746" y="218" width="68" height="64" rx="8" fill="url(#metal)" stroke="#7092ab"/>
+<text x="780" y="249" text-anchor="middle" fill="#ffc46c" font-size="25" font-weight="600" class="num">10</text>
+<text x="780" y="271" text-anchor="middle" fill="#b2c9df" font-size="14" font-weight="500">次</text>
+<text x="780" y="112" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="500">总计</text>
+<path d="M26 300L814 300" stroke="#355169" stroke-width="1.4" fill="none"/>
+<text x="28" y="329" text-anchor="start" fill="#e8f3fe" font-size="18" font-weight="600">第 7 次访问 E 之后</text>
+<text x="28" y="358" text-anchor="start" fill="#b2c9df" font-size="15" font-weight="500">从旧到新排列</text>
+<path d="M28 379L173 379" stroke="#7092ab" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(173 379) rotate(0)" fill="#7092ab"/>
+<text x="234" y="336" text-anchor="middle" fill="#b2c9df" font-size="16" font-weight="500">三框</text>
+<rect x="268" y="310" width="45" height="38" rx="6" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M274 312L307 312" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="290.5" y="335" text-anchor="middle" fill="#e8f3fe" font-size="20" font-weight="600" class="num">A</text>
+<rect x="319" y="310" width="45" height="38" rx="6" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M325 312L358 312" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="341.5" y="335" text-anchor="middle" fill="#e8f3fe" font-size="20" font-weight="600" class="num">B</text>
+<rect x="370" y="310" width="45" height="38" rx="6" fill="url(#metal)" stroke="#7092ab"/>
+<path d="M376 312L409 312" stroke="#7092ab" stroke-width="1" fill="none" opacity=".28"/>
+<text x="392.5" y="335" text-anchor="middle" fill="#e8f3fe" font-size="20" font-weight="600" class="num">E</text>
+<path d="M485 329L518 329" stroke="#86e8fb" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(518 329) rotate(0)" fill="#86e8fb"/>
+<text x="534" y="335" text-anchor="start" fill="#86e8fb" font-size="16" font-weight="600">再次访问 A、B，全部命中</text>
+<text x="234" y="389" text-anchor="middle" fill="#b2c9df" font-size="16" font-weight="500">四框</text>
+<rect x="268" y="363" width="45" height="38" rx="6" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M274 365L307 365" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<text x="290.5" y="388" text-anchor="middle" fill="#e8f3fe" font-size="20" font-weight="600" class="num">B</text>
+<rect x="319" y="363" width="45" height="38" rx="6" fill="url(#metal)" stroke="#7092ab"/>
+<path d="M325 365L358 365" stroke="#7092ab" stroke-width="1" fill="none" opacity=".28"/>
+<text x="341.5" y="388" text-anchor="middle" fill="#e8f3fe" font-size="20" font-weight="600" class="num">C</text>
+<rect x="370" y="363" width="45" height="38" rx="6" fill="url(#metal)" stroke="#7092ab"/>
+<path d="M376 365L409 365" stroke="#7092ab" stroke-width="1" fill="none" opacity=".28"/>
+<text x="392.5" y="388" text-anchor="middle" fill="#e8f3fe" font-size="20" font-weight="600" class="num">D</text>
+<rect x="421" y="363" width="45" height="38" rx="6" fill="url(#metal)" stroke="#7092ab"/>
+<path d="M427 365L460 365" stroke="#7092ab" stroke-width="1" fill="none" opacity=".28"/>
+<text x="443.5" y="388" text-anchor="middle" fill="#e8f3fe" font-size="20" font-weight="600" class="num">E</text>
+<path d="M485 382L518 382" stroke="#ffc46c" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(518 382) rotate(0)" fill="#ffc46c"/>
+<text x="534" y="388" text-anchor="start" fill="#ffc46c" font-size="16" font-weight="600">A 挤掉 B，接着 B 又要调入</text>
+<path d="M26 422L814 422" stroke="#334e66" stroke-width="1" fill="none"/>
+<text x="28" y="455" text-anchor="start" fill="#86e8fb" font-size="17" font-weight="600">Belady 异常</text>
+<text x="812" y="455" text-anchor="end" fill="#e8f3fe" font-size="16" font-weight="500">FIFO 按入队顺序淘汰。增加页框可能改变淘汰顺序。</text>
+</g>
+</svg>

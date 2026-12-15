@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">从路径名到文件的索引节点</title>
+<desc id="desc">假定每个 inode 单独读一次，每层只需读一个目录块。根目录、my、book 各需两次访问，文件 count 的索引节点再读一次。第七次读到文件元数据，还未读正文。</desc>
+<defs>
+<linearGradient id="night" x2="0.19" y2="1"><stop offset="0" stop-color="#0f2030"/><stop offset="0.5" stop-color="#091624"/><stop offset="1" stop-color="#070f1b"/></linearGradient>
+<linearGradient id="metal" x2="0.19" y2="1"><stop offset="0" stop-color="#29485d"/><stop offset="0.5" stop-color="#162f45"/><stop offset="1" stop-color="#0c1c2e"/></linearGradient>
+<linearGradient id="cold" x2="0.19" y2="1"><stop offset="0" stop-color="#174359"/><stop offset="0.5" stop-color="#103142"/><stop offset="1" stop-color="#0b202d"/></linearGradient>
+<linearGradient id="amber" x2="0.19" y2="1"><stop offset="0" stop-color="#4b3926"/><stop offset="0.5" stop-color="#30291e"/><stop offset="1" stop-color="#211e1b"/></linearGradient>
+<linearGradient id="indigo" x2="0.19" y2="1"><stop offset="0" stop-color="#253d5f"/><stop offset="0.5" stop-color="#1b2e49"/><stop offset="1" stop-color="#0e1d36"/></linearGradient>
+<linearGradient id="warning" x2="0.19" y2="1"><stop offset="0" stop-color="#482d35"/><stop offset="0.5" stop-color="#301e2a"/><stop offset="1" stop-color="#201724"/></linearGradient>
+<linearGradient id="flare"><stop stop-color="#4cddfe" stop-opacity="0"/><stop offset="1" stop-color="#bdfaff"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#76ebff" stop-opacity=".45"/><stop offset="1" stop-color="#75eaff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}.num{font-family:Consolas,"SFMono-Regular","DejaVu Sans Mono",monospace}</style>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="840" height="480" rx="0" fill="url(#night)" stroke="none"/>
+<rect x="0" y="51" width="840" height="368" rx="0" fill="url(#grid)" stroke="none"/>
+<path d="M27 20L27 37" stroke="#86e8fb" stroke-width="3" fill="none"/>
+<text x="40" y="36" text-anchor="start" fill="#e8f3fe" font-size="22" font-weight="650">从路径名到文件的索引节点</text>
+<text x="711" y="35" text-anchor="end" fill="#b2c9df" font-size="15" font-weight="500">冷缓存　·　/my/book/count</text>
+<path d="M729 21L729 36" stroke="#49617a" stroke-width="1.4" fill="none"/>
+<text x="812" y="35" text-anchor="end" fill="#86e8fb" font-size="16" font-weight="600" class="num">OS / 20</text>
+<path d="M26 53L814 53" stroke="#334e66" stroke-width="1" fill="none"/>
+<path d="M189 99L239 99" stroke="#7092ab" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(239 99) rotate(0)" fill="#7092ab"/>
+<g transform="translate(77 101)">
+<path d="M-22-10V-17H-5L1-11H22V15H-22Z" stroke="#94baff" stroke-width="1.4" fill="url(#indigo)"/>
+<path d="M-22-5H24L20 16H-22Z" stroke="#86e8fb" stroke-width="1.3" fill="url(#metal)"/>
+<path d="M-14 2L-4 2" stroke="#86e8fb" stroke-width="1.6" fill="none"/>
+</g>
+<text x="133" y="108" text-anchor="middle" fill="#86e8fb" font-size="23" font-weight="600" class="num">/</text>
+<text x="113" y="140" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="500">根目录</text>
+<rect x="26" y="160" width="174" height="82" rx="9" fill="url(#indigo)" stroke="#94baff"/>
+<path d="M35 162L191 162" stroke="#94baff" stroke-width="1" fill="none" opacity=".28"/>
+<circle cx="49" cy="184" r="11" fill="#081321" stroke="#94baff" stroke-width="1.5"/>
+<text x="49" y="189" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">1</text>
+<text x="123" y="190" text-anchor="middle" fill="#e8f3fe" font-size="17" font-weight="600">读取 inode</text>
+<text x="113" y="222" text-anchor="middle" fill="#94baff" font-size="16" font-weight="500">定位目录块</text>
+<path d="M113 243L113 275" stroke="#86e8fb" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(113 275) rotate(90)" fill="#86e8fb"/>
+<rect x="26" y="277" width="174" height="82" rx="9" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M35 279L191 279" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<circle cx="49" cy="301" r="11" fill="#081321" stroke="#86e8fb" stroke-width="1.5"/>
+<text x="49" y="306" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">2</text>
+<text x="123" y="307" text-anchor="middle" fill="#e8f3fe" font-size="17" font-weight="600">读目录块</text>
+<text x="113" y="338" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="500">查找 my</text>
+<path d="M201 318h10q5 0 5-5V206q0-5 5-5h9" stroke="#ffc46c" stroke-width="1.65" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(230 201) rotate(0)" fill="#ffc46c"/>
+<circle cx="216" cy="260" r="3.5" fill="#ffc46c" stroke="none" stroke-width="1.2"/>
+<text x="113" y="392" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="500">得到 my 的编号</text>
+<path d="M394 99L444 99" stroke="#7092ab" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(444 99) rotate(0)" fill="#7092ab"/>
+<g transform="translate(282 101)">
+<path d="M-22-10V-17H-5L1-11H22V15H-22Z" stroke="#94baff" stroke-width="1.4" fill="url(#indigo)"/>
+<path d="M-22-5H24L20 16H-22Z" stroke="#86e8fb" stroke-width="1.3" fill="url(#metal)"/>
+<path d="M-14 2L-4 2" stroke="#86e8fb" stroke-width="1.6" fill="none"/>
+</g>
+<text x="338" y="108" text-anchor="middle" fill="#86e8fb" font-size="23" font-weight="600" class="num">my</text>
+<text x="318" y="140" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="500">子目录</text>
+<rect x="231" y="160" width="174" height="82" rx="9" fill="url(#indigo)" stroke="#94baff"/>
+<path d="M240 162L396 162" stroke="#94baff" stroke-width="1" fill="none" opacity=".28"/>
+<circle cx="254" cy="184" r="11" fill="#081321" stroke="#94baff" stroke-width="1.5"/>
+<text x="254" y="189" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">3</text>
+<text x="328" y="190" text-anchor="middle" fill="#e8f3fe" font-size="17" font-weight="600">读取 inode</text>
+<text x="318" y="222" text-anchor="middle" fill="#94baff" font-size="16" font-weight="500">定位目录块</text>
+<path d="M318 243L318 275" stroke="#86e8fb" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(318 275) rotate(90)" fill="#86e8fb"/>
+<rect x="231" y="277" width="174" height="82" rx="9" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M240 279L396 279" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<circle cx="254" cy="301" r="11" fill="#081321" stroke="#86e8fb" stroke-width="1.5"/>
+<text x="254" y="306" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">4</text>
+<text x="328" y="307" text-anchor="middle" fill="#e8f3fe" font-size="17" font-weight="600">读目录块</text>
+<text x="318" y="338" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="500">查找 book</text>
+<path d="M406 318h10q5 0 5-5V206q0-5 5-5h9" stroke="#ffc46c" stroke-width="1.65" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(435 201) rotate(0)" fill="#ffc46c"/>
+<circle cx="421" cy="260" r="3.5" fill="#ffc46c" stroke="none" stroke-width="1.2"/>
+<text x="318" y="392" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="500">得到 book 的编号</text>
+<path d="M599 99L649 99" stroke="#7092ab" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(649 99) rotate(0)" fill="#7092ab"/>
+<g transform="translate(487 101)">
+<path d="M-22-10V-17H-5L1-11H22V15H-22Z" stroke="#94baff" stroke-width="1.4" fill="url(#indigo)"/>
+<path d="M-22-5H24L20 16H-22Z" stroke="#86e8fb" stroke-width="1.3" fill="url(#metal)"/>
+<path d="M-14 2L-4 2" stroke="#86e8fb" stroke-width="1.6" fill="none"/>
+</g>
+<text x="543" y="108" text-anchor="middle" fill="#86e8fb" font-size="23" font-weight="600" class="num">book</text>
+<text x="523" y="140" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="500">子目录</text>
+<rect x="436" y="160" width="174" height="82" rx="9" fill="url(#indigo)" stroke="#94baff"/>
+<path d="M445 162L601 162" stroke="#94baff" stroke-width="1" fill="none" opacity=".28"/>
+<circle cx="459" cy="184" r="11" fill="#081321" stroke="#94baff" stroke-width="1.5"/>
+<text x="459" y="189" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">5</text>
+<text x="533" y="190" text-anchor="middle" fill="#e8f3fe" font-size="17" font-weight="600">读取 inode</text>
+<text x="523" y="222" text-anchor="middle" fill="#94baff" font-size="16" font-weight="500">定位目录块</text>
+<path d="M523 243L523 275" stroke="#86e8fb" stroke-width="1.85" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(523 275) rotate(90)" fill="#86e8fb"/>
+<rect x="436" y="277" width="174" height="82" rx="9" fill="url(#cold)" stroke="#86e8fb"/>
+<path d="M445 279L601 279" stroke="#86e8fb" stroke-width="1" fill="none" opacity=".28"/>
+<circle cx="459" cy="301" r="11" fill="#081321" stroke="#86e8fb" stroke-width="1.5"/>
+<text x="459" y="306" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="600" class="num">6</text>
+<text x="533" y="307" text-anchor="middle" fill="#e8f3fe" font-size="17" font-weight="600">读目录块</text>
+<text x="523" y="338" text-anchor="middle" fill="#86e8fb" font-size="16" font-weight="500">查找 count</text>
+<path d="M611 318h10q5 0 5-5V206q0-5 5-5h9" stroke="#ffc46c" stroke-width="1.65" fill="none"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(640 201) rotate(0)" fill="#ffc46c"/>
+<circle cx="626" cy="260" r="3.5" fill="#ffc46c" stroke="none" stroke-width="1.2"/>
+<text x="523" y="392" text-anchor="middle" fill="#ffc46c" font-size="15" font-weight="500">得到 count 的编号</text>
+<g transform="translate(683 99)">
+<path d="M-15-20H4L15-9V20H-15ZM4-20V-9H15" stroke="#ffc46c" stroke-width="1.5" fill="url(#amber)"/>
+<path d="M-9-3H9M-9 4H9M-9 11H2" stroke="#ffc46c" stroke-width="1.5" fill="none"/>
+</g>
+<text x="745" y="108" text-anchor="middle" fill="#ffc46c" font-size="23" font-weight="600" class="num">count</text>
+<text x="728" y="140" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="500">普通文件</text>
+<rect x="641" y="160" width="174" height="82" rx="9" fill="url(#indigo)" stroke="#94baff"/>
+<path d="M650 162L806 162" stroke="#94baff" stroke-width="1" fill="none" opacity=".28"/>
+<circle cx="664" cy="184" r="11" fill="#081321" stroke="#94baff" stroke-width="1.5"/>
+<text x="664" y="189" text-anchor="middle" fill="#94baff" font-size="16" font-weight="600" class="num">7</text>
+<text x="738" y="190" text-anchor="middle" fill="#e8f3fe" font-size="17" font-weight="600">读取 inode</text>
+<text x="728" y="222" text-anchor="middle" fill="#94baff" font-size="16" font-weight="500">定位数据块</text>
+<path d="M728 243L728 275" stroke="#7092ab" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
+<path d="M-8-4.5 0 0-8 4.5-6 0Z" transform="translate(728 275) rotate(90)" fill="#7092ab"/>
+<rect x="641" y="277" width="174" height="82" rx="9" fill="#101d29" stroke="#7092ab" stroke-dasharray="5 6"/>
+<text x="728" y="306" text-anchor="middle" fill="#b2c9df" font-size="16" font-weight="600">读取文件正文</text>
+<text x="728" y="337" text-anchor="middle" fill="#ffc46c" font-size="16" font-weight="600">尚未发生</text>
+<text x="728" y="392" text-anchor="middle" fill="#b2c9df" font-size="15" font-weight="500">正文访问另计</text>
+<path d="M26 422L814 422" stroke="#334e66" stroke-width="1" fill="none"/>
+<text x="28" y="455" text-anchor="start" fill="#86e8fb" font-size="17" font-weight="600">3 × 2 + 1 = 7 次读取</text>
+<text x="812" y="455" text-anchor="end" fill="#e8f3fe" font-size="16" font-weight="500">假设每个 inode 单独读一次，查一个名字只需读一个目录块。</text>
+</g>
+</svg>
