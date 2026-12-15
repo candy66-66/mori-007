@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">拥塞信号怎样改变发送行为</title><desc id="desc">Reno 的阈值从 8 起步，窗口达到 12 后三次重复确认触发恢复，恢复后为 6，再增至 10 时超时回 1。100 Mb/s 与最小往返 20 ms 对应 250 kB 的带宽时延积。ECN 支持路由器将拥塞显式标在包上。</desc>
+<defs>
+<linearGradient id="base" x2=".22" y2="1"><stop stop-color="#102435"/><stop offset=".6" stop-color="#0a1625"/><stop offset="1" stop-color="#07121f"/></linearGradient>
+<linearGradient id="panel" x2="1" y2=".15"><stop stop-color="#162e43"/><stop offset=".64" stop-color="#102338"/><stop offset="1" stop-color="#102130"/></linearGradient>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#709abb" opacity=".18"/></pattern>
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect width="840" height="480" fill="url(#grid)"/>
+<g font-family="Segoe UI, Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+<rect x="24" y="23" width="5" height="24" rx="2" fill="#69e4ee" stroke="none" />
+<text x="42" y="44" font-size="23" text-anchor="start" font-weight="700" fill="#eef6ff">丢包、排队与显式拥塞反馈</text>
+<text x="814" y="42" font-size="14" text-anchor="end" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">14   /   TCP RENO + AQM</text>
+<rect x="19" y="62" width="802" height="194" rx="14" fill="url(#panel)" stroke="#284355" />
+<rect x="19" y="269" width="389" height="194" rx="14" fill="url(#panel)" stroke="#284355" />
+<rect x="421" y="269" width="400" height="194" rx="14" fill="url(#panel)" stroke="#284355" />
+<text x="35" y="89" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">Reno  窗口变化</text>
+<text x="502" y="88" font-size="14" text-anchor="middle" font-weight="500" fill="#69e4ee">慢启动</text>
+<text x="601" y="88" font-size="14" text-anchor="middle" font-weight="500" fill="#ffc471">拥塞避免</text>
+<text x="705" y="88" font-size="14" text-anchor="middle" font-weight="500" fill="#9facff">快速恢复</text>
+<path d="M459 83L473 83" stroke="#69e4ee" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M549 83L563 83" stroke="#ffc471" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M653 83L667 83" stroke="#9facff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M63 222L790 222" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="53" y="226" font-size="12" text-anchor="end" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">1</text>
+<path d="M63 195L790 195" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="53" y="199" font-size="12" text-anchor="end" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">4</text>
+<path d="M63 159L790 159" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="53" y="163" font-size="12" text-anchor="end" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">8</text>
+<path d="M63 123L790 123" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="53" y="127" font-size="12" text-anchor="end" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">12</text>
+<text x="49" y="111" font-size="12" text-anchor="middle" font-weight="500" fill="#a3bbcf">MSS</text>
+<path d="M63 232L795 232" stroke="#a3bbcf" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(795 232) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<path d="M63 232L63 109" stroke="#a3bbcf" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(63 109) rotate(-90)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<text x="786" y="247" font-size="12" text-anchor="end" font-weight="500" fill="#a3bbcf">时间 →</text>
+<circle cx="75" cy="222" r="7.7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="75" cy="222" r="2.7" fill="#69e4ee" stroke="none"/>
+<path d="M75 222L115 213" stroke="#69e4ee" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="115" cy="213" r="7.7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="115" cy="213" r="2.7" fill="#69e4ee" stroke="none"/>
+<path d="M115 213L155 195" stroke="#69e4ee" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="155" cy="195" r="7.7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="155" cy="195" r="2.7" fill="#69e4ee" stroke="none"/>
+<path d="M155 195L195 159" stroke="#69e4ee" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="195" cy="159" r="7.7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="195" cy="159" r="2.7" fill="#69e4ee" stroke="none"/>
+<path d="M195 159L235 150" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="235" cy="150" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="235" cy="150" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M235 150L275 141" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="275" cy="141" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="275" cy="141" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M275 141L315 132" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="315" cy="132" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="315" cy="132" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M315 132L355 123" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="355" cy="123" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="355" cy="123" r="2.7" fill="#ffc471" stroke="none"/>
+<circle cx="395" cy="177" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="395" cy="177" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M395 177L435 168" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="435" cy="168" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="435" cy="168" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M435 168L475 159" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="475" cy="159" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="475" cy="159" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M475 159L515 150" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="515" cy="150" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="515" cy="150" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M515 150L555 141" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="555" cy="141" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="555" cy="141" r="2.7" fill="#ffc471" stroke="none"/>
+<circle cx="595" cy="222" r="7.7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="595" cy="222" r="2.7" fill="#69e4ee" stroke="none"/>
+<path d="M595 222L635 213" stroke="#69e4ee" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="635" cy="213" r="7.7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="635" cy="213" r="2.7" fill="#69e4ee" stroke="none"/>
+<path d="M635 213L675 195" stroke="#69e4ee" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="675" cy="195" r="7.7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="675" cy="195" r="2.7" fill="#69e4ee" stroke="none"/>
+<path d="M675 195L715 186" stroke="#69e4ee" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="715" cy="186" r="7.7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="715" cy="186" r="2.7" fill="#69e4ee" stroke="none"/>
+<path d="M715 186L755 177" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="755" cy="177" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="755" cy="177" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M755 177L795 168" stroke="#ffc471" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="795" cy="168" r="7.7" fill="#ffc4711d" stroke="none"/>
+<circle cx="795" cy="168" r="2.7" fill="#ffc471" stroke="none"/>
+<path d="M355 123V150H376V177H395" stroke="#9facff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="355" cy="123" r="8" fill="#9facff1d" stroke="none"/>
+<circle cx="355" cy="123" r="3" fill="#9facff" stroke="none"/>
+<circle cx="376" cy="150" r="8" fill="#9facff1d" stroke="none"/>
+<circle cx="376" cy="150" r="3" fill="#9facff" stroke="none"/>
+<circle cx="395" cy="177" r="8" fill="#9facff1d" stroke="none"/>
+<circle cx="395" cy="177" r="3" fill="#9facff" stroke="none"/>
+<text x="349" y="110" font-size="14" text-anchor="middle" font-weight="600" fill="#9facff">3 次重复 ACK</text>
+<text x="386" y="150" font-size="12" text-anchor="start" font-weight="600" fill="#9facff">9</text>
+<text x="396" y="201" font-size="14" text-anchor="middle" font-weight="500" fill="#9facff">恢复后 6</text>
+<text x="195" y="144" font-size="13" text-anchor="middle" font-weight="500" fill="#69e4ee">阈值 8</text>
+<path d="M555 141L575 222" stroke="#ff827f" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(575 222) rotate(76.13031356149496)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ff827f"/>
+<circle cx="555" cy="141" r="8" fill="#ff827f1d" stroke="none"/>
+<circle cx="555" cy="141" r="3" fill="#ff827f" stroke="none"/>
+<circle cx="575" cy="222" r="8" fill="#ff827f1d" stroke="none"/>
+<circle cx="575" cy="222" r="3" fill="#ff827f" stroke="none"/>
+<text x="575" y="124" font-size="14" text-anchor="middle" font-weight="600" fill="#ff827f">超时  10 → 1</text>
+<text x="677" y="167" font-size="13" text-anchor="middle" font-weight="500" fill="#69e4ee">新阈值 5</text>
+<text x="36" y="296" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">BBR   /   在途量与排队</text>
+<text x="392" y="295" font-size="13" text-anchor="end" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">100 Mb/s</text>
+<path d="M53 415L385 415" stroke="#a3bbcf" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(385 415) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<path d="M53 415L53 320" stroke="#a3bbcf" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(53 320) rotate(-90)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<path d="M55 397L148 397" stroke="#ffc471" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M148 397L360 325" stroke="#ff827f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M55 413L148 341H360" stroke="#69e4ee" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M148 341L148 415" stroke="#a3bbcf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<circle cx="148" cy="341" r="8" fill="#69e4ee1d" stroke="none"/>
+<circle cx="148" cy="341" r="3" fill="#69e4ee" stroke="none"/>
+<circle cx="148" cy="397" r="8" fill="#ffc4711d" stroke="none"/>
+<circle cx="148" cy="397" r="3" fill="#ffc471" stroke="none"/>
+<text x="150" y="331" font-size="13" text-anchor="middle" font-weight="500" fill="#69e4ee">满带宽</text>
+<text x="387" y="319" font-size="12" text-anchor="end" font-weight="600" fill="#ff827f">RTT 500 ms</text>
+<text x="91" y="390" font-size="12" text-anchor="middle" font-weight="500" fill="#ffc471">20 ms</text>
+<text x="372" y="391" font-size="13" text-anchor="end" font-weight="500" fill="#ff827f">排队增加 480 ms</text>
+<text x="148" y="431" font-size="13" text-anchor="middle" font-weight="500" fill="#69e4ee">BDP 250 kB</text>
+<text x="380" y="431" font-size="12" text-anchor="end" font-weight="500" fill="#a3bbcf">在途量 →</text>
+<text x="36" y="451" font-size="13" text-anchor="start" font-weight="500" fill="#eef6ff">拐点后，更多在途数据主要增加等待时间。</text>
+<text x="437" y="296" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">ECN   /   经典 TCP 反馈</text>
+<text x="481" y="321" font-size="14" text-anchor="middle" font-weight="500" fill="#69e4ee">发送端</text>
+<path d="M481 328L481 421" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="620" y="321" font-size="14" text-anchor="middle" font-weight="500" fill="#ffc471">路由器</text>
+<path d="M620 328L620 421" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="760" y="321" font-size="14" text-anchor="middle" font-weight="500" fill="#69e4ee">接收端</text>
+<path d="M760 328L760 421" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M481 349L620 349" stroke="#69e4ee" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(620 349) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<path d="M620 349L760 349" stroke="#ffc471" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(760 349) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<text x="550" y="342" font-size="13" text-anchor="middle" font-weight="500" fill="#69e4ee">ECT</text>
+<text x="690" y="342" font-size="13" text-anchor="middle" font-weight="500" fill="#ffc471">标记 CE</text>
+<circle cx="620" cy="349" r="8" fill="#ffc4711d" stroke="none"/>
+<circle cx="620" cy="349" r="3" fill="#ffc471" stroke="none"/>
+<path d="M760 382L481 382" stroke="#ffc471" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(481 382) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<text x="620" y="375" font-size="14" text-anchor="middle" font-weight="500" fill="#ffc471">ACK 携带 ECE</text>
+<path d="M481 416L760 416" stroke="#69e4ee" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(760 416) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<text x="620" y="408" font-size="14" text-anchor="middle" font-weight="500" fill="#69e4ee">降低窗口后发送 CWR</text>
+<text x="437" y="447" font-size="14" text-anchor="start" font-weight="500" fill="#eef6ff">需双方支持，严重拥塞仍可能导致丢包。</text>
+</g></svg>

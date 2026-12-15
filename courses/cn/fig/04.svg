@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">互联网的分工：统一接口、端到端验收、命运共享</title>
+  <desc id="desc">左侧多种应用经由传输层汇入 IP，再接入不同链路。右侧两端各自保留进度和文件摘要，主路径中断后改走备用路径，接收端读回文件核验，确认回到发送端。</desc>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0.84" y2="1">
+      <stop stop-color="#101e2e"/><stop offset="1" stop-color="#08111f"/>
+    </linearGradient>
+    <linearGradient id="chip" x2="0" y2="1">
+      <stop stop-color="#205161"/><stop offset="1" stop-color="#103041"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#5bbec9"/><stop offset=".5" stop-color="#a3fff9"/><stop offset="1" stop-color="#5bbec9"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop stop-color="#46efe7" stop-opacity=".19"/><stop offset="1" stop-color="#46efe7" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".75" fill="#93b7d8" opacity=".17"/></pattern>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#71eee2"/></marker>
+    <g id="port"><circle r="6" fill="#62e6df" opacity=".15"/><circle r="2.8" fill="#afefef"/></g>
+    <g id="file" fill="none" stroke="#aaffee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-10-13H3L10-6V13H-10ZM3-13V-6H10M-5 0H5M-5 5H2"/>
+    </g>
+    <g id="waist">
+      <path d="M54 161C54 203 152 209 152 244M133 161C133 203 171 209 171 244M211 161C211 203 173 209 173 244M290 161C290 203 192 209 192 244"/>
+    </g>
+    <g id="router" stroke="currentColor" stroke-width="1.7">
+      <circle r="20" fill="#102637"/><path d="M-11-5H10L6-9M11 5H-10L-6 9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <style>
+      text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;font-size:15px;fill:#e8f4fc}
+      .head{font-weight:700;font-size:24px}.part{font-size:18px;font-weight:700}.note{font-size:14px;fill:#a0b7cd}.num{font:600 14px Consolas,monospace;fill:#66ede0;letter-spacing:1px}
+      .ice{fill:#77f3e4}.gold{fill:#ffc376}.center{text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="840" height="480" rx="18" fill="url(#base)"/>
+  <rect x="1" y="1" width="838" height="478" rx="17" stroke="#293d55" fill="url(#dots)"/>
+  <path d="M26 69H814M344 86V451" stroke="#2a4156"/>
+  <text x="28" y="45" class="head">互联网的三条设计原则</text>
+  <path d="M548 37h26" stroke="#71eee2" stroke-width="2"/><text x="583" y="42" class="note">可用路径</text>
+  <path d="M680 37h26" stroke="#ffc376" stroke-width="2" stroke-dasharray="5 3"/><text x="715" y="42" class="note">中断路径</text>
+  <text x="28" y="106" class="num">01</text><text x="60" y="107" class="part">统一的 IP 细腰</text>
+  <ellipse cx="172" cy="269" rx="153" ry="139" fill="url(#halo)"/>
+  <g fill="none" stroke="url(#wire)" stroke-width="1.6" opacity=".9">
+    <use href="#waist"/><use href="#waist" transform="translate(0 536) scale(1 -1)"/>
+  </g>
+  <g fill="#11263a" stroke="#304d63">
+    <rect x="24" y="128" width="60" height="33" rx="8"/><rect x="103" y="128" width="60" height="33" rx="8"/>
+    <rect x="181" y="128" width="60" height="33" rx="8"/><rect x="260" y="128" width="60" height="33" rx="8"/>
+    <rect x="24" y="375" width="60" height="33" rx="8"/><rect x="103" y="375" width="60" height="33" rx="8"/>
+    <rect x="181" y="375" width="60" height="33" rx="8"/><rect x="260" y="375" width="60" height="33" rx="8"/>
+  </g>
+  <g class="center">
+    <text x="54" y="150">Web</text><text x="133" y="150">视频</text><text x="211" y="150">邮件</text><text x="290" y="150">游戏</text>
+    <text x="54" y="397">光纤</text><text x="133" y="397">Wi-Fi</text><text x="211" y="397">5G</text><text x="290" y="397">卫星</text>
+    <rect x="91" y="190" width="162" height="29" rx="14.5" fill="#152d42" stroke="#406075"/>
+    <text x="172" y="210">TCP　／　UDP</text>
+    <rect x="117" y="238" width="110" height="60" rx="20" fill="#6cf0e5" fill-opacity=".07" stroke="#7df3ec" stroke-opacity=".26"/>
+    <rect x="122" y="243" width="100" height="50" rx="16" fill="url(#chip)" stroke="#6deee7" stroke-width="1.6"/>
+    <text x="172" y="278" class="ice" style="font:700 31px Consolas,monospace">IP</text>
+    <text x="172" y="447" class="note">上层换应用，下层换链路</text>
+  </g>
+  <g>
+    <use href="#port" x="54" y="161"/><use href="#port" x="133" y="161"/><use href="#port" x="211" y="161"/><use href="#port" x="290" y="161"/>
+    <use href="#port" x="54" y="375"/><use href="#port" x="133" y="375"/><use href="#port" x="211" y="375"/><use href="#port" x="290" y="375"/>
+  </g>
+  <text x="369" y="106" class="num">02</text><text x="401" y="107" class="part">端到端核验</text>
+  <text x="807" y="106" class="note" text-anchor="end">收端核对后再确认</text>
+  <path d="M752 204V158Q752 146 740 146H435Q423 146 423 158V195" stroke="#71eee2" stroke-width="1.7" fill="none" marker-end="url(#tip)"/>
+  <rect x="493" y="129" width="189" height="32" rx="16" fill="#0f2d38" stroke="#2f635f"/>
+  <text x="587" y="150" class="ice center">摘要一致 · 确认返回</text>
+  <ellipse cx="585" cy="323" rx="170" ry="78" fill="url(#halo)"/>
+  <path d="M475 249 532 203H565M610 203H644L700 249" stroke="#ffc376" stroke-dasharray="5 5" stroke-width="1.8" fill="none"/>
+  <use href="#router" x="587" y="203" color="#ffc376"/>
+  <g stroke="#ffc376" stroke-width="2.3" stroke-linecap="round"><path d="m628 196 14 14m0-14-14 14"/></g>
+  <text x="587" y="249" class="gold center">主路 A 中断</text>
+  <path d="M475 273 533 322H561M609 322H644L696 277" fill="none" stroke="#71eee2" stroke-width="2.3" stroke-linejoin="round" marker-end="url(#tip)"/>
+  <use href="#router" x="587" y="322" color="#71eee2"/>
+  <g fill="#143849" stroke="#90fff2"><rect x="537" y="312" width="21" height="20" rx="4"/><rect x="618" y="312" width="21" height="20" rx="4"/></g>
+  <g class="center">
+    <text x="547.5" y="327" class="ice">3</text><text x="628.5" y="327" class="ice">3</text>
+    <text x="587" y="366" class="ice">备用 B 补发包 3</text>
+  </g>
+  <g fill="#122b3c" stroke="#418087">
+    <rect x="369" y="202" width="106" height="112" rx="14"/><rect x="700" y="202" width="106" height="112" rx="14"/>
+  </g>
+  <use href="#file" x="422" y="230"/><use href="#file" x="753" y="230"/>
+  <g class="center">
+    <text x="422" y="269" style="font-weight:700">发送端</text><text x="753" y="269" style="font-weight:700">接收端</text>
+    <text x="422" y="294" class="note">留存原件</text><text x="753" y="294" class="note">读回比对</text>
+  </g>
+  <path d="M369 388H806" stroke="#2a4156"/>
+  <text x="369" y="423" class="num">03</text><text x="401" y="424" class="part">命运共享</text>
+  <text x="369" y="451" class="note">两端记住已确认的进度，换路后仍能接着传。</text>
+</svg>

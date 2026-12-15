@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">距离向量如何传播好消息与坏消息</title>
+  <desc id="desc">A 到 D 依次通告距离，C 经 B 去 A，距离为二。A 与 B 断开后，B、C 互相转发，距离逐次上升。右下对比普通通告、水平分割和毒性逆转的行为。</desc>
+  <defs>
+    <linearGradient id="night" x2="0.88" y2="1"><stop stop-color="#112238"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+    <linearGradient id="panel" x2="0.18" y2="1"><stop stop-color="#142b41"/><stop offset="1" stop-color="#0c1a2b"/></linearGradient>
+    <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#95b7dc" stroke-opacity=".042" fill="none"/></pattern>
+    <marker id="cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#65ebe6"/></marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#ffc268"/></marker>
+    <style>
+      text{fill:#ecf5ff;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;font-weight:500}
+      .h{font-size:24px;font-weight:700}.sub{font-size:17px;font-weight:700}.tag{font-family:Consolas,monospace;font-size:15px;font-weight:700}.muted{fill:#afc5de;font-size:14px}
+      .a{fill:#65ebe6}.b{fill:#ffc268}.bad{fill:#ff8780}.ok{fill:#86e9b7}
+      .pane{fill:url(#panel);stroke:#304b63}.trace{stroke:#65ebe6;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .amber{stroke:#ffc268;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .guide{stroke:#51708c;stroke-width:1.5;fill:none}.rule{stroke:#2b445d;stroke-width:1;fill:none}
+      .chip{fill:#123749;stroke:#55d4d8;stroke-width:1.5}.dest{fill:#372e24;stroke:#ffc268;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" rx="19" fill="url(#night)"/><rect width="840" height="480" rx="19" fill="url(#mesh)"/>
+  <rect x="23" y="20" width="77" height="32" rx="8" fill="#193a4d"/>
+  <text x="61" y="41" class="tag a" text-anchor="middle">CN / 06</text>
+  <text x="114" y="44" class="h">距离向量如何传播好消息与坏消息</text>
+  <text x="815" y="42" class="muted" text-anchor="end">DV　/　通告方向与转发方向相反</text>
+  <rect x="22" y="69" width="796" height="149" rx="16" class="pane"/>
+  <text x="41" y="98" class="a sub">01　向邻居通告距离</text>
+  <text x="551" y="97" text-anchor="end" class="muted">目标 A　·　每条链路成本为 1</text>
+  <path d="M570 86V201" class="rule"/>
+  <path d="M94 150H197M244 150H347M394 150H497" class="trace" marker-end="url(#cyan)"/>
+  <g text-anchor="middle">
+    <circle cx="71" cy="150" r="25" fill="#ffc268" opacity=".09"/><circle cx="71" cy="150" r="20" class="dest"/><text x="71" y="155" class="tag b">A</text>
+    <circle cx="221" cy="150" r="20" class="chip"/><text x="221" y="155" class="tag">B</text>
+    <circle cx="371" cy="150" r="20" class="chip"/><text x="371" y="155" class="tag">C</text>
+    <circle cx="521" cy="150" r="20" class="chip"/><text x="521" y="155" class="tag">D</text>
+    <text x="146" y="134" class="a muted">报 0</text><text x="296" y="134" class="a muted">报 1</text><text x="446" y="134" class="a muted">报 2</text>
+    <text x="71" y="196" class="b">自身 0</text><text x="221" y="196">1 + 0 = 1</text><text x="371" y="196">1 + 1 = 2</text><text x="521" y="196">1 + 2 = 3</text>
+    <text x="693" y="99" class="b sub">C 的本地计算</text>
+    <text x="693" y="130">链路成本 ＋ 邻居距离</text>
+    <text x="693" y="154" class="muted">逐个比较，选最小值</text>
+    <rect x="590" y="168" width="206" height="34" rx="8" fill="#1b4250"/><text x="693" y="190" class="a">到 A　经 B　距离 2</text>
+  </g>
+  <rect x="22" y="231" width="390" height="227" rx="16" class="pane"/>
+  <text x="41" y="260" class="sub bad">02　断链后的错误回传</text>
+  <text x="392" y="259" class="muted" text-anchor="end">计数到无穷</text>
+  <path d="M89 305H182" stroke="#ff8780" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M126 296L144 314M126 314L144 296" stroke="#ff8780" stroke-width="2.8"/>
+  <path d="M226 296Q283 267 339 296M339 315Q283 344 226 315" class="amber" marker-end="url(#gold)"/>
+  <g text-anchor="middle">
+    <circle cx="69" cy="305" r="19" class="dest"/><text x="69" y="310" class="tag b">A</text>
+    <circle cx="204" cy="305" r="19" class="chip"/><text x="204" y="310" class="tag">B</text>
+    <circle cx="361" cy="305" r="19" class="chip"/><text x="361" y="310" class="tag">C</text>
+    <text x="283" y="311" class="b muted">互为下一跳</text>
+    <text x="217" y="358">C 的旧通告仍说距离 2，B 误信有路。</text>
+    <rect x="41" y="373" width="352" height="36" rx="9" fill="#382b2b" stroke="#6c4841"/>
+    <text x="217" y="396" class="tag bad">C:2 → B:3 → C:4 → B:5 → …</text>
+    <text x="217" y="436" class="muted">RIP 将 16 视为无穷，停止使用这条路。</text>
+  </g>
+  <rect x="426" y="231" width="392" height="227" rx="16" class="pane"/>
+  <text x="445" y="260" class="a sub">03　C 经 B 去 A，怎样向 B 通告？</text>
+  <path d="M445 274H799M445 311H799M445 348H799M445 385H799" class="rule"/>
+  <text x="447" y="298">普通通告</text><text x="554" y="298" class="bad tag">2</text><text x="603" y="298" class="muted">可能误导 B 折返</text>
+  <text x="447" y="335">水平分割</text><text x="554" y="335" class="tag">—</text><text x="603" y="335" class="muted">省略这条路由</text>
+  <text x="447" y="372" class="a">毒性逆转</text><text x="554" y="372" class="sub a">∞</text><text x="603" y="372" class="muted">明确告知不可经 C 走</text>
+  <path d="M458 430L476 403L494 430Z" class="amber" marker-mid="url(#gold)" marker-end="url(#gold)"/>
+  <text x="514" y="414" class="b">能挡住两节点折返。</text>
+  <text x="514" y="437" class="muted">三节点绕行仍可能互信旧通告。</text>
+</svg>

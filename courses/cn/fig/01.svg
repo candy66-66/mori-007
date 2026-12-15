@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">一个分组的跨网路径与单跳延迟</title>
+ <desc id="desc">手机经家庭网关、接入 ISP 和骨干 ISP，在 IXP 接入目标自治系统。备用 ISP 提供另一条路径。选取接入网到骨干网的一跳，处理、排队、传输、传播分别耗时 0.3、2.4、1.2、5 毫秒，合计 8.9 毫秒。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1">
+   <stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="trail">
+   <stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/>
+  </linearGradient>
+  <radialGradient id="halo">
+   <stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/>
+  </pattern>
+  <pattern id="ticks" width="8.8" height="5" patternUnits="userSpaceOnUse" x="28">
+   <path d="M.5 0V4" stroke="#879cb4" stroke-opacity=".48"/>
+  </pattern>
+  <style>
+   text {font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;fill:#e7f3ff;font-variant-numeric:tabular-nums}
+   .heading {font-size:21px;font-weight:650}
+   .label {font-size:16px;font-weight:600}
+   .sub {font-size:15px;fill:#b6cbe0}
+   .math {font:600 17px Consolas,"SFMono-Regular",monospace}
+   .number {font:15px Consolas,"SFMono-Regular",monospace;fill:#bfd4e7}
+   .ice {fill:#86e8fb}
+   .gold {fill:#ffc46c}
+   .blue {fill:#91b8fd}
+   .wire {stroke:#86e8fb;stroke-width:1.65;fill:none}
+   .thin {stroke:#5685a1;stroke-width:1;fill:none}
+  </style>
+  <!-- Router: elliptic face, four forwarding arrows and two status lamps. -->
+  <g id="router" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+   <path d="M-22-6V7a22 10 0 0 0 44 0V-6Z" fill="url(#metal)"/>
+   <ellipse cy="-6" rx="22" ry="10" fill="#142f42"/>
+   <path d="M-16-6h11m-4-3 4 3-4 3m25-3H5m4-3L5-6l4 3M0-8v-5m-3 2 3-2 3 2M0-4v5m-3-2 3 2 3-2" fill="none"/>
+   <path d="M-12 8l2 .6m4 .7 2 .3" stroke-width="2.3"/>
+  </g>
+  <g id="arrow" fill="#a7f2ff"><path d="M-5-4 5 0-5 4-3 0Z"/></g>
+  <g id="packet">
+   <ellipse rx="23" ry="17" fill="url(#halo)"/>
+   <path d="M-47-2H0V2H-47Z" fill="url(#trail)"/>
+   <rect x="-8" y="-4.5" width="16" height="9" rx="2" fill="#bcf8ff" stroke="#ebffff"/>
+   <path d="M-3-4V4" stroke="#0e4965"/>
+  </g>
+  <g id="slot" stroke="currentColor">
+   <rect x="-15" y="-9" width="30" height="18" rx="3" fill="currentColor" fill-opacity=".12"/>
+   <path d="M-8-8V8" opacity=".7"/>
+  </g>
+  <g id="rack">
+   <rect x="-20" y="-5.5" width="40" height="11" rx="2" fill="url(#metal)" stroke="#91cde0"/>
+   <path d="M-15 0h12" stroke="#7a9dae"/>
+   <circle cx="9" r="1.5" fill="#86e8fb"/><circle cx="14" r="1.5" fill="#86e8fb"/>
+  </g>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <rect y="46" width="840" height="199" fill="url(#grid)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 18v17m0 224v17" stroke="#82e7ff" stroke-width="3"/>
+  <text class="heading" x="41" y="34">从手机到服务器</text>
+  <path class="wire" d="M535 27h40"/>
+  <use xlink:href="#arrow" x="575" y="27"/>
+  <text class="sub" x="590" y="32">当前路径</text>
+  <path d="M689 27h46" stroke="#ffc46c" stroke-width="1.7" stroke-dasharray="6 5"/>
+  <text class="sub" x="749" y="32">备用路径</text>
+
+  <!-- The IXP is a shared switch between the border routers. -->
+  <rect x="635" y="54" width="182" height="124" rx="14" fill="#133145" fill-opacity=".44" stroke="#63859c" stroke-dasharray="4 5"/>
+  <g class="thin" opacity=".67">
+   <path d="M379 99l42 20 36-25 29 23-22 29-43-27-34 25-8-45 78-5M387 144l77 2"/>
+   <path d="M228 93l31 26 31-19-62-7M251 121l-34 26 11-54"/>
+   <g fill="#335568" stroke="#91b7cc">
+    <circle cx="379" cy="99" r="3.5"/><circle cx="457" cy="94" r="3.5"/>
+    <circle cx="464" cy="146" r="3.5"/><circle cx="387" cy="144" r="3.5"/>
+    <circle cx="486" cy="117" r="3.5"/>
+    <circle cx="228" cy="93" r="3.5"/><circle cx="290" cy="100" r="3.5"/><circle cx="217" cy="147" r="3.5"/>
+   </g>
+  </g>
+  <g text-anchor="middle">
+   <g class="label">
+    <text x="48" y="77">手机</text>
+    <text x="148" y="77">家庭网关</text>
+    <text x="258" y="77">接入 ISP</text>
+    <text x="420" y="77">区域 / 骨干 ISP</text>
+    <text x="558" y="77">IXP</text>
+    <text x="725" y="77">目标 AS</text>
+   </g>
+   <text class="sub" x="95" y="162">Wi-Fi</text>
+   <text class="sub" x="558" y="162">交换设施</text>
+   <text class="sub" x="686" y="162">路由器</text>
+   <text class="sub" x="777" y="162">服务器</text>
+   <text class="label gold" x="420" y="231">备用 ISP</text>
+  </g>
+  <path d="M258 127v33q0 34 35 34h318q25 0 39-23l28-41" fill="none" stroke="#ffc46c" stroke-width="1.65" stroke-dasharray="6 6"/>
+  <path d="M344 190l10 4-10 4 2-4zm195 0 10 4-10 4 2-4z" fill="#ffc46c"/>
+  <use xlink:href="#router" x="420" y="194" color="#ffc46c"/>
+  <path d="M145 119H777" stroke="#62ddf9" stroke-opacity=".09" stroke-width="7"/>
+  <path class="wire" d="M145 119H777"/>
+  <use xlink:href="#arrow" x="207" y="119"/>
+  <use xlink:href="#arrow" x="388" y="119"/>
+  <use xlink:href="#arrow" x="513" y="119"/>
+  <use xlink:href="#arrow" x="619" y="119"/>
+  <use xlink:href="#arrow" x="739" y="119"/>
+  <path class="wire" d="M69 113q6 6 0 12m7-18q12 12 0 24m7-30q18 18 0 36"/>
+  <path d="M96 119h27" stroke="#86e8fb" stroke-width="1.7" stroke-dasharray="1 5"/>
+  <use xlink:href="#arrow" x="115" y="119"/>
+  <g transform="translate(48 119)" stroke="#b9deed" fill="url(#metal)" stroke-width="1.6">
+   <rect x="-13" y="-22" width="26" height="44" rx="5"/>
+   <path d="M-4-17h8m-7 34h6"/>
+   <path d="M-8-7H8V4H0l-5 4V4h-3Z" fill="#87eaff" stroke="none"/>
+   <path d="M-4-2h8" stroke="#153247"/>
+  </g>
+  <g transform="translate(148 119)" stroke="#a8e7f7" stroke-width="1.5">
+   <path d="M-17-2v-18M17-2v-18"/>
+   <rect x="-22" y="-3" width="44" height="16" rx="4" fill="url(#metal)"/>
+   <path d="M-16 5h1m5 0h1m5 0h1m11 0h7"/>
+   <path class="wire" d="M-9-14q9-8 18 0m-14 4q5-4 10 0"/>
+  </g>
+  <g color="#9ce8fd">
+   <use xlink:href="#router" x="258" y="119"/>
+   <use xlink:href="#router" x="420" y="119"/>
+   <use xlink:href="#router" x="686" y="119"/>
+  </g>
+  <g transform="translate(558 119)" stroke="#a9deed" stroke-width="1.5">
+   <rect x="-24" y="-15" width="48" height="30" rx="5" fill="url(#metal)"/>
+   <path d="M-15-5h30l-5-4m5 14h-30l5 4" fill="none"/>
+  </g>
+  <use xlink:href="#rack" x="777" y="105"/>
+  <use xlink:href="#rack" x="777" y="119"/>
+  <use xlink:href="#rack" x="777" y="133"/>
+  <use xlink:href="#packet" x="338" y="119"/>
+  <path d="M282 137v5h110v-5m-55 5v6" class="thin"/>
+  <text x="337" y="166" text-anchor="middle" class="sub ice">下方计时的一跳</text>
+
+  <!-- One hop: time is measured through reception of the last bit. -->
+  <path d="M26 245.5h788" stroke="#365062"/>
+  <text class="heading" x="41" y="276">单跳延迟</text>
+  <text class="sub" x="153" y="275">1500 B　·　10 Mb/s　·　1000 km　·　2 × 10⁸ m/s</text>
+  <text class="label" x="686" y="275">合计</text>
+  <text class="heading ice" x="812" y="275" text-anchor="end">8.9 ms</text>
+  <path d="M224 298v104m196-104v104m196-104v104" stroke="#263c50"/>
+  <g text-anchor="middle">
+   <g font-size="18" font-weight="600">
+    <text x="126" y="311">处理</text>
+    <text x="322" y="311" class="gold">排队</text>
+    <text x="518" y="311" class="ice">传输</text>
+    <text x="714" y="311" class="blue">传播</text>
+   </g>
+   <g transform="translate(126 340)" stroke="#ccdeef" stroke-width="1.4" fill="none">
+    <path d="M-63 0h42M21-9h12l13-8h15M21 0h42M21 9h12l13 8h15" stroke-opacity=".45"/>
+    <rect x="-21" y="-16" width="42" height="32" rx="4" fill="#16273a"/>
+    <path d="M-13-8H9M-13 0H13M-13 8H4M21 0h42"/>
+    <path d="M58-4l5 4-5 4"/>
+    <rect x="-51" y="-4" width="15" height="8" fill="#ceeaf9" rx="2"/>
+   </g>
+   <g transform="translate(322 340)">
+    <path d="M-66-14H46v28H-66m115-14h18l-5-4m5 4-5 4" class="thin"/>
+    <use xlink:href="#slot" x="-49" color="#91e8ff"/>
+    <use xlink:href="#slot" x="-12" color="#ffc46c"/>
+    <use xlink:href="#slot" x="25" color="#ffc46c"/>
+   </g>
+   <g transform="translate(518 340)">
+    <path d="M-68-12h54L1-6h67m-136 18h54L1 6h67" class="thin"/>
+    <path d="M-60-7V7m8-14V7m8-14V7m8-14V7m8-14V7m8-14V7" stroke="#81d7ea" stroke-width="4"/>
+    <path d="M4-2v4m9-4v4m9-4v4m9-4v4m9-4v4" stroke="#8beffe" stroke-width="4"/>
+    <use xlink:href="#arrow" x="60"/>
+   </g>
+   <g transform="translate(714 340)">
+    <path d="M-66 0H66" stroke="#87b6fb" stroke-width="1.4"/>
+    <g fill="#b3cdf8"><circle cx="-66" r="3"/><circle cx="66" r="3"/></g>
+    <path d="M-8-2h44v4H-8Z" fill="url(#trail)"/>
+    <circle cx="36" r="17" fill="url(#halo)"/><circle cx="36" r="3.5" fill="#d4f8ff"/>
+    <path d="M-66 8v5H66V8" class="thin"/>
+   </g>
+   <text class="sub" x="126" y="377">读首部，查转发表</text>
+   <text class="sub" x="322" y="377">等两个同长包发完</text>
+   <text class="sub" x="518" y="377">将整包送上链路</text>
+   <text class="sub" x="714" y="377">信号走完全程</text>
+   <text class="math" x="126" y="402">0.3 ms</text>
+   <text class="math gold" x="322" y="402">2 × L/R = 2.4 ms</text>
+   <text class="math ice" x="518" y="402">L/R = 1.2 ms</text>
+   <text class="math blue" x="714" y="402">d/s = 5 ms</text>
+  </g>
+  <!-- A 783.2 px scale at 88 px/ms gives exact stage widths. -->
+  <g transform="translate(28 425)">
+   <rect width="26.4" height="8" fill="#dfedf8"/>
+   <rect x="26.4" width="211.2" height="8" fill="#ffc46c"/>
+   <rect x="237.6" width="105.6" height="8" fill="#86e8fb"/>
+   <rect x="343.2" width="440" height="8" fill="#91b8fd"/>
+   <path d="M26.4 0v8m211.2-8v8m105.6-8v8" stroke="#08101b" stroke-width="2"/>
+   <rect y="11" width="783.2" height="5" fill="url(#ticks)"/>
+   <path d="M0 10v8m26.4-8v8m211.2-8v8m105.6-8v8m440-8v8" stroke="#c2d3e7"/>
+   <g text-anchor="middle">
+    <text class="number" y="37">0</text>
+    <text class="number" x="27" y="37">0.3</text>
+    <text class="number" x="237.6" y="37">2.7</text>
+    <text class="number" x="343.2" y="37">3.9</text>
+    <text class="sub" x="564" y="37">累计时间 / ms</text>
+    <text class="number" x="779" y="37">8.9</text>
+   </g>
+  </g>
+ </g>
+</svg>

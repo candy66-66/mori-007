@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">TCP 首部与连接的完整生命周期</title><desc id="desc">左栏五行固定首部，按 32 位对齐。右栏从客户端与服务端各自的初始序号出发，追踪正常建连、无数据传送时的半关闭和最终关闭。</desc>
+<defs>
+<linearGradient id="base" x2=".22" y2="1"><stop stop-color="#102435"/><stop offset=".6" stop-color="#0a1625"/><stop offset="1" stop-color="#07121f"/></linearGradient>
+<linearGradient id="panel" x2="1" y2=".15"><stop stop-color="#162e43"/><stop offset=".64" stop-color="#102338"/><stop offset="1" stop-color="#102130"/></linearGradient>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#709abb" opacity=".18"/></pattern>
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect width="840" height="480" fill="url(#grid)"/>
+<g font-family="Segoe UI, Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+<rect x="24" y="23" width="5" height="24" rx="2" fill="#69e4ee" stroke="none" />
+<text x="42" y="44" font-size="23" text-anchor="start" font-weight="700" fill="#eef6ff">TCP 首部与连接的生命周期</text>
+<text x="814" y="42" font-size="14" text-anchor="end" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">12   /   TCP CONNECTION</text>
+<rect x="20" y="66" width="335" height="393" rx="14" fill="url(#panel)" stroke="#284355" />
+<rect x="369" y="66" width="451" height="393" rx="14" fill="url(#panel)" stroke="#284355" />
+<text x="35" y="94" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">固定首部</text>
+<text x="341" y="94" font-size="14" text-anchor="end" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">5 × 32 bit = 20 B</text>
+<path d="M35 107L339 107" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M35 132L35 125" stroke="#a3bbcf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M44.5 132L44.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M54 132L54 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M63.5 132L63.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M73 132L73 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M82.5 132L82.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M92 132L92 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M101.5 132L101.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M111 132L111 125" stroke="#a3bbcf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M120.5 132L120.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M130 132L130 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M139.5 132L139.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M149 132L149 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M158.5 132L158.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M168 132L168 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M177.5 132L177.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M187 132L187 125" stroke="#a3bbcf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M196.5 132L196.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M206 132L206 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215.5 132L215.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M225 132L225 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M234.5 132L234.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M244 132L244 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M253.5 132L253.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M263 132L263 125" stroke="#a3bbcf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M272.5 132L272.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M282 132L282 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M291.5 132L291.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M301 132L301 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M310.5 132L310.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M320 132L320 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M329.5 132L329.5 129" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M339 132L339 125" stroke="#a3bbcf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40" y="122" font-size="11" text-anchor="middle" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">0</text>
+<text x="116" y="122" font-size="11" text-anchor="middle" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">8</text>
+<text x="192" y="122" font-size="11" text-anchor="middle" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">16</text>
+<text x="268" y="122" font-size="11" text-anchor="middle" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">24</text>
+<text x="334.5" y="122" font-size="11" text-anchor="middle" font-weight="500" fill="#a3bbcf" font-family="Consolas, monospace">31</text>
+<rect x="35" y="137" width="150" height="36" rx="4" fill="#0e1c2c" stroke="#284355" />
+<text x="110" y="160" font-size="14" text-anchor="middle" font-weight="500" fill="#eef6ff">源端口</text>
+<rect x="187" y="137" width="150" height="36" rx="4" fill="#0e1c2c" stroke="#284355" />
+<text x="262" y="160" font-size="14" text-anchor="middle" font-weight="500" fill="#eef6ff">目的端口</text>
+<rect x="35" y="176" width="302" height="36" rx="4" fill="#133d4f" stroke="#69e4ee64" />
+<text x="186" y="199" font-size="14" text-anchor="middle" font-weight="500" fill="#69e4ee">序列号  Seq</text>
+<rect x="35" y="215" width="302" height="36" rx="4" fill="#352f28" stroke="#ffc47164" />
+<text x="186" y="238" font-size="14" text-anchor="middle" font-weight="500" fill="#ffc471">确认号  Ack</text>
+<rect x="35" y="254" width="36" height="36" rx="4" fill="#0e1c2c" stroke="#284355" />
+<text x="53" y="277" font-size="12" text-anchor="middle" font-weight="500" fill="#eef6ff">首长</text>
+<rect x="73" y="254" width="36" height="36" rx="4" fill="#0e1c2c" stroke="#284355" />
+<text x="91" y="277" font-size="12" text-anchor="middle" font-weight="500" fill="#eef6ff">保留</text>
+<rect x="111" y="254" width="74" height="36" rx="4" fill="#133d4f" stroke="#69e4ee64" />
+<text x="148" y="277" font-size="14" text-anchor="middle" font-weight="500" fill="#69e4ee">标志位</text>
+<rect x="187" y="254" width="150" height="36" rx="4" fill="#0e1c2c" stroke="#284355" />
+<text x="262" y="277" font-size="14" text-anchor="middle" font-weight="500" fill="#eef6ff">接收窗口  rwnd</text>
+<rect x="35" y="293" width="150" height="36" rx="4" fill="#0e1c2c" stroke="#284355" />
+<text x="110" y="316" font-size="14" text-anchor="middle" font-weight="500" fill="#eef6ff">校验和</text>
+<rect x="187" y="293" width="150" height="36" rx="4" fill="#0e1c2c" stroke="#284355" />
+<text x="262" y="316" font-size="14" text-anchor="middle" font-weight="500" fill="#eef6ff">紧急指针</text>
+<rect x="35" y="334" width="302" height="27" rx="4" fill="none" stroke="#a3bbcf" stroke-dasharray="5 5"/>
+<text x="186" y="353" font-size="13" text-anchor="middle" font-weight="500" fill="#a3bbcf">可选字段与填充   ·   长度可变</text>
+<text x="35" y="390" font-size="14" text-anchor="start" font-weight="500" fill="#eef6ff">首长以 4 字节为单位，无选项时为 5。</text>
+<text x="35" y="416" font-size="14" text-anchor="start" font-weight="600" fill="#69e4ee">SYN、FIN 各占一个序号。</text>
+<text x="35" y="442" font-size="14" text-anchor="start" font-weight="500" fill="#ffc471">右图只传控制段，纯 ACK 不占序号。</text>
+<text x="433" y="94" font-size="16" text-anchor="middle" font-weight="700" fill="#69e4ee">客户端</text>
+<text x="756" y="94" font-size="16" text-anchor="middle" font-weight="700" fill="#ffc471">服务端</text>
+<text x="594" y="94" font-size="14" text-anchor="middle" font-weight="500" fill="#a3bbcf">报文到达后的状态</text>
+<text x="433" y="118" font-size="13" text-anchor="middle" font-weight="600" fill="#a3bbcf" font-family="Consolas, monospace">CLOSED</text>
+<text x="594" y="118" font-size="14" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">ISN  99  /  499</text>
+<text x="756" y="118" font-size="13" text-anchor="middle" font-weight="600" fill="#a3bbcf" font-family="Consolas, monospace">LISTEN</text>
+<path d="M491 121L491 430" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M698 121L698 430" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="433" y="151" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">SYN_SENT</text>
+<text x="756" y="151" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">SYN_RCVD</text>
+<text x="594" y="145" font-size="14" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">SYN   Seq 99</text>
+<path d="M491 153L698 153" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(698 153) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="491" cy="153" r="7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="491" cy="153" r="2" fill="#69e4ee" stroke="none"/>
+<text x="433" y="187" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">ESTABLISHED</text>
+<text x="756" y="187" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">SYN_RCVD</text>
+<text x="594" y="181" font-size="14" text-anchor="middle" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">SYN ACK   499 / 100</text>
+<path d="M698 189L491 189" stroke="#ffc471" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(491 189) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<circle cx="698" cy="189" r="7" fill="#ffc4711d" stroke="none"/>
+<circle cx="698" cy="189" r="2" fill="#ffc471" stroke="none"/>
+<text x="433" y="223" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">ESTABLISHED</text>
+<text x="756" y="223" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">ESTABLISHED</text>
+<text x="594" y="217" font-size="14" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">ACK   Seq 100   Ack 500</text>
+<path d="M491 225L698 225" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(698 225) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="491" cy="225" r="7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="491" cy="225" r="2" fill="#69e4ee" stroke="none"/>
+<text x="433" y="304" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">FIN_WAIT_1</text>
+<text x="756" y="304" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">CLOSE_WAIT</text>
+<text x="594" y="298" font-size="14" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">FIN ACK   100 / 500</text>
+<path d="M491 306L698 306" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(698 306) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="491" cy="306" r="7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="491" cy="306" r="2" fill="#69e4ee" stroke="none"/>
+<text x="433" y="340" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">FIN_WAIT_2</text>
+<text x="756" y="340" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">CLOSE_WAIT</text>
+<text x="594" y="334" font-size="14" text-anchor="middle" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">ACK   500 / 101</text>
+<path d="M698 342L491 342" stroke="#ffc471" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(491 342) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<circle cx="698" cy="342" r="7" fill="#ffc4711d" stroke="none"/>
+<circle cx="698" cy="342" r="2" fill="#ffc471" stroke="none"/>
+<text x="433" y="376" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">TIME_WAIT</text>
+<text x="756" y="376" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">LAST_ACK</text>
+<text x="594" y="370" font-size="14" text-anchor="middle" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">FIN ACK   500 / 101</text>
+<path d="M698 378L491 378" stroke="#ffc471" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(491 378) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<circle cx="698" cy="378" r="7" fill="#ffc4711d" stroke="none"/>
+<circle cx="698" cy="378" r="2" fill="#ffc471" stroke="none"/>
+<text x="433" y="412" font-size="13" text-anchor="middle" font-weight="600" fill="#eef6ff" font-family="Consolas, monospace">TIME_WAIT</text>
+<text x="756" y="412" font-size="13" text-anchor="middle" font-weight="600" fill="#a3bbcf" font-family="Consolas, monospace">CLOSED</text>
+<text x="594" y="406" font-size="14" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">ACK   101 / 501</text>
+<path d="M491 414L698 414" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(698 414) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="491" cy="414" r="7" fill="#69e4ee1d" stroke="none"/>
+<circle cx="491" cy="414" r="2" fill="#69e4ee" stroke="none"/>
+<rect x="382" y="235" width="425" height="35" rx="7" fill="#0b1929" stroke="none" />
+<text x="433" y="258" font-size="14" text-anchor="middle" font-weight="600" fill="#69e4ee">主动关闭</text>
+<text x="594" y="258" font-size="14" text-anchor="middle" font-weight="600" fill="#a3bbcf" font-family="Consolas, monospace">Seq / Ack</text>
+<text x="756" y="258" font-size="14" text-anchor="middle" font-weight="600" fill="#ffc471">被动关闭</text>
+<text x="433" y="441" font-size="13" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">CLOSED</text>
+<text x="594" y="441" font-size="14" text-anchor="middle" font-weight="500" fill="#eef6ff">左端等待 2MSL 后关闭</text>
+<text x="756" y="441" font-size="13" text-anchor="middle" font-weight="600" fill="#a3bbcf" font-family="Consolas, monospace">CLOSED</text>
+</g></svg>

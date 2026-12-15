@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">DNS 分层命名与一次未命中缓存的解析</title><desc id="desc">域名从右向左依次是根、edu、berkeley、cs168。主机向递归解析器查询，解析器分别向根、顶级域与权威服务器迭代，得到示例地址 192.0.2.168 并返回。</desc>
+<defs>
+<linearGradient id="base" x2=".22" y2="1"><stop stop-color="#102435"/><stop offset=".6" stop-color="#0a1625"/><stop offset="1" stop-color="#07121f"/></linearGradient>
+<linearGradient id="panel" x2="1" y2=".15"><stop stop-color="#162e43"/><stop offset=".64" stop-color="#102338"/><stop offset="1" stop-color="#102130"/></linearGradient>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#709abb" opacity=".18"/></pattern>
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect width="840" height="480" fill="url(#grid)"/>
+<g font-family="Segoe UI, Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+<rect x="24" y="23" width="5" height="24" rx="2" fill="#69e4ee" stroke="none" />
+<text x="42" y="44" font-size="23" text-anchor="start" font-weight="700" fill="#eef6ff">DNS 查询怎样找到权威答案</text>
+<text x="814" y="42" font-size="14" text-anchor="end" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">15   /   DOMAIN NAME SYSTEM</text>
+<rect x="19" y="63" width="288" height="292" rx="14" fill="url(#panel)" stroke="#284355" />
+<rect x="317" y="63" width="504" height="292" rx="14" fill="url(#panel)" stroke="#284355" />
+<rect x="19" y="366" width="802" height="98" rx="14" fill="url(#panel)" stroke="#284355" />
+<text x="35" y="89" font-size="16" text-anchor="start" font-weight="700" fill="#eef6ff">名称空间</text>
+<text x="288" y="89" font-size="13" text-anchor="end" font-weight="500" fill="#a3bbcf">从右向左读</text>
+<path d="M153 134V147H102V167 M102 182V200H102V210 M102 225V258H143V273" stroke="#69e4ee" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M153 147H241V167 M102 198H241V215" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="110" y="104" width="86" height="30" rx="6" fill="#133a4a" stroke="#69e4ee" />
+<text x="153" y="124" font-size="15" text-anchor="middle" font-weight="600" fill="#69e4ee">根域  .</text>
+<rect x="57" y="154" width="90" height="30" rx="6" fill="#133a4a" stroke="#69e4ee" />
+<text x="102" y="174" font-size="15" text-anchor="middle" font-weight="600" fill="#69e4ee">edu</text>
+<rect x="201.5" y="154" width="79" height="30" rx="6" fill="#0c1d2e" stroke="#284355" />
+<text x="241" y="174" font-size="15" text-anchor="middle" font-weight="600" fill="#a3bbcf">org</text>
+<rect x="41.5" y="206" width="121" height="30" rx="6" fill="#133a4a" stroke="#69e4ee" />
+<text x="102" y="226" font-size="15" text-anchor="middle" font-weight="600" fill="#69e4ee">berkeley</text>
+<rect x="201.5" y="206" width="79" height="30" rx="6" fill="#0c1d2e" stroke="#284355" />
+<text x="241" y="226" font-size="15" text-anchor="middle" font-weight="600" fill="#a3bbcf">mit</text>
+<rect x="83.5" y="259" width="119" height="30" rx="6" fill="#133a4a" stroke="#69e4ee" />
+<text x="143" y="279" font-size="15" text-anchor="middle" font-weight="600" fill="#69e4ee">cs168</text>
+<text x="163" y="326" font-size="19" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">cs168.berkeley.edu.</text>
+<text x="333" y="89" font-size="16" text-anchor="start" font-weight="700" fill="#eef6ff">一次冷缓存解析</text>
+<text x="802" y="89" font-size="13" text-anchor="end" font-weight="500" fill="#a3bbcf">时间向下   ↓</text>
+<text x="358" y="118" font-size="14" text-anchor="middle" font-weight="600" fill="#eef6ff">主机</text>
+<path d="M358 125L358 321" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="454" y="118" font-size="14" text-anchor="middle" font-weight="600" fill="#69e4ee">递归解析器</text>
+<path d="M454 125L454 321" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="575" y="118" font-size="14" text-anchor="middle" font-weight="600" fill="#eef6ff">根</text>
+<path d="M575 125L575 321" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="663" y="118" font-size="14" text-anchor="middle" font-weight="600" fill="#eef6ff">edu</text>
+<path d="M663 125L663 321" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="768" y="118" font-size="14" text-anchor="middle" font-weight="600" fill="#eef6ff">域权威</text>
+<path d="M768 125L768 321" stroke="#284355" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M358 145L454 145" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(454 145) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="371" cy="145" r="8" fill="#122436" stroke="#69e4ee"/>
+<text x="371" y="149" font-size="12" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">1</text>
+<text x="412" y="138" font-size="12" text-anchor="middle" font-weight="500" fill="#69e4ee">递归查询</text>
+<path d="M454 167L575 167" stroke="#ffc471" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(575 167) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<circle cx="467" cy="167" r="8" fill="#122436" stroke="#ffc471"/>
+<text x="467" y="171" font-size="12" text-anchor="middle" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">2</text>
+<text x="520.5" y="160" font-size="12" text-anchor="middle" font-weight="500" fill="#ffc471">询问根</text>
+<path d="M575 191L454 191" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(454 191) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="562" cy="191" r="8" fill="#122436" stroke="#69e4ee"/>
+<text x="562" y="195" font-size="12" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">3</text>
+<text x="508.5" y="184" font-size="12" text-anchor="middle" font-weight="500" fill="#69e4ee">转介到 edu</text>
+<path d="M454 215L663 215" stroke="#ffc471" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(663 215) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<circle cx="467" cy="215" r="8" fill="#122436" stroke="#ffc471"/>
+<text x="467" y="219" font-size="12" text-anchor="middle" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">4</text>
+<text x="564.5" y="208" font-size="12" text-anchor="middle" font-weight="500" fill="#ffc471">询问顶级域</text>
+<path d="M663 239L454 239" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(454 239) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="650" cy="239" r="8" fill="#122436" stroke="#69e4ee"/>
+<text x="650" y="243" font-size="12" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">5</text>
+<text x="552.5" y="232" font-size="12" text-anchor="middle" font-weight="500" fill="#69e4ee">转介到 berkeley.edu</text>
+<path d="M454 263L768 263" stroke="#ffc471" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(768 263) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<circle cx="467" cy="263" r="8" fill="#122436" stroke="#ffc471"/>
+<text x="467" y="267" font-size="12" text-anchor="middle" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">6</text>
+<text x="617" y="256" font-size="12" text-anchor="middle" font-weight="500" fill="#ffc471">询问 berkeley.edu 权威服务器</text>
+<path d="M768 287L454 287" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(454 287) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="755" cy="287" r="8" fill="#122436" stroke="#69e4ee"/>
+<text x="755" y="291" font-size="12" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">7</text>
+<text x="605" y="280" font-size="12" text-anchor="middle" font-weight="500" fill="#69e4ee">A   192.0.2.168</text>
+<path d="M454 312L358 312" stroke="#69e4ee" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(358 312) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<circle cx="441" cy="312" r="8" fill="#122436" stroke="#69e4ee"/>
+<text x="441" y="316" font-size="12" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">8</text>
+<text x="400" y="305" font-size="12" text-anchor="middle" font-weight="500" fill="#69e4ee">返回答案</text>
+<circle cx="454" cy="287" r="8" fill="#ffc4711d" stroke="none"/>
+<circle cx="454" cy="287" r="3" fill="#ffc471" stroke="none"/>
+<text x="462" y="340" font-size="13" text-anchor="middle" font-weight="500" fill="#eef6ff">解析器缓存 A 记录，TTL 内可复用</text>
+<text x="799" y="340" font-size="13" text-anchor="end" font-weight="500" fill="#a3bbcf">示例 IP，仅供教学</text>
+<path d="M270 382L270 447" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="45" y="401" font-size="16" text-anchor="start" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">A</text>
+<text x="110" y="401" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">IPv4 地址</text>
+<path d="M515 382L515 447" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="290" y="401" font-size="16" text-anchor="start" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">AAAA</text>
+<text x="355" y="401" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">IPv6 地址</text>
+<text x="563" y="401" font-size="16" text-anchor="start" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">NS</text>
+<text x="628" y="401" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">权威服务器名</text>
+<text x="45" y="441" font-size="16" text-anchor="start" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">CNAME</text>
+<text x="110" y="441" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">别名的目标</text>
+<text x="290" y="441" font-size="16" text-anchor="start" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">MX</text>
+<text x="355" y="441" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">优先级与邮件服务器</text>
+<text x="563" y="441" font-size="16" text-anchor="start" font-weight="600" fill="#ffc471" font-family="Consolas, monospace">TXT</text>
+<text x="628" y="441" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">文本内容</text>
+</g></svg>

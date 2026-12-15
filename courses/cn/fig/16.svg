@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">HTTP 演进、缓存与内容分发</title><desc id="desc">上方比较 HTTP 四代如何交付三份资源。下方对比首次下载、命中新鲜缓存和过期后通过校验这三种情形，并显示请求由 GeoDNS 引向附近的 CDN 边缘。</desc>
+<defs>
+<linearGradient id="base" x2=".22" y2="1"><stop stop-color="#102435"/><stop offset=".6" stop-color="#0a1625"/><stop offset="1" stop-color="#07121f"/></linearGradient>
+<linearGradient id="panel" x2="1" y2=".15"><stop stop-color="#162e43"/><stop offset=".64" stop-color="#102338"/><stop offset="1" stop-color="#102130"/></linearGradient>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#709abb" opacity=".18"/></pattern>
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect width="840" height="480" fill="url(#grid)"/>
+<g font-family="Segoe UI, Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+<rect x="24" y="23" width="5" height="24" rx="2" fill="#69e4ee" stroke="none" />
+<text x="42" y="44" font-size="23" text-anchor="start" font-weight="700" fill="#eef6ff">网页如何少等几次往返</text>
+<text x="814" y="42" font-size="14" text-anchor="end" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">16   /   HTTP + CDN</text>
+<rect x="19" y="63" width="802" height="188" rx="14" fill="url(#panel)" stroke="#284355" />
+<rect x="19" y="264" width="380" height="199" rx="14" fill="url(#panel)" stroke="#284355" />
+<rect x="411" y="264" width="410" height="199" rx="14" fill="url(#panel)" stroke="#284355" />
+<text x="37" y="90" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">三份资源的发送顺序</text>
+<text x="801" y="89" font-size="13" text-anchor="end" font-weight="500" fill="#a3bbcf">示意图，格宽不计时</text>
+<rect x="320" y="78" width="11" height="11" rx="3" fill="#527087" stroke="none" />
+<text x="337" y="89" font-size="13" text-anchor="start" font-weight="600" fill="#eef6ff">建连</text>
+<rect x="386" y="78" width="11" height="11" rx="3" fill="#69e4ee" stroke="none" />
+<text x="403" y="89" font-size="13" text-anchor="start" font-weight="600" fill="#eef6ff">A</text>
+<rect x="452" y="78" width="11" height="11" rx="3" fill="#ffc471" stroke="none" />
+<text x="469" y="89" font-size="13" text-anchor="start" font-weight="600" fill="#eef6ff">B</text>
+<rect x="518" y="78" width="11" height="11" rx="3" fill="#9facff" stroke="none" />
+<text x="535" y="89" font-size="13" text-anchor="start" font-weight="600" fill="#eef6ff">C</text>
+<text x="37" y="124" font-size="15" text-anchor="start" font-weight="650" fill="#eef6ff" font-family="Consolas, monospace">HTTP/1.0</text>
+<rect x="132" y="108" width="37" height="22" rx="4" fill="#527087" stroke="none" />
+<text x="150.5" y="124" font-size="13" text-anchor="middle" font-weight="700" fill="#eef6ff">建连</text>
+<rect x="173" y="108" width="75" height="22" rx="4" fill="#69e4ee" stroke="none" />
+<text x="210.5" y="124" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">A</text>
+<rect x="261" y="108" width="37" height="22" rx="4" fill="#527087" stroke="none" />
+<text x="279.5" y="124" font-size="13" text-anchor="middle" font-weight="700" fill="#eef6ff">建连</text>
+<rect x="302" y="108" width="75" height="22" rx="4" fill="#ffc471" stroke="none" />
+<text x="339.5" y="124" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">B</text>
+<rect x="390" y="108" width="37" height="22" rx="4" fill="#527087" stroke="none" />
+<text x="408.5" y="124" font-size="13" text-anchor="middle" font-weight="700" fill="#eef6ff">建连</text>
+<rect x="431" y="108" width="75" height="22" rx="4" fill="#9facff" stroke="none" />
+<text x="468.5" y="124" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">C</text>
+<text x="538" y="124" font-size="14" text-anchor="start" font-weight="500" fill="#eef6ff">短连接示例，每份资源重新建连</text>
+<text x="37" y="158" font-size="15" text-anchor="start" font-weight="650" fill="#eef6ff" font-family="Consolas, monospace">HTTP/1.1</text>
+<rect x="132" y="142" width="37" height="22" rx="4" fill="#527087" stroke="none" />
+<text x="150.5" y="158" font-size="13" text-anchor="middle" font-weight="700" fill="#eef6ff">建连</text>
+<rect x="173" y="142" width="75" height="22" rx="4" fill="#69e4ee" stroke="none" />
+<text x="210.5" y="158" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">A</text>
+<rect x="252" y="142" width="75" height="22" rx="4" fill="#ffc471" stroke="none" />
+<text x="289.5" y="158" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">B</text>
+<rect x="331" y="142" width="75" height="22" rx="4" fill="#9facff" stroke="none" />
+<text x="368.5" y="158" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">C</text>
+<text x="538" y="158" font-size="14" text-anchor="start" font-weight="500" fill="#eef6ff">管线化可连发请求，响应仍按序</text>
+<text x="37" y="192" font-size="15" text-anchor="start" font-weight="650" fill="#eef6ff" font-family="Consolas, monospace">HTTP/2</text>
+<rect x="132" y="176" width="37" height="22" rx="4" fill="#527087" stroke="none" />
+<text x="150.5" y="192" font-size="13" text-anchor="middle" font-weight="700" fill="#eef6ff">建连</text>
+<rect x="173" y="176" width="36" height="22" rx="4" fill="#69e4ee" stroke="none" />
+<text x="191" y="192" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">A</text>
+<rect x="213" y="176" width="36" height="22" rx="4" fill="#ffc471" stroke="none" />
+<text x="231" y="192" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">B</text>
+<rect x="253" y="176" width="36" height="22" rx="4" fill="#9facff" stroke="none" />
+<text x="271" y="192" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">C</text>
+<rect x="293" y="176" width="36" height="22" rx="4" fill="#69e4ee" stroke="none" />
+<text x="311" y="192" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">A</text>
+<rect x="333" y="176" width="36" height="22" rx="4" fill="#ffc471" stroke="none" />
+<text x="351" y="192" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">B</text>
+<rect x="373" y="176" width="36" height="22" rx="4" fill="#9facff" stroke="none" />
+<text x="391" y="192" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">C</text>
+<text x="538" y="192" font-size="14" text-anchor="start" font-weight="500" fill="#eef6ff">帧可交错，TCP 缺口会拖住后续流</text>
+<text x="37" y="226" font-size="15" text-anchor="start" font-weight="650" fill="#eef6ff" font-family="Consolas, monospace">HTTP/3</text>
+<rect x="132" y="210" width="37" height="22" rx="4" fill="#527087" stroke="none" />
+<text x="150.5" y="226" font-size="13" text-anchor="middle" font-weight="700" fill="#eef6ff">建连</text>
+<rect x="173" y="210" width="36" height="22" rx="4" fill="#69e4ee" stroke="none" />
+<text x="191" y="226" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">A</text>
+<rect x="213" y="210" width="36" height="22" rx="4" fill="#ffc471" stroke="none" />
+<text x="231" y="226" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">B</text>
+<rect x="253" y="210" width="36" height="22" rx="4" fill="#9facff" stroke="none" />
+<text x="271" y="226" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">C</text>
+<rect x="293" y="210" width="36" height="22" rx="4" fill="#69e4ee" stroke="none" />
+<text x="311" y="226" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">A</text>
+<rect x="333" y="210" width="36" height="22" rx="4" fill="#ffc471" stroke="none" />
+<text x="351" y="226" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">B</text>
+<rect x="373" y="210" width="36" height="22" rx="4" fill="#9facff" stroke="none" />
+<text x="391" y="226" font-size="13" text-anchor="middle" font-weight="700" fill="#0a1925">C</text>
+<text x="538" y="226" font-size="14" text-anchor="start" font-weight="500" fill="#69e4ee">QUIC 按流交付，流间独立补缺</text>
+<path d="M133 238L506 238" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M493 238L511 238" stroke="#a3bbcf" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(511 238) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<text x="37" y="292" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">浏览器缓存</text>
+<text x="378" y="292" font-size="15" text-anchor="end" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">max-age=60</text>
+<text x="37" y="325" font-size="14" text-anchor="start" font-weight="500" fill="#a3bbcf">首次访问</text>
+<text x="134" y="325" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">200 OK</text>
+<text x="377" y="325" font-size="15" text-anchor="end" font-weight="650" fill="#ffc471" font-family="Consolas, monospace">101 KB</text>
+<path d="M37 337L379 337" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="37" y="359" font-size="14" text-anchor="start" font-weight="500" fill="#a3bbcf">20 秒</text>
+<text x="134" y="359" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">本地直接复用</text>
+<text x="377" y="359" font-size="15" text-anchor="end" font-weight="650" fill="#69e4ee" font-family="Consolas, monospace">0 KB</text>
+<path d="M37 371L379 371" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="37" y="393" font-size="14" text-anchor="start" font-weight="500" fill="#a3bbcf">70 秒</text>
+<text x="134" y="393" font-size="15" text-anchor="start" font-weight="500" fill="#eef6ff">304 未修改</text>
+<text x="377" y="393" font-size="15" text-anchor="end" font-weight="650" fill="#69e4ee" font-family="Consolas, monospace">1 KB</text>
+<text x="37" y="425" font-size="14" text-anchor="start" font-weight="500" fill="#a3bbcf">过期后用 ETag 校验，内容未变可省去</text>
+<text x="37" y="447" font-size="14" text-anchor="start" font-weight="500" fill="#eef6ff">100 KB 正文，只收约 1 KB 响应首部。</text>
+<text x="427" y="292" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">CDN 边缘命中</text>
+<text x="802" y="292" font-size="13" text-anchor="end" font-weight="500" fill="#a3bbcf">示例 RTT</text>
+<rect x="436" y="350" width="80" height="36" rx="7" fill="#123b47" stroke="#69e4ee" />
+<text x="476" y="373" font-size="15" text-anchor="middle" font-weight="650" fill="#69e4ee">用户</text>
+<rect x="577" y="350" width="80" height="36" rx="7" fill="#123b47" stroke="#69e4ee" />
+<text x="617" y="373" font-size="15" text-anchor="middle" font-weight="650" fill="#69e4ee">边缘</text>
+<rect x="722" y="350" width="80" height="36" rx="7" fill="#3a3024" stroke="#ffc471" />
+<text x="762" y="373" font-size="15" text-anchor="middle" font-weight="650" fill="#ffc471">源站</text>
+<path d="M476 349V324H762V349" stroke="#ffc471" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M762 331L762 349" stroke="#ffc471" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(762 349) rotate(90)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#ffc471"/>
+<text x="619" y="316" font-size="14" text-anchor="middle" font-weight="500" fill="#ffc471">直连源站   240 ms</text>
+<path d="M516 363L577 363" stroke="#69e4ee" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(577 363) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<path d="M577 374L516 374" stroke="#69e4ee" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(516 374) rotate(180)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#69e4ee"/>
+<text x="546" y="352" font-size="13" text-anchor="middle" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">12 ms</text>
+<path d="M657 368L722 368" stroke="#a3bbcf" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<path transform="translate(722 368) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<text x="689" y="356" font-size="12" text-anchor="middle" font-weight="500" fill="#a3bbcf">回源</text>
+<text x="427" y="420" font-size="14" text-anchor="start" font-weight="500" fill="#69e4ee">GeoDNS 提供附近边缘的地址。</text>
+<text x="427" y="446" font-size="14" text-anchor="start" font-weight="500" fill="#eef6ff">命中时本地响应，缺失时再向源站取回。</text>
+</g></svg>

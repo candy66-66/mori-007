@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">五层封装与逐跳转发</title>
+  <desc id="desc">发送主机逐层添加 TCP 首部、IPv4 首部和以太网帧头与帧尾，再把比特编码成信号。透明交换机 S 读到链路层，保留原有的 MAC 地址。路由器 R 读到网络层，TTL 从 64 减到 63，用新帧把 IP 包送往主机 B。普通转发不改变两端的 IP 地址和 TCP 端口。</desc>
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#101f33"/><stop offset="1" stop-color="#07121f"/>
+    </linearGradient>
+    <linearGradient id="data" x2="1" y2="0">
+      <stop stop-color="#103b49"/><stop offset="1" stop-color="#10515a"/>
+    </linearGradient>
+    <linearGradient id="mac" x2="1" y2="0">
+      <stop stop-color="#493724"/><stop offset="1" stop-color="#322b26"/>
+    </linearGradient>
+    <linearGradient id="wire">
+      <stop stop-color="#ffbf62"/><stop offset=".25" stop-color="#b3adff"/><stop offset=".48" stop-color="#84caff"/><stop offset=".8" stop-color="#67f2ee"/><stop offset="1" stop-color="#ffbf62"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#6586a3" stroke-width=".6" opacity=".14"/>
+    </pattern>
+    <style>
+      text{font:500 15px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#eaf4ff}
+      .head{font-weight:700;font-size:20px}
+      .note{font-size:14px;fill:#b4c6d8}
+      .muted{fill:#a2b9cf}
+      .aqua{fill:#73f5eb}
+      .gold{fill:#ffd085}
+      .label{font-size:16px;font-weight:600}
+      .num{font:600 15px Consolas,"SFMono-Regular",monospace;fill:#83afaf}
+      .hl{font-weight:600;fill:#74f8ef}
+      .route{stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .wire{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:url(#wire)}
+    </style>
+    <g id="app" text-anchor="middle">
+      <rect width="149" height="30" rx="5" fill="url(#data)" stroke="#3fd8d1"/>
+      <path d="M14 10v10m5-10v10m5-10v10" stroke="#61f6e9" stroke-width="2"/>
+      <text x="81" y="20" class="hl">应用数据</text>
+    </g>
+    <g id="tcp" text-anchor="middle">
+      <rect width="124" height="30" rx="5" fill="#173653" stroke="#5daae7"/>
+      <text x="62" y="20" style="fill:#a4d8ff">TCP 头 20 B</text>
+    </g>
+    <g id="ipv4" text-anchor="middle">
+      <rect width="124" height="30" rx="5" fill="#292f54" stroke="#9691e9"/>
+      <text x="62" y="20" style="fill:#d0caff">IPv4 头 20 B</text>
+    </g>
+    <g id="host" class="route" stroke="#75f1e8">
+      <circle r="27" fill="#10313e" stroke-width="1.2"/>
+      <rect x="-15" y="-12" width="30" height="20" rx="2.5"/>
+      <path d="M0 8v5m-8 0H8M-9-5l4 3-4 3m8 0h7"/>
+    </g>
+    <g id="arrow">
+      <path d="M0 0H148" stroke="currentColor" stroke-width="2" opacity=".65"/>
+      <path d="M29 0h28m19 0h7m14 0h4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M143-5l12 5-12 5Z" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="840" height="480" rx="14" fill="url(#sea)"/>
+  <rect x=".5" y=".5" width="839" height="479" rx="14" fill="url(#grid)" stroke="#294259"/>
+  <rect x="24" y="19" width="4" height="20" rx="2" fill="#67f3e7"/>
+  <text x="39" y="36" class="head">五层封装</text>
+  <text x="812" y="35" text-anchor="end" class="note">无 VLAN 标签 · IPv4 和 TCP 均无选项 · 格宽不代表字节数</text>
+  <path d="M24 51H816M24 248H816" stroke="#35516b"/>
+  <g transform="translate(26 0)">
+    <g class="num">
+      <text class="num" y="82">L5</text><text class="num" y="119">L4</text><text class="num" y="156">L3</text>
+      <text class="num" y="193">L2</text><text class="num" y="230">L1</text>
+    </g>
+    <g transform="translate(30 0)">
+      <text y="82">应用层</text><text y="119">传输层</text><text y="156">网络层</text>
+      <text y="193">链路层</text><text y="230">物理层</text>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <text x="779" y="82" class="muted">消息</text><text x="779" y="119" class="muted">TCP 段</text>
+    <text x="779" y="156" class="muted">IP 包</text><text x="779" y="193" class="muted">以太网帧</text>
+    <text x="779" y="230" class="muted">信号</text>
+  </g>
+  <text x="139" y="81" class="note">上一层的整体，成为下一层的载荷</text>
+  <path d="M139 101v22q0 9 9 9h51v17" stroke="#6397aa" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+  <path d="M194 146l5 7 5-7" fill="none" stroke="#91cad0" stroke-width="1.7"/>
+  <path d="M514 91v81M663 91v81M386 128v44M258 165v7" stroke="#4b8199" stroke-dasharray="3 3"/>
+  <use xlink:href="#app" x="514" y="62"/>
+  <use xlink:href="#tcp" x="386" y="99"/><use xlink:href="#app" x="514" y="99"/>
+  <use xlink:href="#ipv4" x="258" y="136"/><use xlink:href="#tcp" x="386" y="136"/><use xlink:href="#app" x="514" y="136"/>
+  <rect x="131" y="173" width="123" height="30" rx="5" fill="url(#mac)" stroke="#e4a752"/>
+  <text x="192" y="193" class="gold" text-anchor="middle">帧头 14 B</text>
+  <use xlink:href="#ipv4" x="258" y="173"/><use xlink:href="#tcp" x="386" y="173"/><use xlink:href="#app" x="514" y="173"/>
+  <rect x="667" y="173" width="73" height="30" rx="5" fill="url(#mac)" stroke="#e4a752"/>
+  <text x="703" y="193" class="gold" text-anchor="middle">FCS 4 B</text>
+  <path class="wire" d="M132 231h11v-14h19v14h19v-14h10v14h10v-14h30v14h10v-14h20v14h30v-14h10v14h10v-14h30v14h10v-14h20v14h10v-14h10v14h10v-14h20v14h20v-14h10v14h20v-14h30v14h10v-14h10v14h10v-14h10v14h30v-14h20v14h20v-14h20v14h10v-14h10v14h20v-14h30v14h10v-14h10v14h18"/>
+  <rect x="24" y="265" width="4" height="20" rx="2" fill="#ffc26b"/>
+  <text x="39" y="282" class="head">沿途读到哪一层？</text>
+  <text x="812" y="281" text-anchor="end" class="aqua">普通转发，无 NAT 时 IP 地址与 TCP 端口保持不变</text>
+  <g text-anchor="middle">
+    <use xlink:href="#host" x="87" y="335"/>
+    <g transform="translate(309 335)" class="route" stroke="#78eee8">
+      <circle r="27" fill="#10313e" stroke-width="1.2"/>
+      <rect x="-17" y="-10" width="34" height="20" rx="3"/>
+      <path d="M-11-4h21m-4-3 4 3-4 3M11 4h-21m4-3-4 3 4 3"/>
+    </g>
+    <g transform="translate(531 335)" class="route" stroke="#ffcb78">
+      <circle r="27" fill="#382d24" stroke-width="1.2"/>
+      <path d="M-13-13l26 26m-7 0h7V6M13-13l-26 26m0-7v7h7M6-13h7v7m-19-7h-7v7"/>
+    </g>
+    <use xlink:href="#host" x="753" y="335"/>
+    <g color="#73f5eb">
+      <use xlink:href="#arrow" x="120" y="335"/><use xlink:href="#arrow" x="342" y="335"/>
+    </g>
+    <use xlink:href="#arrow" x="564" y="335" color="#ffc26b"/>
+    <text x="198" y="322" class="hl">MAC　A → R₁</text>
+    <text x="420" y="322" class="hl">MAC　A → R₁</text>
+    <text x="642" y="322" class="gold">MAC　R₂ → B</text>
+    <text x="198" y="359" class="note">TTL 64</text><text x="420" y="359" class="note">TTL 64</text>
+    <text x="642" y="359" class="gold">TTL 63</text>
+    <text x="87" y="387" class="label">主机 A</text><text x="309" y="387" class="label">交换机 S</text>
+    <text x="531" y="387" class="label">路由器 R</text><text x="753" y="387" class="label">主机 B</text>
+    <text x="87" y="410" class="note">L5 ↓ L1 · 封装</text><text x="309" y="410" class="note">读到 L2 · 查 MAC 表</text>
+    <text x="531" y="410" class="note">读到 L3 · 查 IP 转发表</text><text x="753" y="410" class="note">L1 ↑ L5 · 解封装</text>
+  </g>
+  <rect x="24" y="426" width="792" height="38" rx="8" fill="#14283b" stroke="#274257"/>
+  <text x="420" y="451" text-anchor="middle"><tspan class="aqua">交换机保留源、目的 MAC</tspan><tspan fill="#618098">　│　</tspan><tspan class="gold">路由器换帧头、将 TTL 减 1，并重算 IPv4 首部校验和</tspan></text>
+</svg>

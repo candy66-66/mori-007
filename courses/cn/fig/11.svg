@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">停等、回退 N 步与选择重传</title><desc id="desc">同一组五个分组，只有 2 号首发丢失。停等在收到 2 号确认前不会继续发。GBN 丢弃后到的 3、4、5，必须重传 2 到 5。SR 暂存 3、4、5，只需补发 2。</desc>
+<defs>
+<linearGradient id="base" x2=".22" y2="1"><stop stop-color="#102435"/><stop offset=".6" stop-color="#0a1625"/><stop offset="1" stop-color="#07121f"/></linearGradient>
+<linearGradient id="panel" x2="1" y2=".15"><stop stop-color="#162e43"/><stop offset=".64" stop-color="#102338"/><stop offset="1" stop-color="#102130"/></linearGradient>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#709abb" opacity=".18"/></pattern>
+</defs>
+<rect width="840" height="480" fill="url(#base)"/><rect width="840" height="480" fill="url(#grid)"/>
+<g font-family="Segoe UI, Microsoft YaHei UI, Microsoft YaHei, sans-serif">
+<rect x="24" y="23" width="5" height="24" rx="2" fill="#69e4ee" stroke="none" />
+<text x="42" y="44" font-size="23" text-anchor="start" font-weight="700" fill="#eef6ff">丢了 2 号包，还要再发几个？</text>
+<text x="814" y="42" font-size="14" text-anchor="end" font-weight="600" fill="#69e4ee" font-family="Consolas, monospace">11   /   RELIABLE DELIVERY</text>
+<text x="26" y="72" font-size="14" text-anchor="start" font-weight="500" fill="#a3bbcf">发送顺序 1 → 5　·　仅 2 号首发丢失　·　其余数据和确认均能到达</text>
+<text x="50" y="107" font-size="14" text-anchor="start" font-weight="600" fill="#a3bbcf">协议</text>
+<text x="249" y="107" font-size="14" text-anchor="middle" font-weight="600" fill="#a3bbcf">第一轮发送</text>
+<text x="451" y="107" font-size="14" text-anchor="middle" font-weight="600" fill="#a3bbcf">接收方处理</text>
+<text x="649" y="107" font-size="14" text-anchor="middle" font-weight="600" fill="#a3bbcf">超时后补发</text>
+<text x="776" y="107" font-size="14" text-anchor="middle" font-weight="600" fill="#a3bbcf">重发量</text>
+<rect x="21" y="119" width="798" height="88" rx="12" fill="url(#panel)" stroke="#284355" />
+<rect x="22" y="136" width="3" height="54" rx="1" fill="#a3bbcf" stroke="none" />
+<text x="40" y="158" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">停等</text>
+<text x="40" y="181" font-size="12" text-anchor="start" font-weight="500" fill="#a3bbcf">Stop-and-Wait</text>
+<rect x="162" y="139" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="169" y="139" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="177" y="161" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">1</text>
+<rect x="198" y="139" width="30" height="32" rx="6" fill="#412330" stroke="#ff827f" />
+<rect x="205" y="139" width="16" height="2" rx="1" fill="#ff827f" stroke="none" />
+<text x="213" y="161" font-size="18" text-anchor="middle" font-weight="700" fill="#ff827f" font-family="Consolas, monospace">2</text>
+<circle cx="225" cy="142" r="8" fill="#5a202e" stroke="none"/>
+<path d="M222 139l6 6m0 -6l-6 6" stroke="#ff827f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="234" y="139" width="30" height="32" rx="6" fill="none" stroke="#5b7289" stroke-dasharray="4 3"/>
+<text x="249" y="161" font-size="18" text-anchor="middle" font-weight="700" fill="#a3bbcf" font-family="Consolas, monospace">3</text>
+<rect x="270" y="139" width="30" height="32" rx="6" fill="none" stroke="#5b7289" stroke-dasharray="4 3"/>
+<text x="285" y="161" font-size="18" text-anchor="middle" font-weight="700" fill="#a3bbcf" font-family="Consolas, monospace">4</text>
+<rect x="306" y="139" width="30" height="32" rx="6" fill="none" stroke="#5b7289" stroke-dasharray="4 3"/>
+<text x="321" y="161" font-size="18" text-anchor="middle" font-weight="700" fill="#a3bbcf" font-family="Consolas, monospace">5</text>
+<text x="249" y="190" font-size="13" text-anchor="middle" font-weight="500" fill="#a3bbcf">每次只允许 1 包在途</text>
+<path d="M345 156L368 156" stroke="#a3bbcf" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(368 156) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<text x="451" y="157" font-size="16" text-anchor="middle" font-weight="650" fill="#a3bbcf">等 2 号包到达</text>
+<text x="451" y="182" font-size="14" text-anchor="middle" font-weight="500" fill="#a3bbcf">3～5 尚未发送</text>
+<path d="M535 156L557 156" stroke="#a3bbcf" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(557 156) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<rect x="634" y="139" width="30" height="32" rx="6" fill="#382f24" stroke="#ffc471" />
+<rect x="641" y="139" width="16" height="2" rx="1" fill="#ffc471" stroke="none" />
+<text x="649" y="161" font-size="18" text-anchor="middle" font-weight="700" fill="#ffc471" font-family="Consolas, monospace">2</text>
+<text x="649" y="190" font-size="13" text-anchor="middle" font-weight="500" fill="#a3bbcf">再逐个发送 3～5</text>
+<path d="M737 135L737 188" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="776" y="169" font-size="20" text-anchor="middle" font-weight="700" fill="#a3bbcf">1 包</text>
+<rect x="21" y="215" width="798" height="88" rx="12" fill="url(#panel)" stroke="#284355" />
+<rect x="22" y="232" width="3" height="54" rx="1" fill="#ffc471" stroke="none" />
+<text x="40" y="254" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">回退 N 步</text>
+<text x="40" y="277" font-size="12" text-anchor="start" font-weight="500" fill="#ffc471">Go-Back-N</text>
+<rect x="162" y="235" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="169" y="235" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="177" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">1</text>
+<rect x="198" y="235" width="30" height="32" rx="6" fill="#412330" stroke="#ff827f" />
+<rect x="205" y="235" width="16" height="2" rx="1" fill="#ff827f" stroke="none" />
+<text x="213" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#ff827f" font-family="Consolas, monospace">2</text>
+<circle cx="225" cy="238" r="8" fill="#5a202e" stroke="none"/>
+<path d="M222 235l6 6m0 -6l-6 6" stroke="#ff827f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="234" y="235" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="241" y="235" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="249" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">3</text>
+<rect x="270" y="235" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="277" y="235" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="285" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">4</text>
+<rect x="306" y="235" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="313" y="235" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="321" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">5</text>
+<text x="249" y="286" font-size="13" text-anchor="middle" font-weight="500" fill="#a3bbcf">窗口内连发 5 包</text>
+<path d="M345 252L368 252" stroke="#a3bbcf" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(368 252) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<text x="451" y="253" font-size="16" text-anchor="middle" font-weight="650" fill="#ffc471">丢弃乱序包</text>
+<text x="451" y="278" font-size="14" text-anchor="middle" font-weight="500" fill="#a3bbcf">3～5 不留副本</text>
+<path d="M535 252L557 252" stroke="#a3bbcf" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(557 252) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<rect x="580" y="235" width="30" height="32" rx="6" fill="#382f24" stroke="#ffc471" />
+<rect x="587" y="235" width="16" height="2" rx="1" fill="#ffc471" stroke="none" />
+<text x="595" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#ffc471" font-family="Consolas, monospace">2</text>
+<rect x="616" y="235" width="30" height="32" rx="6" fill="#382f24" stroke="#ffc471" />
+<rect x="623" y="235" width="16" height="2" rx="1" fill="#ffc471" stroke="none" />
+<text x="631" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#ffc471" font-family="Consolas, monospace">3</text>
+<rect x="652" y="235" width="30" height="32" rx="6" fill="#382f24" stroke="#ffc471" />
+<rect x="659" y="235" width="16" height="2" rx="1" fill="#ffc471" stroke="none" />
+<text x="667" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#ffc471" font-family="Consolas, monospace">4</text>
+<rect x="688" y="235" width="30" height="32" rx="6" fill="#382f24" stroke="#ffc471" />
+<rect x="695" y="235" width="16" height="2" rx="1" fill="#ffc471" stroke="none" />
+<text x="703" y="257" font-size="18" text-anchor="middle" font-weight="700" fill="#ffc471" font-family="Consolas, monospace">5</text>
+<text x="649" y="286" font-size="13" text-anchor="middle" font-weight="500" fill="#a3bbcf">已收到的也要重发</text>
+<path d="M737 231L737 284" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="776" y="265" font-size="20" text-anchor="middle" font-weight="700" fill="#ffc471">4 包</text>
+<rect x="21" y="311" width="798" height="88" rx="12" fill="url(#panel)" stroke="#284355" />
+<rect x="22" y="328" width="3" height="54" rx="1" fill="#69e4ee" stroke="none" />
+<text x="40" y="350" font-size="17" text-anchor="start" font-weight="700" fill="#eef6ff">选择重传</text>
+<text x="40" y="373" font-size="12" text-anchor="start" font-weight="500" fill="#69e4ee">Selective Repeat</text>
+<rect x="162" y="331" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="169" y="331" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="177" y="353" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">1</text>
+<rect x="198" y="331" width="30" height="32" rx="6" fill="#412330" stroke="#ff827f" />
+<rect x="205" y="331" width="16" height="2" rx="1" fill="#ff827f" stroke="none" />
+<text x="213" y="353" font-size="18" text-anchor="middle" font-weight="700" fill="#ff827f" font-family="Consolas, monospace">2</text>
+<circle cx="225" cy="334" r="8" fill="#5a202e" stroke="none"/>
+<path d="M222 331l6 6m0 -6l-6 6" stroke="#ff827f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="234" y="331" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="241" y="331" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="249" y="353" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">3</text>
+<rect x="270" y="331" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="277" y="331" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="285" y="353" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">4</text>
+<rect x="306" y="331" width="30" height="32" rx="6" fill="#123b47" stroke="#69e4ee" />
+<rect x="313" y="331" width="16" height="2" rx="1" fill="#69e4ee" stroke="none" />
+<text x="321" y="353" font-size="18" text-anchor="middle" font-weight="700" fill="#69e4ee" font-family="Consolas, monospace">5</text>
+<text x="249" y="382" font-size="13" text-anchor="middle" font-weight="500" fill="#a3bbcf">窗口内连发 5 包</text>
+<path d="M345 348L368 348" stroke="#a3bbcf" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(368 348) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<text x="451" y="349" font-size="16" text-anchor="middle" font-weight="650" fill="#69e4ee">暂存乱序包</text>
+<text x="451" y="374" font-size="14" text-anchor="middle" font-weight="500" fill="#a3bbcf">3～5 已分别确认</text>
+<path d="M535 348L557 348" stroke="#a3bbcf" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path transform="translate(557 348) rotate(0)" d="M-7 -3.7L1 0L-7 3.7Z" fill="#a3bbcf"/>
+<rect x="634" y="331" width="30" height="32" rx="6" fill="#382f24" stroke="#ffc471" />
+<rect x="641" y="331" width="16" height="2" rx="1" fill="#ffc471" stroke="none" />
+<text x="649" y="353" font-size="18" text-anchor="middle" font-weight="700" fill="#ffc471" font-family="Consolas, monospace">2</text>
+<text x="649" y="382" font-size="13" text-anchor="middle" font-weight="500" fill="#a3bbcf">补齐后依次交付</text>
+<path d="M737 327L737 380" stroke="#284355" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="776" y="361" font-size="20" text-anchor="middle" font-weight="700" fill="#69e4ee">1 包</text>
+<circle cx="34" cy="436" r="9" fill="#69e4ee1d" stroke="none"/>
+<circle cx="34" cy="436" r="4" fill="#69e4ee" stroke="none"/>
+<text x="51" y="442" font-size="16" text-anchor="start" font-weight="600" fill="#eef6ff">同样丢一个包，GBN 多补 3 包。SR 用接收缓存换回这 3 包的传输量。</text>
+</g></svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">IPv4 前缀树与最长前缀匹配</title>
+  <desc id="desc">目的地址 10.42.9.141 位于 10.42.8.0/22。第三个字节的低两位是 01，在树上先向左再向右。路由器同时匹配默认路由、区域、运营商 A 聚合和企业乙的例外，最终按 10.42.9.0/24 交给运营商 B。</desc>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#102333"/><stop offset=".5" stop-color="#091420"/><stop offset="1" stop-color="#080f19"/>
+    </linearGradient>
+    <linearGradient id="pick" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#473522"/><stop offset="1" stop-color="#241f1b"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#80dfff" stroke-opacity=".065"/>
+    </pattern>
+    <style>
+      text {font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif;fill:#e9f4ff;font-size:15px}
+      .num {font-family:Consolas,"DejaVu Sans Mono",monospace;font-weight:600}
+      .cyan {fill:#6aebef} .gold {fill:#ffc469} .muted {fill:#a3b8ce}
+      .small {font-size:13px} .medium {font-size:17px} .heading {font-size:23px;font-weight:700}
+      .center {text-anchor:middle} .right {text-anchor:end}
+      .faint {fill:#101f2e;stroke:#36546b} .blue {fill:#0d303c;stroke:#43c9d7}
+      .major {fill:url(#pick);stroke:#f3b45e;stroke-width:1.6}
+      .wire {fill:none;stroke:#52738a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .hit {stroke:#ffc469;stroke-width:2.7}
+    </style>
+  </defs>
+  <rect width="840" height="480" rx="16" fill="url(#base)"/>
+  <rect width="840" height="480" rx="16" fill="url(#grid)"/>
+  <rect x="1" y="1" width="838" height="478" rx="15" stroke="#284153" fill="none"/>
+  <path d="M24 22V43" stroke="#61e4ed" stroke-width="4" stroke-linecap="round"/>
+  <text x="38" y="40" class="heading">IPv4 前缀树与最长前缀匹配</text>
+  <text x="816" y="38" class="right muted">目的地址　<tspan class="num gold medium">10.42.9.141</tspan></text>
+
+  <!-- Bits 1–22 stay fixed, 23–24 select a /24, and 25–32 select the interface. -->
+  <rect x="23" y="60" width="517" height="68" rx="9" class="blue"/>
+  <rect x="546" y="60" width="67" height="68" rx="9" class="major"/>
+  <rect x="619" y="60" width="198" height="68" rx="9" class="faint"/>
+  <g class="center">
+    <text x="281" y="84" class="cyan">聚合前缀 · 前 22 位</text>
+    <text x="579" y="84" class="gold">选支</text>
+    <text x="718" y="84" class="muted">/24 内的主机位</text>
+    <g letter-spacing="3">
+      <text x="124" y="114" class="num cyan medium">00001010</text>
+      <text x="301" y="114" class="num cyan medium">00101010</text>
+      <text x="464" y="114" class="num cyan medium">000010</text>
+      <text x="581" y="114" class="num gold medium">01</text>
+      <text x="720" y="114" class="num medium">10001101</text>
+    </g>
+  </g>
+  <path d="M210 98V116M390 98V116M552 149V412" stroke="#354d60"/>
+
+  <text x="24" y="163" class="cyan medium" font-weight="700">按位划分</text>
+  <text x="531" y="162" class="right muted small">左支取 0　右支取 1</text>
+  <g class="wire">
+    <path d="M278 215V238H411V258M145 298V321H82V343M411 298V321H347V343M411 321H476V343"/>
+    <path d="M278 215V238H145V258M145 298V321H214V343" stroke="#ffbf61" stroke-opacity=".13" stroke-width="10"/>
+    <path d="M278 215V238H145V258M145 298V321H214V343" class="hit"/>
+  </g>
+  <g class="center">
+    <rect x="174" y="178" width="208" height="39" rx="9" class="blue"/>
+    <text x="278" y="203" class="num cyan medium">10.42.8.0/22</text>
+    <rect x="47" y="258" width="196" height="40" rx="9" class="major"/>
+    <text x="145" y="283" class="num gold medium">10.42.8.0/23</text>
+    <rect x="313" y="258" width="196" height="40" rx="9" class="faint"/>
+    <text x="411" y="283" class="num medium">10.42.10.0/23</text>
+    <g>
+      <circle cx="204" cy="238" r="11" fill="#473522" stroke="#ffc469"/>
+      <circle cx="352" cy="238" r="11" fill="#112637" stroke="#52738a"/>
+      <circle cx="112" cy="321" r="11" fill="#112637" stroke="#52738a"/>
+      <circle cx="180" cy="321" r="11" fill="#473522" stroke="#ffc469"/>
+      <circle cx="378" cy="321" r="11" fill="#112637" stroke="#52738a"/>
+      <circle cx="444" cy="321" r="11" fill="#112637" stroke="#52738a"/>
+      <text x="204" y="243" class="num gold">0</text><text x="352" y="243" class="num muted">1</text>
+      <text x="112" y="326" class="num muted">0</text><text x="180" y="326" class="num gold">1</text>
+      <text x="378" y="326" class="num muted">0</text><text x="444" y="326" class="num muted">1</text>
+    </g>
+    <rect x="22" y="343" width="121" height="62" rx="9" class="faint"/>
+    <rect x="151" y="343" width="126" height="62" rx="9" class="major"/>
+    <rect x="285" y="343" width="124" height="62" rx="9" class="faint"/>
+    <rect x="417" y="343" width="119" height="62" rx="9" class="faint" stroke-dasharray="5 4"/>
+    <text x="82" y="366" class="muted">甲 · 00</text><text x="82" y="390" class="num small">10.42.8.0/24</text>
+    <text x="214" y="366" class="gold" font-weight="700">乙 · 01</text><text x="214" y="390" class="num small gold">10.42.9.0/24</text>
+    <text x="347" y="366" class="muted">丙 · 10</text><text x="347" y="390" class="num small">10.42.10.0/24</text>
+    <text x="476" y="366" class="muted">预留 · 11</text><text x="476" y="390" class="num small muted">10.42.11.0/24</text>
+  </g>
+
+  <text x="570" y="163" class="cyan medium" font-weight="700">实际命中的路由</text>
+  <text x="814" y="162" class="right muted small">下一跳</text>
+  <g>
+    <rect x="570" y="178" width="247" height="39" rx="8" class="faint"/>
+    <rect x="570" y="226" width="247" height="39" rx="8" class="faint"/>
+    <rect x="570" y="274" width="247" height="39" rx="8" class="blue"/>
+    <rect x="570" y="322" width="247" height="45" rx="8" class="major"/>
+    <path d="M582 197l4 4 7-8M582 245l4 4 7-8M582 293l4 4 7-8" fill="none" stroke="#64dfe6" stroke-width="2"/>
+    <path d="M581 344l5 5 9-10" fill="none" stroke="#ffc469" stroke-width="2.5"/>
+    <text x="602" y="203" class="num muted">0.0.0.0/0</text>
+    <text x="602" y="251" class="num muted">10.42.0.0/16</text>
+    <text x="602" y="299" class="num cyan">10.42.8.0/22</text>
+    <text x="602" y="350" class="num gold">10.42.9.0/24</text>
+    <text x="802" y="203" class="right muted">默认</text><text x="802" y="251" class="right muted">区域</text>
+    <text x="802" y="299" class="right cyan">ISP A</text><text x="802" y="350" class="right gold">ISP B</text>
+    <text x="694" y="395" class="center gold" font-weight="700">最长命中　/24 → ISP B</text>
+  </g>
+  <path d="M24 425H816" stroke="#395368"/>
+  <circle cx="32" cy="451" r="4" fill="#ffc469"/>
+  <text x="48" y="456">沿金线读 <tspan class="num gold">01</tspan> 就到乙。<tspan class="muted">树中的 /23 只表示划分，转发表没有为它单设出口。</tspan></text>
+</svg>
