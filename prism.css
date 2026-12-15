@@ -1,0 +1,39 @@
+.logo.prism{
+ --pr-edge:#dce7ef;--pr-main:#335368;--pr-depth:#102333;--pr-white:#fff;--pr-ice:#0b7f8c;
+ display:grid;place-items:center;flex:0 0 44px;height:44px;width:44px;border-radius:50%;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation
+}
+body:not(.nLight) .logo.prism{
+ --pr-edge:#f0f7ff;--pr-main:#8fa9c0;--pr-depth:#101e2e;--pr-white:#ffffff;--pr-ice:#74e8ff
+}
+.logo.prism:focus-visible{outline:2px solid var(--pr-ice);outline-offset:3px}
+.logo.prism svg{width:38px;height:38px;overflow:visible;display:block;pointer-events:none}
+.prism :is(.prRing,.prPiece,.prComet,.prBloom,.prPulse){
+ /* The SVG viewBox starts at (-19,-19), so its optical center is (0,0). */
+ transform-box:view-box;transform-origin:0 0
+}
+.prism .prRing{opacity:.74}
+.prism .prComet{opacity:.84;filter:drop-shadow(0 0 .85px var(--pr-ice))}
+.prism .prComet path{stroke-dashoffset:-32}
+.prism .prPiece{transform:translateY(-.45px) rotate(0deg)}
+.prism .prPulse{opacity:.68}
+.prism .prBloom{opacity:0;transform:scale(.36)}
+.prism .prSweep{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .prism .prRing{animation:prOrbit 20s linear infinite reverse}
+ .prism .prComet{animation:prOrbit 7.5s linear infinite}
+ .prism .prPiece{animation:prFloat 5.6s cubic-bezier(.45,0,.55,1) infinite}
+ .prism .prPulse{animation:prCore 5.6s cubic-bezier(.45,0,.55,1) infinite}
+}
+@keyframes prOrbit{
+ from{transform:rotate(0deg)}
+ to{transform:rotate(360deg)}
+}
+@keyframes prFloat{
+ 0%,100%{transform:translateY(-.45px) rotate(0deg)}
+ 50%{transform:translateY(-1.35px) rotate(0deg)}
+}
+@keyframes prCore{
+ 0%,100%{opacity:.86;transform:scale(1.23)}
+ 50%{opacity:.36;transform:scale(.88)}
+}
