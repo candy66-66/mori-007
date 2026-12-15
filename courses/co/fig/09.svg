@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">RV32I 的 32 个整数寄存器与加减运算</title>
+ <desc id="desc">每个寄存器可用五位编号或 ABI 名称指代。x0 恒为零，s0 至 s11 跨调用保持。两次加法在 t0、t1 留下 42 和 12，再相减写入 s0 得到 30。addi 指令的十二位立即数负十分别编码为 0xFF6 和扩展后的 0xFFFFFFF6。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27 17v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="32" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">RV32I　同一组寄存器，两套名字</text>
+  <text x="811" y="31" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="end">5 位选编号，每个寄存器存 32 位</text>
+  <rect x="0" y="42" width="840" height="174" rx="0" fill="url(#grid)" stroke="none" />
+  <!-- Every row contains eight consecutive architectural registers in numerical order. s0 may act as fp. -->
+  <rect x="27" y="50" width="92" height="28" rx="4" fill="url(#metal)" stroke="#9bedc5" />
+  <text x="47" y="69" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x0</text>
+  <path d="M67 55v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="92" y="69" font-size="16" font-weight="600" fill="#9bedc5" text-anchor="middle" class="code">zero</text>
+  <rect x="126" y="50" width="92" height="28" rx="4" fill="url(#metal)" stroke="#b6cbe0" />
+  <text x="146" y="69" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x1</text>
+  <path d="M166 55v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="191" y="69" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">ra</text>
+  <rect x="225" y="50" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="245" y="69" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x2</text>
+  <path d="M265 55v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="290" y="69" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">sp</text>
+  <rect x="324" y="50" width="92" height="28" rx="4" fill="url(#metal)" stroke="#b6cbe0" />
+  <text x="344" y="69" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x3</text>
+  <path d="M364 55v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="389" y="69" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">gp</text>
+  <rect x="423" y="50" width="92" height="28" rx="4" fill="url(#metal)" stroke="#b6cbe0" />
+  <text x="443" y="69" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x4</text>
+  <path d="M463 55v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="488" y="69" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">tp</text>
+  <rect x="522" y="50" width="92" height="28" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="542" y="69" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x5</text>
+  <path d="M562 55v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="587" y="69" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">t0</text>
+  <rect x="621" y="50" width="92" height="28" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="641" y="69" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x6</text>
+  <path d="M661 55v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="686" y="69" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">t1</text>
+  <rect x="720" y="50" width="92" height="28" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="740" y="69" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x7</text>
+  <path d="M760 55v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="785" y="69" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">t2</text>
+  <rect x="27" y="84" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="47" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x8</text>
+  <path d="M67 89v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="92" y="103" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s0</text>
+  <rect x="126" y="84" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="146" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x9</text>
+  <path d="M166 89v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="191" y="103" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s1</text>
+  <rect x="225" y="84" width="92" height="28" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="245" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x10</text>
+  <path d="M265 89v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="290" y="103" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">a0</text>
+  <rect x="324" y="84" width="92" height="28" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="344" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x11</text>
+  <path d="M364 89v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="389" y="103" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">a1</text>
+  <rect x="423" y="84" width="92" height="28" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="443" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x12</text>
+  <path d="M463 89v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="488" y="103" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">a2</text>
+  <rect x="522" y="84" width="92" height="28" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="542" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x13</text>
+  <path d="M562 89v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="587" y="103" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">a3</text>
+  <rect x="621" y="84" width="92" height="28" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="641" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x14</text>
+  <path d="M661 89v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="686" y="103" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">a4</text>
+  <rect x="720" y="84" width="92" height="28" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="740" y="103" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x15</text>
+  <path d="M760 89v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="785" y="103" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">a5</text>
+  <rect x="27" y="118" width="92" height="28" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="47" y="137" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x16</text>
+  <path d="M67 123v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="92" y="137" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">a6</text>
+  <rect x="126" y="118" width="92" height="28" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="146" y="137" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x17</text>
+  <path d="M166 123v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="191" y="137" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">a7</text>
+  <rect x="225" y="118" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="245" y="137" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x18</text>
+  <path d="M265 123v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="290" y="137" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s2</text>
+  <rect x="324" y="118" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="344" y="137" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x19</text>
+  <path d="M364 123v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="389" y="137" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s3</text>
+  <rect x="423" y="118" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="443" y="137" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x20</text>
+  <path d="M463 123v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="488" y="137" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s4</text>
+  <rect x="522" y="118" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="542" y="137" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x21</text>
+  <path d="M562 123v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="587" y="137" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s5</text>
+  <rect x="621" y="118" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="641" y="137" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x22</text>
+  <path d="M661 123v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="686" y="137" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s6</text>
+  <rect x="720" y="118" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="740" y="137" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x23</text>
+  <path d="M760 123v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="785" y="137" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s7</text>
+  <rect x="27" y="152" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="47" y="171" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x24</text>
+  <path d="M67 157v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="92" y="171" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s8</text>
+  <rect x="126" y="152" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="146" y="171" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x25</text>
+  <path d="M166 157v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="191" y="171" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s9</text>
+  <rect x="225" y="152" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="245" y="171" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x26</text>
+  <path d="M265 157v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="290" y="171" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s10</text>
+  <rect x="324" y="152" width="92" height="28" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="344" y="171" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x27</text>
+  <path d="M364 157v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="389" y="171" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s11</text>
+  <rect x="423" y="152" width="92" height="28" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="443" y="171" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x28</text>
+  <path d="M463 157v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="488" y="171" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">t3</text>
+  <rect x="522" y="152" width="92" height="28" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="542" y="171" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x29</text>
+  <path d="M562 157v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="587" y="171" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">t4</text>
+  <rect x="621" y="152" width="92" height="28" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="641" y="171" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x30</text>
+  <path d="M661 157v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="686" y="171" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">t5</text>
+  <rect x="720" y="152" width="92" height="28" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="740" y="171" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">x31</text>
+  <path d="M760 157v18" stroke="#5685a1" stroke-width="1" fill="none" />
+  <text x="785" y="171" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">t6</text>
+  <rect x="27" y="199" width="10" height="10" rx="2" fill="#9bedc5" stroke="none" />
+  <text x="43" y="210" font-size="15" font-weight="400" fill="#9bedc5" text-anchor="start">x0 恒为零</text>
+  <rect x="156" y="199" width="10" height="10" rx="2" fill="#86e8fb" stroke="none" />
+  <text x="172" y="210" font-size="15" font-weight="400" fill="#86e8fb" text-anchor="start">t 临时值</text>
+  <rect x="263" y="199" width="10" height="10" rx="2" fill="#91b8fd" stroke="none" />
+  <text x="279" y="210" font-size="15" font-weight="400" fill="#91b8fd" text-anchor="start">a 参数，a0 / a1 兼返回值</text>
+  <rect x="503" y="199" width="10" height="10" rx="2" fill="#ffc46c" stroke="none" />
+  <text x="519" y="210" font-size="15" font-weight="400" fill="#ffc46c" text-anchor="start">s0–s11 和 sp 由被调者恢复</text>
+  <text x="814" y="210" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="end">s0 可作 fp</text>
+  <path d="M26 226H814M485 239V463" stroke="#334e62" stroke-width="1" fill="none" />
+  <path d="M27 242v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="257" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">两个括号各算一次，再相减</text>
+  <path d="M504 242v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="516" y="257" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">addi 的常量来自指令本身</text>
+  <text x="29" y="286" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="start" class="code">f = (g + h) - (i + j)</text>
+  <!-- One possible register assignment: f, g, h, i, j are held by s0 through s4 respectively. -->
+  <rect x="29" y="299" width="78" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="68" y="321" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">s1=19</text>
+  <path d="M68 334v11H218q10 0 10-11v-2" stroke="#86e8fb" stroke-width="1.15" fill="none" />
+  <rect x="121" y="299" width="78" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="160" y="321" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">s2=23</text>
+  <path d="M199 316H213" stroke="#86e8fb" stroke-width="1.15" fill="none" />
+  <circle cx="228" cy="316" r="15" fill="url(#metal)" stroke="#86e8fb" />
+  <path d="M221 316h14m-7-7v14" stroke="#86e8fb" stroke-width="1.6" fill="none" />
+  <path d="M244 316H263" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M244 316H263" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(263 316) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="267" y="299" width="78" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="306" y="321" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">t0=42</text>
+  <path d="M345 316h14l17 25" stroke="#86e8fb" stroke-width="1.6" fill="none" />
+  <rect x="29" y="367" width="78" height="34" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="68" y="389" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">s3=7</text>
+  <path d="M68 402v11H218q10 0 10-11v-2" stroke="#91b8fd" stroke-width="1.15" fill="none" />
+  <rect x="121" y="367" width="78" height="34" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="160" y="389" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">s4=5</text>
+  <path d="M199 384H213" stroke="#91b8fd" stroke-width="1.15" fill="none" />
+  <circle cx="228" cy="384" r="15" fill="url(#metal)" stroke="#91b8fd" />
+  <path d="M221 384h14m-7-7v14" stroke="#91b8fd" stroke-width="1.6" fill="none" />
+  <path d="M244 384H263" stroke="#91b8fd" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M244 384H263" stroke="#91b8fd" stroke-width="1.5" fill="none" />
+  <path transform="translate(263 384) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#91b8fd"/>
+  <rect x="267" y="367" width="78" height="34" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="306" y="389" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">t1=12</text>
+  <path d="M345 384h14l17 -25" stroke="#91b8fd" stroke-width="1.6" fill="none" />
+  <circle cx="390" cy="350" r="17" fill="url(#metal)" stroke="#ffc46c" />
+  <path d="M382 350h16" stroke="#ffc46c" stroke-width="2" fill="none" />
+  <path d="M407 350h23v39" stroke="#ffc46c" stroke-width="1.55" fill="none" />
+  <path transform="translate(430 389) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <rect x="387" y="393" width="81" height="34" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="427.5" y="416" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">s0=30</text>
+  <text x="29" y="446" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="start" class="code">sub s0, t0, t1</text>
+  <path d="M181 440H212" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M181 440H212" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(212 440) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="224" y="446" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="start" class="code">42 − 12 = 30</text>
+  <text x="507" y="289" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">addi t1, a0, -10</text>
+  <text x="508" y="318" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">12 位补码</text>
+  <text x="810" y="318" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="end" class="code">−2048 … 2047</text>
+  <rect x="507" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="518.5" y="352" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="532.5" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="544" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="558" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="569.5" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="583.5" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="595" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="609" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="620.5" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="634.5" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="646" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="660" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="671.5" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="685.5" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="697" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="711" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="722.5" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="736.5" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="748" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="762" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="773.5" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="787.5" y="332" width="23" height="29" rx="3" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="799" y="352" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <path d="M518 362v26" stroke="#ffc46c" stroke-width="1.45" fill="none" />
+  <path transform="translate(518 388) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <text x="538" y="384" font-size="15" font-weight="400" fill="#ffc46c" text-anchor="start">高 20 位都复制符号位</text>
+  <rect x="508" y="395" width="301" height="33" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="532" y="418" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="start" class="code">0x</text>
+  <text x="577" y="418" font-size="18" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">FFFFF</text>
+  <text x="622" y="418" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">FF6</text>
+  <text x="787" y="418" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="end">= −10</text>
+  <text x="507" y="455" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">等效于把 a0 中的数减 10，写进 t1。</text>
+ </g>
+</svg>

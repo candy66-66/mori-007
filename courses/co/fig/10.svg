@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">RISC-V 字节寻址、装入扩展与字符串复制</title>
+ <desc id="desc">s0 中的基址是 0x1000，A[3] 的起点是 0x100C。偏移误写成 3 会让一个字横跨两个相邻元素。内存字节 0x85 经 lb 符号扩展为 −123，经 lbu 零扩展为 133。复制时按 lbu、sb、判零的顺序，最后一轮把结束零一并写入。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27 17v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="32" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">从 A[0] 走到 A[3]，要跨几个字节？</text>
+  <text x="813" y="31" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="end">RV32I 小端示例　每个 int 占 4 B</text>
+  <rect x="0" y="46" width="840" height="171" rx="0" fill="url(#grid)" stroke="none" />
+  <text x="29" y="66" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">s0 = 0x1000</text>
+  <path d="M169 61H604" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(606 61) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="290" y="49" width="216" height="21" rx="2" fill="#0c1928" stroke="none" />
+  <text x="398" y="65" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle">3 × 4 B = 12 B</text>
+  <text x="812" y="66" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">0x100C</text>
+  <!-- The third word has unspecified data. A misaligned load at offset 3 spans bytes 3 to 6. -->
+  <text x="29" y="102" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">A[0]</text>
+  <text x="213" y="102" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="end" class="code">0x1000</text>
+  <rect x="29" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="50.5" y="136" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">78</text>
+  <rect x="76" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="97.5" y="136" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">56</text>
+  <rect x="123" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="144.5" y="136" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">34</text>
+  <rect x="170" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#ff8994" />
+  <text x="191.5" y="136" font-size="19" font-weight="600" fill="#ff8994" text-anchor="middle" class="code">12</text>
+  <text x="227" y="102" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">A[1]</text>
+  <text x="411" y="102" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="end" class="code">0x1004</text>
+  <rect x="227" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#ff8994" />
+  <text x="248.5" y="136" font-size="19" font-weight="600" fill="#ff8994" text-anchor="middle" class="code">11</text>
+  <rect x="274" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#ff8994" />
+  <text x="295.5" y="136" font-size="19" font-weight="600" fill="#ff8994" text-anchor="middle" class="code">22</text>
+  <rect x="321" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#ff8994" />
+  <text x="342.5" y="136" font-size="19" font-weight="600" fill="#ff8994" text-anchor="middle" class="code">33</text>
+  <rect x="368" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="389.5" y="136" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">44</text>
+  <text x="425" y="102" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="start" class="code">A[2]</text>
+  <text x="609" y="102" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="end" class="code">0x1008</text>
+  <rect x="425" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="446.5" y="136" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">··</text>
+  <rect x="472" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="493.5" y="136" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">··</text>
+  <rect x="519" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="540.5" y="136" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">··</text>
+  <rect x="566" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="587.5" y="136" font-size="19" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">··</text>
+  <text x="623" y="102" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">A[3]</text>
+  <text x="807" y="102" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="end" class="code">0x100C</text>
+  <rect x="623" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="644.5" y="136" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">78</text>
+  <rect x="670" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="691.5" y="136" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">56</text>
+  <rect x="717" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="738.5" y="136" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">34</text>
+  <rect x="764" y="113" width="43" height="34" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="785.5" y="136" font-size="19" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">12</text>
+  <path d="M170 153v7H363v-7m-96 7v10" stroke="#ff8994" stroke-width="1.55" fill="none" />
+  <path d="M623 153v7H807v-7m-92 7v10" stroke="#86e8fb" stroke-width="1.55" fill="none" />
+  <text x="29" y="191" font-size="17" font-weight="600" fill="#ff8994" text-anchor="start" class="code">lw t0, 3(s0)</text>
+  <text x="165" y="191" font-size="16" font-weight="600" fill="#ff8994" text-anchor="start">跨过字边界</text>
+  <text x="29" y="218" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">若允许未对齐读取，拼成 0x33221112。</text>
+  <path d="M404 170v52" stroke="#38556a" stroke-width="1" fill="none" />
+  <text x="424" y="188" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">lw t0, 12(s0)</text>
+  <path d="M559 182H624" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M559 182H624" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(624 182) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="811" y="188" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">t0 = 0x12345678</text>
+  <text x="424" y="218" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="start" class="code">sw t0, 12(s0)</text>
+  <text x="811" y="218" font-size="16" font-weight="400" fill="#ffc46c" text-anchor="end">把 t0 写回这四格</text>
+  <path d="M26 238H814M414 252V459" stroke="#334e62" stroke-width="1" fill="none" />
+  <path d="M27 257v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="272" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">读到 0x85，高 24 位怎么填？</text>
+  <path d="M435 257v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="447" y="272" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">复制字符串，先存再判零</text>
+  <!-- A byte is unchanged by either load. Only the newly filled 24 bits differ. -->
+  <rect x="29" y="296" width="31" height="31" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="44.5" y="318" font-size="18" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1</text>
+  <rect x="63" y="296" width="31" height="31" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="78.5" y="318" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="97" y="296" width="31" height="31" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="112.5" y="318" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="131" y="296" width="31" height="31" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="146.5" y="318" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="165" y="296" width="31" height="31" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="180.5" y="318" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="199" y="296" width="31" height="31" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="214.5" y="318" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <rect x="233" y="296" width="31" height="31" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="248.5" y="318" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="267" y="296" width="31" height="31" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="282.5" y="318" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1</text>
+  <text x="389" y="318" font-size="19" font-weight="600" fill="#e7f3ff" text-anchor="end" class="code">0x85</text>
+  <path d="M44 327v12h131" stroke="#ffc46c" stroke-width="1.4" fill="none" />
+  <path transform="translate(175 339) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <text x="186" y="345" font-size="15" font-weight="400" fill="#ffc46c" text-anchor="start">第 7 位是 1</text>
+  <text x="29" y="379" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="start" class="code">lb</text>
+  <path d="M69 373H103" stroke="#ffc46c" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M69 373H103" stroke="#ffc46c" stroke-width="1.5" fill="none" />
+  <path transform="translate(103 373) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <rect x="110" y="358" width="148" height="30" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="121" y="379" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="start" class="code">0x</text>
+  <text x="180" y="379" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">FFFFFF</text>
+  <text x="232" y="379" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">85</text>
+  <text x="387" y="379" font-size="18" font-weight="600" fill="#ffc46c" text-anchor="end" class="code">= −123</text>
+  <text x="29" y="418" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="start" class="code">lbu</text>
+  <path d="M69 412H103" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M69 412H103" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(103 412) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <rect x="110" y="397" width="148" height="30" rx="4" fill="url(#metal)" stroke="#5685a1" />
+  <text x="121" y="418" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="start" class="code">0x</text>
+  <text x="180" y="418" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">000000</text>
+  <text x="232" y="418" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">85</text>
+  <text x="387" y="418" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="end" class="code">= 133</text>
+  <text x="28" y="454" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">两种读法低 8 位相同，数值相差 256。</text>
+  <text x="438" y="324" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">源 a1</text>
+  <rect x="518" y="302" width="62" height="32" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="549" y="324" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">41</text>
+  <path d="M549 336v37" stroke="#91b8fd" stroke-width="1.7" fill="none" />
+  <path transform="translate(549 374) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#91b8fd"/>
+  <circle cx="549" cy="352" r="12" fill="url(#halo)" stroke="none" />
+  <circle cx="549" cy="352" r="2.7" fill="#91b8fd" stroke="none" />
+  <rect x="589" y="302" width="62" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="620" y="324" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">85</text>
+  <path d="M620 336v37" stroke="#86e8fb" stroke-width="1.7" fill="none" />
+  <path transform="translate(620 374) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <circle cx="620" cy="352" r="12" fill="url(#halo)" stroke="none" />
+  <circle cx="620" cy="352" r="2.7" fill="#86e8fb" stroke="none" />
+  <rect x="660" y="302" width="62" height="32" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="691" y="324" font-size="18" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">00</text>
+  <path d="M691 336v37" stroke="#ffc46c" stroke-width="1.7" fill="none" />
+  <path transform="translate(691 374) rotate(90) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#ffc46c"/>
+  <circle cx="691" cy="352" r="12" fill="url(#halo)" stroke="none" />
+  <circle cx="691" cy="352" r="2.7" fill="#ffc46c" stroke="none" />
+  <text x="438" y="399" font-size="16" font-weight="400" fill="#b6cbe0" text-anchor="start">目标 t0</text>
+  <rect x="518" y="377" width="62" height="32" rx="4" fill="url(#metal)" stroke="#91b8fd" />
+  <text x="549" y="399" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">41</text>
+  <rect x="589" y="377" width="62" height="32" rx="4" fill="url(#metal)" stroke="#86e8fb" />
+  <text x="620" y="399" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">85</text>
+  <rect x="660" y="377" width="62" height="32" rx="4" fill="url(#metal)" stroke="#ffc46c" />
+  <text x="691" y="399" font-size="18" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">00</text>
+  <text x="775" y="324" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">lbu</text>
+  <text x="775" y="399" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">sb</text>
+  <text x="437" y="434" font-size="16" font-weight="400" fill="#e7f3ff" text-anchor="start">第三轮也执行 sb，目标末尾才会有 00。</text>
+  <text x="437" y="459" font-size="15" font-weight="400" fill="#ffc46c" text-anchor="start">若刚读到零就返回，会漏写结束符。</text>
+ </g>
+</svg>

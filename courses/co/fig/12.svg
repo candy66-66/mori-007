@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="t d">
+<title id="t">两层调用，一份留在栈里的返回地址</title>
+<desc id="d">main 调用 sumSquare，内层调用 mult 前把入口 ra 和 s0 保存在新栈帧。mult 返回 9，sumSquare 加四得十三，恢复现场后回到 main。</desc>
+<defs>
+ <linearGradient id="bg" x2=".92" y2="1"><stop stop-color="#102a40"/><stop offset=".45" stop-color="#081422"/><stop offset="1" stop-color="#0a1727"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2=".06" y2="1"><stop stop-color="#1a3249"/><stop offset=".2" stop-color="#112336"/><stop offset=".82" stop-color="#0c1a2d"/><stop offset="1" stop-color="#0a1728"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#2c4962"/><stop offset=".1" stop-color="#1e384c"/><stop offset=".65" stop-color="#11273a"/><stop offset="1" stop-color="#14293b"/></linearGradient>
+ <radialGradient id="ice"><stop stop-color="#19546a"/><stop offset="1" stop-color="#0e2538"/></radialGradient>
+ <radialGradient id="sun"><stop stop-color="#664c2c"/><stop offset="1" stop-color="#252732"/></radialGradient>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".8" fill="#5f8bac" opacity=".23"/></pattern>
+ <marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#67e9f7"/></marker>
+ <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ffc971"/></marker>
+ <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#a1b7cd"/></marker>
+ <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ff8291"/></marker>
+</defs>
+<rect width="840" height="480" fill="url(#bg)"/>
+<rect width="840" height="480" fill="url(#dots)"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="20" width="67" height="29" rx="7" fill="#103345" stroke="#67e9f7"/>
+<text x="57" y="40" font-size="14" font-weight="700" text-anchor="middle" fill="#67e9f7">CO 12</text>
+<text x="106" y="43" font-size="23" font-weight="700" text-anchor="start" fill="#edf7ff">两层调用，一份留在栈里的返回地址</text>
+<path d="M24 65H816" fill="none" stroke="#39536a" stroke-width="1"/>
+<rect x="23" y="83" width="794" height="164" rx="15" fill="url(#plate)" stroke="#39536a"/>
+<rect x="41" y="96" width="4" height="18" rx="2" fill="#67e9f7" stroke="#67e9f7"/>
+<text x="54" y="111" font-size="16" font-weight="700" text-anchor="start" fill="#67e9f7">01　jal 写入链接地址，ret 读取当前 ra</text>
+<rect x="47" y="134" width="154" height="86" rx="12" fill="url(#steel)" stroke="#39536a"/>
+<text x="124" y="166" font-size="18" font-weight="700" text-anchor="middle" fill="#edf7ff">main</text>
+<text x="124" y="199" font-size="15" font-weight="500" text-anchor="middle" fill="#a1b7cd">保留 s0 = 77</text>
+<rect x="332" y="134" width="154" height="86" rx="12" fill="url(#steel)" stroke="#39536a"/>
+<text x="409" y="166" font-size="18" font-weight="700" text-anchor="middle" fill="#edf7ff">sumSquare</text>
+<text x="409" y="199" font-size="15" font-weight="500" text-anchor="middle" fill="#a1b7cd">x = 3，y = 4</text>
+<rect x="618" y="134" width="154" height="86" rx="12" fill="url(#steel)" stroke="#39536a"/>
+<text x="695" y="166" font-size="18" font-weight="700" text-anchor="middle" fill="#edf7ff">mult</text>
+<text x="695" y="199" font-size="15" font-weight="500" text-anchor="middle" fill="#a1b7cd">3 × 3 = 9</text>
+<text x="266" y="148" font-size="15" font-weight="500" text-anchor="middle" fill="#67e9f7">ra ← 0x104</text>
+<path d="M210 161h112" fill="none" stroke="#67e9f7" stroke-width="2.3" marker-end="url(#a0)"/>
+<path d="M322 186h-112" fill="none" stroke="#ffc971" stroke-width="2.3" marker-end="url(#a1)"/>
+<text x="266" y="211" font-size="15" font-weight="500" text-anchor="middle" fill="#ffc971">a0 = 13</text>
+<text x="552" y="148" font-size="15" font-weight="500" text-anchor="middle" fill="#67e9f7">ra ← 0x218</text>
+<path d="M496 161h112" fill="none" stroke="#67e9f7" stroke-width="2.3" marker-end="url(#a0)"/>
+<path d="M608 186h-112" fill="none" stroke="#ffc971" stroke-width="2.3" marker-end="url(#a1)"/>
+<text x="552" y="211" font-size="15" font-weight="500" text-anchor="middle" fill="#ffc971">a0 = 9</text>
+<rect x="23" y="263" width="409" height="197" rx="14" fill="url(#plate)" stroke="#39536a"/>
+<rect x="42" y="279" width="4" height="18" rx="2" fill="#67e9f7" stroke="#67e9f7"/>
+<text x="55" y="294" font-size="16" font-weight="700" text-anchor="start" fill="#67e9f7">02　sp 减 16，栈向低地址增长</text>
+<text x="91" y="329" font-size="14" font-weight="500" text-anchor="middle" fill="#edf7ff">0x7FFC</text>
+<text x="189" y="329" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">12(sp)</text>
+<rect x="242" y="309" width="163" height="26" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="323.5" y="326.76" font-size="14" font-weight="650" text-anchor="middle" fill="#ffc971">ra = 0x104</text>
+<text x="91" y="363" font-size="14" font-weight="500" text-anchor="middle" fill="#edf7ff">0x7FF8</text>
+<text x="189" y="363" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">8(sp)</text>
+<rect x="242" y="343" width="163" height="26" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="323.5" y="360.76" font-size="14" font-weight="650" text-anchor="middle" fill="#ffc971">s0 = 77</text>
+<text x="91" y="397" font-size="14" font-weight="500" text-anchor="middle" fill="#edf7ff">0x7FF4</text>
+<text x="189" y="397" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">4(sp)</text>
+<rect x="242" y="377" width="163" height="26" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="323.5" y="394.76" font-size="14" font-weight="650" text-anchor="middle" fill="#a1b7cd">空闲</text>
+<text x="91" y="431" font-size="14" font-weight="500" text-anchor="middle" fill="#67e9f7">0x7FF0</text>
+<text x="189" y="431" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">0(sp)</text>
+<rect x="242" y="411" width="163" height="26" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="323.5" y="428.76" font-size="14" font-weight="650" text-anchor="middle" fill="#a1b7cd">空闲</text>
+<path d="M145 310V435" fill="none" stroke="#67e9f7" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="448" y="263" width="369" height="197" rx="14" fill="url(#plate)" stroke="#39536a"/>
+<rect x="466" y="279" width="4" height="18" rx="2" fill="#ffc971" stroke="#ffc971"/>
+<text x="479" y="294" font-size="16" font-weight="700" text-anchor="start" fill="#ffc971">03　从内层返回，按顺序收尾</text>
+<circle cx="477" cy="321" r="3" fill="#67e9f7" stroke="none" stroke-width="1"/>
+<text x="491" y="326" font-size="15" font-weight="500" text-anchor="start" fill="#edf7ff">add a0,a0,s0</text>
+<text x="673" y="326" font-size="15" font-weight="500" text-anchor="start" fill="#67e9f7">9 + 4 = 13</text>
+<circle cx="477" cy="349" r="3" fill="#67e9f7" stroke="none" stroke-width="1"/>
+<text x="491" y="354" font-size="15" font-weight="500" text-anchor="start" fill="#edf7ff">lw s0,8(sp)</text>
+<text x="673" y="354" font-size="15" font-weight="500" text-anchor="start" fill="#67e9f7">s0 ← 77</text>
+<circle cx="477" cy="377" r="3" fill="#67e9f7" stroke="none" stroke-width="1"/>
+<text x="491" y="382" font-size="15" font-weight="500" text-anchor="start" fill="#edf7ff">lw ra,12(sp)</text>
+<text x="673" y="382" font-size="15" font-weight="500" text-anchor="start" fill="#67e9f7">ra ← 0x104</text>
+<circle cx="477" cy="405" r="3" fill="#67e9f7" stroke="none" stroke-width="1"/>
+<text x="491" y="410" font-size="15" font-weight="500" text-anchor="start" fill="#edf7ff">addi sp,sp,16</text>
+<text x="673" y="410" font-size="15" font-weight="500" text-anchor="start" fill="#67e9f7">sp ← 0x8000</text>
+<circle cx="477" cy="433" r="3" fill="#ffc971" stroke="none" stroke-width="1"/>
+<text x="491" y="438" font-size="15" font-weight="500" text-anchor="start" fill="#edf7ff">ret</text>
+<text x="673" y="438" font-size="15" font-weight="500" text-anchor="start" fill="#ffc971">回到 main</text>
+</g>
+</svg>

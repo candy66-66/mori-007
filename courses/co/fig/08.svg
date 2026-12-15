@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">IEEE 754 单精度的解码、渐进下溢与舍入</title>
+ <desc id="desc">0xBF400000 的符号是负，指数栏为 126，有效数是 1.5，数值为 −0.75。最小正规数上下两格的距离均为二的负一百四十九次方。按就近舍入规则，恰好在中点时选择最低保留位为零的候选。一亿附近相邻的单精度数相差 8，加一后仍舍入回原值。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/></pattern>
+  <style>text{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}.code{font-family:Consolas,"SFMono-Regular",monospace}</style>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27 17v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="32" font-size="20" font-weight="650" fill="#e7f3ff" text-anchor="start">IEEE 754 单精度　拆开 0xBF400000</text>
+  <text x="815" y="31" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="end">1 位符号　8 位指数　23 位小数</text>
+  <rect x="0" y="44" width="840" height="104" rx="0" fill="url(#grid)" stroke="none" />
+  <!-- The true binary exponent is E minus 127 only for normal values. -->
+  <rect x="28" y="51" width="21" height="33" rx="3" fill="#ffc46c" stroke="#ffc46c" />
+  <text x="38.5" y="74" font-size="18" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="60" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="70.5" y="74" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">0</text>
+  <rect x="84" y="51" width="21" height="33" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="94.5" y="74" font-size="18" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="108" y="51" width="21" height="33" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="118.5" y="74" font-size="18" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="132" y="51" width="21" height="33" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="142.5" y="74" font-size="18" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="156" y="51" width="21" height="33" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="166.5" y="74" font-size="18" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="180" y="51" width="21" height="33" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="190.5" y="74" font-size="18" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="204" y="51" width="21" height="33" rx="3" fill="#91b8fd" stroke="#91b8fd" />
+  <text x="214.5" y="74" font-size="18" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="228" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="238.5" y="74" font-size="18" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">0</text>
+  <rect x="260" y="51" width="21" height="33" rx="3" fill="#86e8fb" stroke="#86e8fb" />
+  <text x="270.5" y="74" font-size="18" font-weight="600" fill="#091523" text-anchor="middle" class="code">1</text>
+  <rect x="284" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="294.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="308" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="318.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="332" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="342.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="356" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="366.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="380" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="390.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="404" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="414.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="428" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="438.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="452" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="462.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="476" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="486.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="500" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="510.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="524" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="534.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="548" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="558.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="572" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="582.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="596" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="606.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="620" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="630.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="644" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="654.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="668" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="678.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="692" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="702.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="716" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="726.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="740" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="750.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="764" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="774.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <rect x="788" y="51" width="21" height="33" rx="3" fill="url(#metal)" stroke="#5685a1" />
+  <text x="798.5" y="74" font-size="18" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0</text>
+  <path d="M39 89v16" stroke="#ffc46c" stroke-width="1.45" fill="none" />
+  <text x="39" y="125" font-size="22" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">−</text>
+  <path d="M60 89v6h189v-6" stroke="#91b8fd" stroke-width="1.25" fill="none" />
+  <text x="154" y="124" font-size="17" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">126 − 127 = −1</text>
+  <path d="M260 89v6h549v-6" stroke="#86e8fb" stroke-width="1.25" fill="none" />
+  <text x="378" y="123" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle">补回前导 1 得到 1.5</text>
+  <path d="M486 117H538" stroke="#86e8fb" stroke-width="6" fill="none" opacity=".09"/>
+  <path d="M486 117H538" stroke="#86e8fb" stroke-width="1.5" fill="none" />
+  <path transform="translate(538 117) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <text x="678" y="124" font-size="21" font-weight="600" fill="#e7f3ff" text-anchor="middle">−1.5 × 2⁻¹ = −0.75</text>
+  <path d="M26 146H814M26 308H814M416 321V462" stroke="#334e62" stroke-width="1" fill="none" />
+  <path d="M27 161v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="176" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">渐进下溢　零与最小正规数之间还有哪些数？</text>
+  <text x="811" y="175" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="end">相邻刻度相差 2⁻¹⁴⁹</text>
+  <!-- The break skips most positive subnormals. Every drawn interval except the break is one ulp. -->
+  <path d="M38 226H277M300 226H810" stroke="#5685a1" stroke-width="1.7" fill="none" />
+  <path transform="translate(810 226) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#b6cbe0"/>
+  <path d="M276 234l11-16m3 16 11-16" stroke="#b6cbe0" stroke-width="1.8" fill="none" />
+  <text x="76" y="208" font-size="15" font-weight="600" fill="#b6cbe0" text-anchor="middle">零</text>
+  <path d="M76 219v14" stroke="#b6cbe0" stroke-width="1.65" fill="none" />
+  <circle cx="76" cy="226" r="13" fill="url(#halo)" stroke="none" />
+  <circle cx="76" cy="226" r="2.7" fill="#b6cbe0" stroke="none" />
+  <text x="76" y="256" font-size="16" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">0x00000000</text>
+  <text x="76" y="285" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle">0</text>
+  <text x="226" y="208" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle">最小正非规格化数</text>
+  <path d="M226 219v14" stroke="#91b8fd" stroke-width="1.65" fill="none" />
+  <circle cx="226" cy="226" r="13" fill="url(#halo)" stroke="none" />
+  <circle cx="226" cy="226" r="2.7" fill="#91b8fd" stroke="none" />
+  <text x="226" y="256" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">0x00000001</text>
+  <text x="226" y="285" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle">2⁻¹⁴⁹</text>
+  <text x="423" y="208" font-size="15" font-weight="600" fill="#91b8fd" text-anchor="middle">最大非规格化数</text>
+  <path d="M423 219v14" stroke="#91b8fd" stroke-width="1.65" fill="none" />
+  <circle cx="423" cy="226" r="13" fill="url(#halo)" stroke="none" />
+  <circle cx="423" cy="226" r="2.7" fill="#91b8fd" stroke="none" />
+  <text x="423" y="256" font-size="16" font-weight="600" fill="#91b8fd" text-anchor="middle" class="code">0x007FFFFF</text>
+  <text x="423" y="285" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle">2⁻¹²⁶ − 2⁻¹⁴⁹</text>
+  <text x="573" y="208" font-size="15" font-weight="600" fill="#ffc46c" text-anchor="middle">最小正规正数</text>
+  <path d="M573 219v14" stroke="#ffc46c" stroke-width="1.65" fill="none" />
+  <circle cx="573" cy="226" r="13" fill="url(#halo)" stroke="none" />
+  <circle cx="573" cy="226" r="2.7" fill="#ffc46c" stroke="none" />
+  <text x="573" y="256" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">0x00800000</text>
+  <text x="573" y="285" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle">2⁻¹²⁶</text>
+  <text x="723" y="208" font-size="15" font-weight="600" fill="#86e8fb" text-anchor="middle">下一个正规数</text>
+  <path d="M723 219v14" stroke="#86e8fb" stroke-width="1.65" fill="none" />
+  <circle cx="723" cy="226" r="13" fill="url(#halo)" stroke="none" />
+  <circle cx="723" cy="226" r="2.7" fill="#86e8fb" stroke="none" />
+  <text x="723" y="256" font-size="16" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">0x00800001</text>
+  <text x="723" y="285" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle">2⁻¹²⁶ + 2⁻¹⁴⁹</text>
+  <path d="M27 326v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="39" y="341" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">正好半格，选末位为零的一边</text>
+  <text x="28" y="369" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">示例保留 3 位二进制有效数字</text>
+  <!-- Both exact inputs are halfway. 1.00 and 1.10 have even trailing bits. -->
+  <path d="M52 414H380" stroke="#5685a1" stroke-width="1.7" fill="none" />
+  <path d="M52 406v17" stroke="#86e8fb" stroke-width="1.55" fill="none" />
+  <text x="52" y="448" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1.00</text>
+  <circle cx="52" cy="414" r="15" fill="url(#halo)" stroke="none" />
+  <circle cx="52" cy="414" r="2.7" fill="#86e8fb" stroke="none" />
+  <path d="M134 406v17" stroke="#ffc46c" stroke-width="1.55" fill="none" />
+  <text x="134" y="400" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1.001</text>
+  <path d="M134 414h-73" stroke="#86e8fb" stroke-width="1.85" fill="none" />
+  <path transform="translate(59 414) rotate(180) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <circle cx="134" cy="414" r="4" fill="#ffc46c" stroke="none" />
+  <path d="M216 406v17" stroke="#b6cbe0" stroke-width="1.55" fill="none" />
+  <text x="216" y="448" font-size="17" font-weight="600" fill="#b6cbe0" text-anchor="middle" class="code">1.01</text>
+  <path d="M298 406v17" stroke="#ffc46c" stroke-width="1.55" fill="none" />
+  <text x="298" y="400" font-size="17" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">1.011</text>
+  <path d="M298 414h73" stroke="#86e8fb" stroke-width="1.85" fill="none" />
+  <path transform="translate(373 414) rotate(0) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <circle cx="298" cy="414" r="4" fill="#ffc46c" stroke="none" />
+  <path d="M380 406v17" stroke="#86e8fb" stroke-width="1.55" fill="none" />
+  <text x="380" y="448" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">1.10</text>
+  <circle cx="380" cy="414" r="15" fill="url(#halo)" stroke="none" />
+  <circle cx="380" cy="414" r="2.7" fill="#86e8fb" stroke="none" />
+  <path d="M436 326v16" stroke="#86e8fb" stroke-width="3" fill="none" />
+  <text x="448" y="341" font-size="19" font-weight="650" fill="#e7f3ff" text-anchor="start">为什么一亿加一仍是一亿？</text>
+  <text x="437" y="369" font-size="15" font-weight="400" fill="#b6cbe0" text-anchor="start">两端是相邻单精度数，短线按 1 等分。</text>
+  <path d="M454 414H796" stroke="#5685a1" stroke-width="1.6" fill="none" />
+  <path d="M498 406v16" stroke="#86e8fb" stroke-width="1.35" fill="none" />
+  <path d="M530 411v6" stroke="#5685a1" stroke-width="1.35" fill="none" />
+  <path d="M562 411v6" stroke="#5685a1" stroke-width="1.35" fill="none" />
+  <path d="M594 411v6" stroke="#5685a1" stroke-width="1.35" fill="none" />
+  <path d="M626 411v6" stroke="#5685a1" stroke-width="1.35" fill="none" />
+  <path d="M658 411v6" stroke="#5685a1" stroke-width="1.35" fill="none" />
+  <path d="M690 411v6" stroke="#5685a1" stroke-width="1.35" fill="none" />
+  <path d="M722 411v6" stroke="#5685a1" stroke-width="1.35" fill="none" />
+  <path d="M754 406v16" stroke="#86e8fb" stroke-width="1.35" fill="none" />
+  <text x="530" y="400" font-size="16" font-weight="600" fill="#ffc46c" text-anchor="middle" class="code">100000001</text>
+  <circle cx="530" cy="414" r="4.5" fill="#ffc46c" stroke="none" />
+  <path transform="translate(505 414) rotate(180) scale(1)" d="M-8-4 1 0-8 4-6 0Z" fill="#86e8fb"/>
+  <path d="M526 414H505" stroke="#86e8fb" stroke-width="1.9" fill="none" />
+  <circle cx="498" cy="414" r="15" fill="url(#halo)" stroke="none" />
+  <circle cx="498" cy="414" r="2.7" fill="#86e8fb" stroke="none" />
+  <text x="498" y="448" font-size="17" font-weight="600" fill="#86e8fb" text-anchor="middle" class="code">100000000</text>
+  <text x="754" y="448" font-size="17" font-weight="600" fill="#e7f3ff" text-anchor="middle" class="code">100000008</text>
+ </g>
+</svg>

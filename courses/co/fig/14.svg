@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="t d">
+<title id="t">大常数要补偿，跳转偏移要重排</title>
+<desc id="d">li 展开为装入高位和低位加法。低段 800 是负二千零四十八，高段从 12345 补到 12346。J 型的 20 个偏移位重排后补零，目标为 280C，链接值为 1004。</desc>
+<defs>
+ <linearGradient id="bg" x2=".92" y2="1"><stop stop-color="#102a40"/><stop offset=".45" stop-color="#081422"/><stop offset="1" stop-color="#0a1727"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2=".06" y2="1"><stop stop-color="#1a3249"/><stop offset=".2" stop-color="#112336"/><stop offset=".82" stop-color="#0c1a2d"/><stop offset="1" stop-color="#0a1728"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#2c4962"/><stop offset=".1" stop-color="#1e384c"/><stop offset=".65" stop-color="#11273a"/><stop offset="1" stop-color="#14293b"/></linearGradient>
+ <radialGradient id="ice"><stop stop-color="#19546a"/><stop offset="1" stop-color="#0e2538"/></radialGradient>
+ <radialGradient id="sun"><stop stop-color="#664c2c"/><stop offset="1" stop-color="#252732"/></radialGradient>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".8" fill="#5f8bac" opacity=".23"/></pattern>
+ <marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#67e9f7"/></marker>
+ <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ffc971"/></marker>
+ <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#a1b7cd"/></marker>
+ <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ff8291"/></marker>
+</defs>
+<rect width="840" height="480" fill="url(#bg)"/>
+<rect width="840" height="480" fill="url(#dots)"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="20" width="67" height="29" rx="7" fill="#103345" stroke="#67e9f7"/>
+<text x="57" y="40" font-size="14" font-weight="700" text-anchor="middle" fill="#67e9f7">CO 14</text>
+<text x="106" y="43" font-size="23" font-weight="700" text-anchor="start" fill="#edf7ff">大常数要补偿，跳转偏移要重排</text>
+<path d="M24 65H816" fill="none" stroke="#39536a" stroke-width="1"/>
+<rect x="22" y="83" width="796" height="169" rx="13" fill="url(#plate)" stroke="#39536a"/>
+<rect x="42" y="100" width="4" height="18" rx="2" fill="#67e9f7" stroke="#67e9f7"/>
+<text x="55" y="115" font-size="16" font-weight="700" text-anchor="start" fill="#67e9f7">01　U 型与 I 型配合　·　li x10, 0x12345800</text>
+<text x="799" y="114" font-size="16" font-weight="500" text-anchor="end" fill="#ffc971">低段 0x800 = −2048</text>
+<text x="42" y="158" font-size="15" font-weight="700" text-anchor="start" fill="#ff8291">直接拆</text>
+<rect x="124" y="132" width="163" height="40" rx="7" fill="url(#steel)" stroke="#ff8291"/>
+<text x="205.5" y="157.1" font-size="15" font-weight="650" text-anchor="middle" fill="#ff8291">lui x10, 0x12345</text>
+<path d="M295 152h44" fill="none" stroke="#ff8291" stroke-width="2" marker-end="url(#a3)"/>
+<text x="420" y="158" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">0x12345000</text>
+<path d="M495 162h129" fill="none" stroke="#ffc971" stroke-width="2" marker-end="url(#a1)"/>
+<text x="559" y="150" font-size="15" font-weight="500" text-anchor="middle" fill="#ffc971">addi　−2048</text>
+<rect x="636" y="132" width="161" height="40" rx="7" fill="url(#steel)" stroke="#ff8291"/>
+<text x="716.5" y="157.78" font-size="17" font-weight="650" text-anchor="middle" fill="#ff8291">0x12344800</text>
+<text x="42" y="219" font-size="15" font-weight="700" text-anchor="start" fill="#67e9f7">高位 +1</text>
+<rect x="124" y="193" width="163" height="40" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="205.5" y="218.1" font-size="15" font-weight="650" text-anchor="middle" fill="#67e9f7">lui x10, 0x12346</text>
+<path d="M295 213h44" fill="none" stroke="#67e9f7" stroke-width="2" marker-end="url(#a0)"/>
+<text x="420" y="219" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">0x12346000</text>
+<path d="M495 223h129" fill="none" stroke="#ffc971" stroke-width="2" marker-end="url(#a1)"/>
+<text x="559" y="211" font-size="15" font-weight="500" text-anchor="middle" fill="#ffc971">addi　−2048</text>
+<rect x="636" y="193" width="161" height="40" rx="7" fill="url(#ice)" stroke="#67e9f7"/>
+<text x="716.5" y="218.78" font-size="17" font-weight="650" text-anchor="middle" fill="#67e9f7">0x12345800</text>
+<rect x="22" y="266" width="796" height="194" rx="13" fill="url(#plate)" stroke="#39536a"/>
+<rect x="42" y="282" width="4" height="18" rx="2" fill="#ffc971" stroke="#ffc971"/>
+<text x="55" y="297" font-size="16" font-weight="700" text-anchor="start" fill="#ffc971">02　J 型　·　jal x1, Func</text>
+<text x="796" y="297" font-size="15" font-weight="500" text-anchor="end" fill="#a1b7cd">0x00D010EF　按指令位序展开</text>
+<rect x="42" y="314" width="85" height="58" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="84.5" y="335" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">imm[20]</text>
+<text x="84.5" y="359" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">0</text>
+<rect x="132" y="314" width="172" height="58" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="218" y="335" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">imm[10:1]</text>
+<text x="218" y="359" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">0000000110</text>
+<rect x="309" y="314" width="83" height="58" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="350.5" y="335" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">imm[11]</text>
+<text x="350.5" y="359" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">1</text>
+<rect x="397" y="314" width="151" height="58" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="472.5" y="335" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">imm[19:12]</text>
+<text x="472.5" y="359" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">00000001</text>
+<rect x="553" y="314" width="108" height="58" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="607" y="335" font-size="14" font-weight="500" text-anchor="middle" fill="#67e9f7">rd</text>
+<text x="607" y="359" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">00001</text>
+<rect x="666" y="314" width="128" height="58" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="730" y="335" font-size="14" font-weight="500" text-anchor="middle" fill="#a1b7cd">opcode</text>
+<text x="730" y="359" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">1101111</text>
+<text x="43" y="400" font-size="15" font-weight="500" text-anchor="start" fill="#a1b7cd">偏移位序　20 | 19:12 | 11 | 10:1 | 0　　重排并补零，得到 +0x180C</text>
+<rect x="43" y="411" width="370" height="34" rx="7" fill="url(#steel)" stroke="#ffc971"/>
+<text x="228" y="433.1" font-size="15" font-weight="650" text-anchor="middle" fill="#ffc971">目标 PC　0x1000 + 0x180C = 0x280C</text>
+<rect x="428" y="411" width="368" height="34" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="612" y="433.1" font-size="15" font-weight="650" text-anchor="middle" fill="#67e9f7">链接 ra　0x1000 + 4 = 0x1004</text>
+</g>
+</svg>

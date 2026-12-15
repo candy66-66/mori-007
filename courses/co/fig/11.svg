@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="t d">
+<title id="t">翻转一盏灯：用分支保护移位和异或</title>
+<desc id="d">先做无符号边界检查，编号三通过后左移一得到掩码，翻转第三位。编号负一按无符号解释会被拒绝。</desc>
+<defs>
+ <linearGradient id="bg" x2=".92" y2="1"><stop stop-color="#102a40"/><stop offset=".45" stop-color="#081422"/><stop offset="1" stop-color="#0a1727"/></linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2=".06" y2="1"><stop stop-color="#1a3249"/><stop offset=".2" stop-color="#112336"/><stop offset=".82" stop-color="#0c1a2d"/><stop offset="1" stop-color="#0a1728"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#2c4962"/><stop offset=".1" stop-color="#1e384c"/><stop offset=".65" stop-color="#11273a"/><stop offset="1" stop-color="#14293b"/></linearGradient>
+ <radialGradient id="ice"><stop stop-color="#19546a"/><stop offset="1" stop-color="#0e2538"/></radialGradient>
+ <radialGradient id="sun"><stop stop-color="#664c2c"/><stop offset="1" stop-color="#252732"/></radialGradient>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".8" fill="#5f8bac" opacity=".23"/></pattern>
+ <marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#67e9f7"/></marker>
+ <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ffc971"/></marker>
+ <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#a1b7cd"/></marker>
+ <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 0,8 2,4 Z" fill="#ff8291"/></marker>
+</defs>
+<rect width="840" height="480" fill="url(#bg)"/>
+<rect width="840" height="480" fill="url(#dots)"/>
+<g font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="24" y="20" width="67" height="29" rx="7" fill="#103345" stroke="#67e9f7"/>
+<text x="57" y="40" font-size="14" font-weight="700" text-anchor="middle" fill="#67e9f7">CO 11</text>
+<text x="106" y="43" font-size="23" font-weight="700" text-anchor="start" fill="#edf7ff">翻转一盏灯：用分支保护移位和异或</text>
+<path d="M24 65H816" fill="none" stroke="#39536a" stroke-width="1"/>
+<rect x="23" y="83" width="370" height="248" rx="15" fill="url(#plate)" stroke="#39536a"/>
+<rect x="409" y="83" width="408" height="248" rx="15" fill="url(#plate)" stroke="#39536a"/>
+<rect x="42" y="98" width="4" height="18" rx="2" fill="#67e9f7" stroke="#67e9f7"/>
+<text x="55" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#67e9f7">01　分支 · 检查灯号 i</text>
+<rect x="49" y="139" width="176" height="45" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="137" y="166.94" font-size="16" font-weight="650" text-anchor="middle" fill="#67e9f7">bgeu  i, n, End</text>
+<text x="306" y="165" font-size="17" font-weight="500" text-anchor="middle" fill="#edf7ff">n = 32</text>
+<path d="M136 185V227" fill="none" stroke="#67e9f7" stroke-width="2.2" marker-end="url(#a0)"/>
+<path d="M224 176H301V227" fill="none" stroke="#ffc971" stroke-width="2.2" marker-end="url(#a1)"/>
+<text x="102" y="209" font-size="14" font-weight="500" text-anchor="middle" fill="#67e9f7">i = 3</text>
+<text x="263" y="209" font-size="14" font-weight="500" text-anchor="middle" fill="#ffc971">i = 32</text>
+<rect x="57" y="231" width="155" height="36" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="134.5" y="254.1" font-size="15" font-weight="650" text-anchor="middle" fill="#67e9f7">顺落到 PC + 4</text>
+<rect x="242" y="231" width="120" height="36" rx="7" fill="url(#steel)" stroke="#ffc971"/>
+<text x="302" y="254.1" font-size="15" font-weight="650" text-anchor="middle" fill="#ffc971">跳到 End</text>
+<text x="136" y="298" font-size="15" font-weight="500" text-anchor="middle" fill="#edf7ff">执行位操作</text>
+<text x="302" y="298" font-size="15" font-weight="500" text-anchor="middle" fill="#edf7ff">原值不变</text>
+<rect x="428" y="98" width="4" height="18" rx="2" fill="#ffc971" stroke="#ffc971"/>
+<text x="441" y="113" font-size="16" font-weight="700" text-anchor="start" fill="#ffc971">02　位操作 · 只看末四位</text>
+<text x="604" y="143" font-size="13" font-weight="500" text-anchor="middle" fill="#ffc971">3</text>
+<text x="656" y="143" font-size="13" font-weight="500" text-anchor="middle" fill="#a1b7cd">2</text>
+<text x="708" y="143" font-size="13" font-weight="500" text-anchor="middle" fill="#a1b7cd">1</text>
+<text x="760" y="143" font-size="13" font-weight="500" text-anchor="middle" fill="#a1b7cd">0</text>
+<text x="429" y="177" font-size="15" font-weight="500" text-anchor="start" fill="#edf7ff">原开关表</text>
+<rect x="583" y="153" width="42" height="36" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="604" y="177.46" font-size="19" font-weight="650" text-anchor="middle" fill="#ffc971">1</text>
+<rect x="635" y="153" width="42" height="36" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="656" y="177.46" font-size="19" font-weight="650" text-anchor="middle" fill="#a1b7cd">0</text>
+<rect x="687" y="153" width="42" height="36" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="708" y="177.46" font-size="19" font-weight="650" text-anchor="middle" fill="#67e9f7">1</text>
+<rect x="739" y="153" width="42" height="36" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="760" y="177.46" font-size="19" font-weight="650" text-anchor="middle" fill="#67e9f7">1</text>
+<text x="429" y="232" font-size="15" font-weight="500" text-anchor="start" fill="#ffc971">sll　1 左移 3 位</text>
+<rect x="583" y="208" width="42" height="36" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="604" y="232.46" font-size="19" font-weight="650" text-anchor="middle" fill="#ffc971">1</text>
+<rect x="635" y="208" width="42" height="36" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="656" y="232.46" font-size="19" font-weight="650" text-anchor="middle" fill="#a1b7cd">0</text>
+<rect x="687" y="208" width="42" height="36" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="708" y="232.46" font-size="19" font-weight="650" text-anchor="middle" fill="#a1b7cd">0</text>
+<rect x="739" y="208" width="42" height="36" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="760" y="232.46" font-size="19" font-weight="650" text-anchor="middle" fill="#a1b7cd">0</text>
+<text x="429" y="300" font-size="15" font-weight="500" text-anchor="start" fill="#edf7ff">xor　新开关表</text>
+<rect x="583" y="276" width="42" height="36" rx="7" fill="url(#sun)" stroke="#ffc971"/>
+<text x="604" y="300.46" font-size="19" font-weight="650" text-anchor="middle" fill="#ffc971">0</text>
+<rect x="635" y="276" width="42" height="36" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="656" y="300.46" font-size="19" font-weight="650" text-anchor="middle" fill="#a1b7cd">0</text>
+<rect x="687" y="276" width="42" height="36" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="708" y="300.46" font-size="19" font-weight="650" text-anchor="middle" fill="#67e9f7">1</text>
+<rect x="739" y="276" width="42" height="36" rx="7" fill="url(#steel)" stroke="#67e9f7"/>
+<text x="760" y="300.46" font-size="19" font-weight="650" text-anchor="middle" fill="#67e9f7">1</text>
+<path d="M430 260H794" fill="none" stroke="#39536a" stroke-width="1.5"/>
+<rect x="23" y="347" width="794" height="112" rx="14" fill="url(#plate)" stroke="#39536a"/>
+<rect x="43" y="364" width="4" height="18" rx="2" fill="#67e9f7" stroke="#67e9f7"/>
+<text x="56" y="379" font-size="16" font-weight="700" text-anchor="start" fill="#67e9f7">03　同样的 0xFFFFFFFF，与 32 比较</text>
+<rect x="46" y="398" width="340" height="38" rx="7" fill="url(#steel)" stroke="#a1b7cd"/>
+<text x="216" y="422.44" font-size="16" font-weight="650" text-anchor="middle" fill="#a1b7cd">bge　−1 ≥ 32 为假，顺落</text>
+<rect x="404" y="398" width="391" height="38" rx="7" fill="url(#steel)" stroke="#ffc971"/>
+<text x="599.5" y="422.44" font-size="16" font-weight="650" text-anchor="middle" fill="#ffc971">bgeu　4294967295 ≥ 32 为真，跳转</text>
+</g>
+</svg>
