@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">监听与收发，为什么用两个描述符？</title>
+ <desc id="desc">客户端用自己的 fd 7 发起 TCP 连接。服务器从 fd 3 的已完成连接队列取出会话，accept 返回 fd 4。两个端点可以双向读写，监听入口仍开放。另一条来自源端口 51001 的连接被服务器接待后，使用 fd 5。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x2=".25" y2="1">
+   <stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".15" y2="1">
+   <stop stop-color="#1b3449"/><stop offset="1" stop-color="#0d1929"/>
+  </linearGradient>
+  <linearGradient id="trail">
+   <stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/>
+  </linearGradient>
+  <radialGradient id="halo">
+   <stop stop-color="#66e6ff" stop-opacity=".5"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/>
+  </pattern>
+  <style>
+   text {font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#e7f3ff;font-variant-numeric:tabular-nums}
+   .heading {font-size:21px;font-weight:650}
+   .label {font-size:16px;font-weight:600}
+   .sub {font-size:15px;fill:#b6cbe0}
+   .code {font:600 17px Consolas,"SFMono-Regular",monospace}
+   .num {font:16px Consolas,"SFMono-Regular",monospace;fill:#c3d7e9}
+   .ice {fill:#86e8fb}
+   .gold {fill:#ffc46c}
+   .blue {fill:#a5bfff}
+   .red {fill:#ff9c88}
+   .wire {stroke:#86e8fb;stroke-width:1.65;fill:none}
+   .alt {stroke:#ffc46c;stroke-width:1.65;fill:none}
+   .thin {stroke:#5685a1;stroke-width:1;fill:none}
+  </style>
+  <g id="arrow"><path d="M-5-4 5 0-5 4-3 0Z" fill="currentColor"/></g>
+  <g id="spark">
+   <ellipse rx="18" ry="15" fill="url(#halo)"/>
+   <path d="M-43-1.8H0V1.8H-43Z" fill="url(#trail)"/>
+   <circle r="3" fill="#deffff"/>
+  </g>
+  <g id="rack">
+   <rect x="-20" y="-5.5" width="40" height="11" rx="2" fill="url(#metal)" stroke="#91cde0"/>
+   <path d="M-15 0h12" stroke="#7a9dae"/>
+   <circle cx="9" r="1.5" fill="#86e8fb"/><circle cx="14" r="1.5" fill="#86e8fb"/>
+  </g>
+  <g id="port">
+   <rect x="-33" y="-19" width="66" height="38" rx="7" fill="url(#metal)" stroke="currentColor"/>
+   <path d="M-25-16h50" stroke="#c9eeff" stroke-opacity=".25"/>
+  </g>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <rect y="46" width="840" height="291" fill="url(#grid)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 18v17M28 353v17" stroke="#82e7ff" stroke-width="3"/>
+  <text class="heading" x="41" y="34">监听与收发，为什么用两个描述符？</text>
+  <path d="M26 337.5h788" stroke="#365062"/>
+  <path class="alt" d="M563 27h42" stroke-dasharray="4 5"/>
+  <use xlink:href="#arrow" x="605" y="27" color="#ffc46c"/>
+  <text class="sub" x="618" y="32">连接请求</text>
+  <path class="wire" d="M705 27h33"/>
+  <g color="#86e8fb">
+   <use xlink:href="#arrow" x="738" y="27"/>
+   <use xlink:href="#arrow" transform="translate(705 27) rotate(180)"/>
+  </g>
+  <text class="sub" x="752" y="32">字节流</text>
+
+  <!-- The server owns two distinct sockets. The client retains its original descriptor. -->
+  <g transform="translate(54 84)" stroke="#b9deed" fill="url(#metal)" stroke-width="1.5">
+   <rect x="-21" y="-16" width="42" height="29" rx="4"/>
+   <path d="M-24 17h48M-12-8l6 5-6 5M-2 2h10" fill="none" stroke="#8ce6fc"/>
+  </g>
+  <use xlink:href="#rack" x="618" y="70"/>
+  <use xlink:href="#rack" x="618" y="84"/>
+  <use xlink:href="#rack" x="618" y="98"/>
+  <text class="label" x="94" y="78">客户端</text>
+  <text class="num" x="94" y="100">192.0.2.20:51000</text>
+  <text class="label" x="659" y="78">服务器</text>
+  <text class="num" x="659" y="100">192.0.2.8:8080</text>
+  <g fill="url(#glass)" stroke="#49687e">
+   <rect x="28" y="123" width="220" height="64" rx="10"/>
+   <rect x="592" y="123" width="220" height="64" rx="10"/>
+   <rect x="28" y="251" width="220" height="64" rx="10"/>
+   <rect x="592" y="251" width="220" height="64" rx="10"/>
+  </g>
+  <use xlink:href="#port" x="75" y="155" color="#ffc46c"/>
+  <use xlink:href="#port" x="639" y="155" color="#ffc46c"/>
+  <use xlink:href="#port" x="75" y="283" color="#86e8fb"/>
+  <use xlink:href="#port" x="639" y="283" color="#86e8fb"/>
+  <g text-anchor="middle">
+   <text class="code gold" x="75" y="161">fd 7</text>
+   <text class="code gold" x="639" y="161">fd 3</text>
+   <text class="code ice" x="75" y="289">fd 7</text>
+   <text class="code ice" x="639" y="289">fd 4</text>
+   <text class="label" x="175" y="150">发起连接</text>
+   <text class="num" x="175" y="173">connect()</text>
+   <text class="label" x="739" y="150">监听套接字</text>
+   <text class="num" x="739" y="173">listen()</text>
+   <text class="label" x="175" y="278">连接端点</text>
+   <text class="num" x="175" y="301">read / write</text>
+   <text class="label" x="739" y="278">连接端点</text>
+   <text class="num" x="739" y="301">read / write</text>
+   <text class="label gold" x="420" y="140">向服务端口请求建立 TCP 连接</text>
+   <text class="sub" x="420" y="180">连接建立后，在内核中等待接待</text>
+  </g>
+  <path class="alt" d="M249 155H581" stroke-dasharray="6 6"/>
+  <path d="M274 155h44" class="alt"/>
+  <circle cx="318" cy="155" r="4" fill="#ffd087"/>
+  <use xlink:href="#arrow" x="583" y="155" color="#ffc46c"/>
+  <path class="wire" d="M75 188v54m564-54v54"/>
+  <g color="#86e8fb">
+   <use xlink:href="#arrow" transform="translate(75 242) rotate(90)"/>
+   <use xlink:href="#arrow" transform="translate(639 242) rotate(90)"/>
+  </g>
+  <text class="sub" x="93" y="224">沿用原来的描述符</text>
+  <text class="sub" x="653" y="224">accept 返回 4</text>
+  <g text-anchor="middle">
+   <text class="label ice" x="420" y="259">请求正文</text>
+   <text class="label ice" x="420" y="318">回声响应</text>
+  </g>
+  <path d="M249 273H583M591 293H257" stroke="#62ddf9" stroke-opacity=".09" stroke-width="7"/>
+  <path class="wire" d="M249 273H583M591 293H257"/>
+  <g color="#86e8fb">
+   <use xlink:href="#arrow" x="583" y="273"/>
+   <use xlink:href="#arrow" transform="translate(257 293) rotate(180)"/>
+  </g>
+  <use xlink:href="#spark" x="475" y="273"/>
+  <use xlink:href="#spark" transform="translate(365 293) rotate(180)"/>
+
+  <!-- Two established sessions share the server address, not a receive stream. -->
+  <text class="heading" x="41" y="369">同一个端口，怎样区分两条连接？</text>
+  <text class="sub" x="812" y="368" text-anchor="end">fd 3 仍在监听，等待下一次连接</text>
+  <text class="sub" x="28" y="401">来源 IP 与端口</text>
+  <text class="sub" x="332" y="401">目标 IP 与端口</text>
+  <text class="sub" x="646" y="401">服务端本地描述符</text>
+  <path d="M28 411h784" stroke="#334b62"/>
+  <g class="num">
+   <text x="28" y="433">192.0.2.20:<tspan class="ice">51000</tspan></text>
+   <text x="28" y="460">192.0.2.20:<tspan class="gold">51001</tspan></text>
+   <text x="332" y="433">192.0.2.8:8080</text>
+   <text x="332" y="460">192.0.2.8:8080</text>
+  </g>
+  <path d="M219 428h78l-6-4m6 4-6 4m-72 23h78l-6-4m6 4-6 4M516 428h84l-6-4m6 4-6 4m-78 23h84l-6-4m6 4-6 4" class="thin"/>
+  <text class="code ice" x="646" y="433">fd 4</text>
+  <text class="code gold" x="646" y="460">fd 5</text>
+ </g>
+</svg>

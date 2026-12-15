@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">两个进程，三条执行路线</title>
+ <desc id="desc">左侧进程甲含线程 A，右侧进程乙含线程 B、C。各进程有自己的地址空间和文件描述符表。线程 B 与 C 共享代码、全局数据、堆和文件描述符表，各有一套寄存器与栈。图中地址仅为示例。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1">
+   <stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="panel" x2="0" y2="1">
+   <stop stop-color="#12293d"/><stop offset="1" stop-color="#0a1624"/>
+  </linearGradient>
+  <radialGradient id="halo">
+   <stop stop-color="#66e6ff" stop-opacity=".47"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/>
+  </pattern>
+  <pattern id="ticks" width="8" height="6" patternUnits="userSpaceOnUse" x="28">
+   <path d="M.5 0V4" stroke="#879cb4" stroke-opacity=".48"/>
+  </pattern>
+  <style>
+   text {font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;fill:#e7f3ff;font-variant-numeric:tabular-nums}
+   .heading {font-size:21px;font-weight:650}
+   .label {font-size:16px;font-weight:600}
+   .sub {font-size:15px;fill:#b6cbe0}
+   .mono {font:600 17px Consolas,"SFMono-Regular",monospace}
+   .num {font:15px Consolas,"SFMono-Regular",monospace;fill:#bfd4e7}
+   .ice {fill:#86e8fb}
+   .gold {fill:#ffc46c}
+   .blue {fill:#a1c3ff}
+   .wire {stroke:#86e8fb;stroke-width:1.65;fill:none}
+   .amber {stroke:#ffc46c;stroke-width:1.65;fill:none}
+   .thin {stroke:#5685a1;stroke-width:1;fill:none}
+   .line {stroke:#365067;stroke-width:1;fill:none}
+   .metal {fill:url(#metal);stroke:#7ca3bb}
+   .panel {fill:url(#panel);stroke:#3c6077}
+  </style>
+  <path id="arr" fill="currentColor" d="M-6-4.5 5 0-6 4.5-3 0Z"/>
+  <g id="pin">
+   <circle r="17" fill="url(#halo)"/><circle r="4" fill="#d8faff"/><circle r="8" stroke="#81d6f0" fill="none" opacity=".7"/>
+  </g>
+  <g id="stack">
+   <rect x="-23" width="46" height="50" rx="4" fill="url(#metal)" stroke="#ceac78"/>
+   <rect x="-23" y="28" width="46" height="15" fill="#61482a" stroke="#ffc46c"/>
+   <path d="M-22 14H22" stroke="#b49a72"/>
+   <path d="M-14 7H3M-14 21H9M-14 35H0" stroke="#ffc46c" stroke-width="1.5"/>
+  </g>
+  <g id="code">
+   <rect x="-22" y="-14" width="44" height="28" rx="4" class="metal"/>
+   <path d="M-9-5l-6 5 6 5M9-5l6 5-6 5M3-8l-6 16" class="wire"/>
+  </g>
+  <g id="data">
+   <rect x="-20" y="-14" width="40" height="28" rx="4" class="metal"/>
+   <path d="M-9-14V14M-20-5H20M-20 5H20" class="thin"/>
+   <path d="M-4-9h14M-4 0H4M-4 9H9" class="wire"/>
+  </g>
+  <g id="heap">
+   <rect x="-21" y="-14" width="42" height="29" rx="3" class="metal"/>
+   <path d="M-20 1H20M-4-14V1M9 1V15" class="thin"/>
+   <path d="M-17-10H-8V-3H-17ZM13 5H17V11H13Z" fill="#86e8fb"/>
+  </g>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <rect y="50" width="840" height="370" fill="url(#grid)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 18v17" stroke="#82e7ff" stroke-width="3"/>
+  <text class="heading" x="41" y="34">两个进程，三条执行路线</text>
+  <path d="M27 51.5H813M27 424.5H813" class="line"/>
+  <rect x="541" y="21" width="12" height="12" fill="#173748" stroke="#86e8fb" rx="2"/>
+  <text class="sub" x="562" y="32">按进程持有</text>
+  <rect x="684" y="21" width="12" height="12" fill="#604327" stroke="#ffc46c" rx="2"/>
+  <text class="sub" x="705" y="32">按线程保存</text>
+  <g transform="translate(26 67)">
+   <rect width="248" height="345" rx="13" fill="#0c1c2b" fill-opacity=".65" stroke="#53718a"/>
+   <text x="17" y="29" class="label">进程 甲</text>
+   <text x="231" y="28" class="sub" text-anchor="end">单线程</text>
+   <rect x="16" y="45" width="216" height="83" rx="7" class="panel"/>
+   <use xlink:href="#code" x="52" y="71"/>
+   <use xlink:href="#data" x="124" y="71"/>
+   <use xlink:href="#heap" x="196" y="71"/>
+   <g text-anchor="middle" class="sub">
+    <text x="52" y="114" class="ice">代码</text>
+    <text x="124" y="114" class="ice">全局数据</text>
+    <text x="196" y="114" class="ice">堆</text>
+   </g>
+   <rect x="16" y="135" width="216" height="34" rx="6" class="panel"/>
+   <g transform="translate(124 152)">
+    <rect x="-85" y="-8" width="25" height="16" rx="1" stroke="#81d6f0" fill="none"/>
+    <path d="M-85-2H-60M-85 3H-60M-77-7V8" stroke="#81d6f0"/>
+    <text x="-47" y="6" class="sub ice">内核中的描述符表</text>
+   </g>
+  </g>
+  <g transform="translate(329 67)">
+   <rect width="482" height="345" rx="13" fill="#0c1c2b" fill-opacity=".65" stroke="#53718a"/>
+   <text x="17" y="29" class="label">进程 乙</text>
+   <text x="465" y="28" class="sub" text-anchor="end">双线程</text>
+   <rect x="16" y="45" width="450" height="83" rx="7" class="panel"/>
+   <use xlink:href="#code" x="91" y="71"/>
+   <use xlink:href="#data" x="241" y="71"/>
+   <use xlink:href="#heap" x="391" y="71"/>
+   <g text-anchor="middle" class="sub">
+    <text x="91" y="114" class="ice">代码</text>
+    <text x="241" y="114" class="ice">全局数据</text>
+    <text x="391" y="114" class="ice">堆</text>
+   </g>
+   <rect x="16" y="135" width="450" height="34" rx="6" class="panel"/>
+   <g transform="translate(241 152)">
+    <rect x="-85" y="-8" width="25" height="16" rx="1" stroke="#81d6f0" fill="none"/>
+    <path d="M-85-2H-60M-85 3H-60M-77-7V8" stroke="#81d6f0"/>
+    <text x="-47" y="6" class="sub ice">内核中的描述符表</text>
+   </g>
+  </g>
+  <!-- Each stack lives inside its process address space. -->
+  <path d="M301.5 77V402" stroke="#628297" stroke-dasharray="3 6"/>
+  <g transform="translate(301.5 172)">
+   <rect x="-17" y="-25" width="34" height="49" rx="16" fill="#102334" stroke="#486780"/>
+   <rect x="-9" y="-2" width="18" height="13" rx="2" class="metal"/>
+   <path d="M-6-3V-7A6 6 0 0 1 6-7V-3M0 3V6" class="wire"/>
+  </g>
+  <path class="wire" d="M150 236V261M452 261V250H688V261M570 236V250"/>
+  <use xlink:href="#pin" x="570" y="250"/>
+  <use xlink:href="#pin" x="150" y="250"/>
+  <g transform="translate(150 263)">
+   <rect x="-102" width="204" height="135" rx="9" fill="#191f28" stroke="#866d4a"/>
+   <text class="label gold" x="-83" y="27">线程 A</text>
+   <text class="sub" x="84" y="27" text-anchor="end">第 8 行</text>
+   <path d="M-86 39H86" stroke="#574e42"/>
+   <text class="num gold" x="-83" y="64">PC  0x1020</text>
+   <text class="num gold" x="-83" y="88">SP  0x7FC0</text>
+   <path class="amber" d="M13 83h20"/>
+   <use xlink:href="#arr" x="33" y="83" color="#ffc46c"/>
+   <use xlink:href="#stack" x="65" y="47"/>
+   <text text-anchor="middle" x="-42" y="119" class="sub">寄存器</text>
+   <text text-anchor="middle" x="65" y="119" class="sub">栈 A</text>
+  </g>
+  <g transform="translate(452 263)">
+   <rect x="-102" width="204" height="135" rx="9" fill="#191f28" stroke="#866d4a"/>
+   <text class="label gold" x="-83" y="27">线程 B</text>
+   <text class="sub" x="84" y="27" text-anchor="end">第 21 行</text>
+   <path d="M-86 39H86" stroke="#574e42"/>
+   <text class="num gold" x="-83" y="64">PC  0x10A8</text>
+   <text class="num gold" x="-83" y="88">SP  0x7FC0</text>
+   <path class="amber" d="M13 83h20"/>
+   <use xlink:href="#arr" x="33" y="83" color="#ffc46c"/>
+   <use xlink:href="#stack" x="65" y="47"/>
+   <text text-anchor="middle" x="-42" y="119" class="sub">寄存器</text>
+   <text text-anchor="middle" x="65" y="119" class="sub">栈 B</text>
+  </g>
+  <g transform="translate(688 263)">
+   <rect x="-102" width="204" height="135" rx="9" fill="#191f28" stroke="#866d4a"/>
+   <text class="label gold" x="-83" y="27">线程 C</text>
+   <text class="sub" x="84" y="27" text-anchor="end">第 6 行</text>
+   <path d="M-86 39H86" stroke="#574e42"/>
+   <text class="num gold" x="-83" y="64">PC  0x1018</text>
+   <text class="num gold" x="-83" y="88">SP  0x5FE0</text>
+   <path class="amber" d="M13 83h20"/>
+   <use xlink:href="#arr" x="33" y="83" color="#ffc46c"/>
+   <use xlink:href="#stack" x="65" y="47"/>
+   <text text-anchor="middle" x="-42" y="119" class="sub">寄存器</text>
+   <text text-anchor="middle" x="65" y="119" class="sub">栈 C</text>
+  </g>
+  <text class="mono gold" x="28" y="458">SP</text>
+  <text class="sub" x="61" y="457">A 和 B 的栈顶地址相同，映射可以不同。B 和 C 各有一条栈，但能通过有效指针访问彼此的栈。</text>
+ </g>
+</svg>

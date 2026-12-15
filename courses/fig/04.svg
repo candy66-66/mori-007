@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">一次 read，两条栈怎样接力</title>
+ <desc id="desc">假想向低地址生长的栈。用户栈指针 0x7FC0 保存在陷阱帧中。内核栈从 0x9000 起，依次压入 64、48、32 字节，栈指针变为 0x8F70。随后按相反顺序撤销内核栈帧，恢复用户栈指针和返回位置。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1">
+   <stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="panel" x2="0" y2="1">
+   <stop stop-color="#12293d"/><stop offset="1" stop-color="#0a1624"/>
+  </linearGradient>
+  <radialGradient id="halo">
+   <stop stop-color="#66e6ff" stop-opacity=".47"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/>
+  </pattern>
+  <pattern id="ticks" width="8" height="6" patternUnits="userSpaceOnUse" x="28">
+   <path d="M.5 0V4" stroke="#879cb4" stroke-opacity=".48"/>
+  </pattern>
+  <style>
+   text {font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;fill:#e7f3ff;font-variant-numeric:tabular-nums}
+   .heading {font-size:21px;font-weight:650}
+   .label {font-size:16px;font-weight:600}
+   .sub {font-size:15px;fill:#b6cbe0}
+   .mono {font:600 17px Consolas,"SFMono-Regular",monospace}
+   .num {font:15px Consolas,"SFMono-Regular",monospace;fill:#bfd4e7}
+   .ice {fill:#86e8fb}
+   .gold {fill:#ffc46c}
+   .blue {fill:#a1c3ff}
+   .wire {stroke:#86e8fb;stroke-width:1.65;fill:none}
+   .amber {stroke:#ffc46c;stroke-width:1.65;fill:none}
+   .thin {stroke:#5685a1;stroke-width:1;fill:none}
+   .line {stroke:#365067;stroke-width:1;fill:none}
+   .metal {fill:url(#metal);stroke:#7ca3bb}
+   .panel {fill:url(#panel);stroke:#3c6077}
+  </style>
+  <path id="arr" fill="currentColor" d="M-6-4.5 5 0-6 4.5-3 0Z"/>
+  <g id="pin">
+   <circle r="17" fill="url(#halo)"/><circle r="4" fill="#d8faff"/><circle r="8" stroke="#81d6f0" fill="none" opacity=".7"/>
+  </g>
+  <pattern id="byteTicks" width="6" height="12" patternUnits="userSpaceOnUse" y="136">
+   <path d="M1 .5h4" stroke="#7591a9"/>
+  </pattern>
+  <pattern id="free" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+   <path d="M1 0V10" stroke="#324c60" stroke-opacity=".67"/>
+  </pattern>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <rect y="50" width="840" height="370" fill="url(#grid)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 18v17" stroke="#82e7ff" stroke-width="3"/>
+  <text class="heading" x="41" y="34">一次 read，两条栈怎样接力</text>
+  <path d="M27 51.5H813M27 424.5H813" class="line"/>
+  <text class="sub" x="812" y="33" text-anchor="end">示例地址　/　两条栈都向低地址生长</text>
+  <g text-anchor="middle">
+   <text x="149" y="85" class="label ice">用户栈</text>
+   <text x="629" y="85" class="label gold">受保护的内核栈</text>
+   <text x="394" y="84" class="label ice">①　进入受控入口</text>
+   <text x="394" y="405" class="label gold">③　恢复用户现场</text>
+  </g>
+  <!-- The saved pointer refers to the original stack, never a copy of it. -->
+  <path d="M148 127V116Q148 102 162 102H615Q629 102 629 116V125" stroke="#61dcf6" stroke-opacity=".09" stroke-width="8" fill="none"/>
+  <path d="M148 127V116Q148 102 162 102H615Q629 102 629 116V125" class="wire"/>
+  <use xlink:href="#arr" transform="translate(629 125) rotate(90)" color="#86e8fb"/>
+  <use xlink:href="#arr" x="299" y="102" color="#86e8fb"/>
+  <use xlink:href="#pin" x="394" y="102"/>
+  <path d="M629 360V367Q629 380 615 380H162Q148 380 148 367V360" class="amber"/>
+  <use xlink:href="#arr" transform="translate(148 360) rotate(-90)" color="#ffc46c"/>
+  <use xlink:href="#arr" transform="translate(482 380) rotate(180)" color="#ffc46c"/>
+  <!-- User frames stay where they are while the kernel uses its own stack. -->
+  <g transform="translate(33 136)">
+   <rect width="231" height="216" rx="7" class="panel"/>
+   <rect y="117" width="231" height="99" fill="url(#free)"/>
+   <rect y="53" width="231" height="64" fill="#143348" stroke="#68c9e1"/>
+   <g text-anchor="middle">
+    <text x="115" y="33" class="label">main 的栈帧</text>
+    <text x="115" y="80" class="label">调用 read 的函数</text>
+    <text x="115" y="103" class="sub ice">本地变量和缓冲区</text>
+    <text x="115" y="147" class="mono ice">SP = 0x7FC0</text>
+    <rect x="45" y="165" width="141" height="34" rx="17" fill="#0c1b29" stroke="#496f84"/>
+    <path d="M65 176v12m6-12v12" stroke="#93dcf1" stroke-width="2.5"/>
+    <text x="126" y="188" class="sub">原地保留</text>
+   </g>
+  </g>
+  <!-- 1.5 px per byte for the kernel stack. -->
+  <g transform="translate(514 136)">
+   <rect width="230" height="216" rx="7" class="metal"/>
+   <rect width="230" height="96" rx="6" fill="#433624" stroke="#ffc46c"/>
+   <rect y="96" width="230" height="72" fill="#19364b" stroke="#749ab0"/>
+   <g text-anchor="middle">
+    <text x="115" y="27" class="label gold">陷阱帧　64 B</text>
+    <text x="115" y="54" class="mono gold">SP = 0x7FC0</text>
+    <text x="115" y="79" class="sub">返回位置、标志和寄存器</text>
+    <text x="115" y="126" class="label">系统调用处理函数　48 B</text>
+    <text x="115" y="152" class="sub">调用文件系统助手</text>
+    <text x="115" y="198" class="label">文件系统助手　32 B</text>
+   </g>
+  </g>
+  <rect x="747" y="136" width="6" height="216" fill="url(#byteTicks)"/>
+  <path d="M744 136h11M744 232h11M744 304h11M744 352h11" class="thin"/>
+  <g class="num" text-anchor="end">
+   <text x="815" y="141">0x9000</text>
+   <text x="815" y="237">0x8FC0</text>
+   <text x="815" y="309">0x8F90</text>
+   <text x="815" y="357" class="gold">0x8F70</text>
+  </g>
+  <path d="M264 253H294Q308 253 308 239V202Q308 190 320 190H503" class="wire" stroke-dasharray="5 5"/>
+  <use xlink:href="#pin" x="264" y="253"/>
+  <use xlink:href="#arr" x="503" y="190" color="#86e8fb"/>
+  <text x="404" y="172" text-anchor="middle" class="sub ice">保存用户 SP</text>
+  <text x="402" y="236" text-anchor="middle" class="label">②　内核处理请求</text>
+  <path d="M323 261V338M481 338V261" fill="none" stroke="#6994ab" stroke-width="1.25"/>
+  <use xlink:href="#arr" transform="translate(323 338) rotate(90)" color="#86e8fb"/>
+  <use xlink:href="#arr" transform="translate(481 261) rotate(-90)" color="#ffc46c"/>
+  <g text-anchor="middle">
+   <text x="361" y="282" class="sub ice">压栈</text>
+   <text x="442" y="282" class="sub gold">出栈</text>
+   <text x="361" y="310" class="num ice">−48 B</text>
+   <text x="442" y="310" class="num gold">+32 B</text>
+   <text x="361" y="333" class="num ice">−32 B</text>
+   <text x="442" y="333" class="num gold">+48 B</text>
+  </g>
+  <text x="28" y="458" class="mono gold">0x9000 − 0x90 = 0x8F70</text>
+  <path d="M257 441V462" class="line"/>
+  <text x="276" y="457" class="sub">本次占用 144 字节。助手和处理函数先返回，最后才恢复用户 SP。</text>
+ </g>
+</svg>

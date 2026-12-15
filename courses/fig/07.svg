@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">线程被唤醒后，离运行还差一步</title>
+ <desc id="desc">处理器正在执行线程 A。时间片耗尽后 A 可回到就绪队列，若必须等待设备则先进入阻塞队列。设备完成后线程回到就绪队列，仍需调度才运行。下方是单核上两条线程按旧余额分别算出 70 和 50 的交错执行，最终存入的 50 覆盖了 70，正确余额应为 20 元。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x2=".25" y2="1">
+   <stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".15" y2="1">
+   <stop stop-color="#1b3449"/><stop offset="1" stop-color="#0d1929"/>
+  </linearGradient>
+  <linearGradient id="trail">
+   <stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/>
+  </linearGradient>
+  <radialGradient id="halo">
+   <stop stop-color="#66e6ff" stop-opacity=".5"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/>
+  </pattern>
+  <style>
+   text {font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#e7f3ff;font-variant-numeric:tabular-nums}
+   .heading {font-size:21px;font-weight:650}
+   .label {font-size:16px;font-weight:600}
+   .sub {font-size:15px;fill:#b6cbe0}
+   .code {font:600 17px Consolas,"SFMono-Regular",monospace}
+   .num {font:16px Consolas,"SFMono-Regular",monospace;fill:#c3d7e9}
+   .ice {fill:#86e8fb}
+   .gold {fill:#ffc46c}
+   .blue {fill:#a5bfff}
+   .red {fill:#ff9c88}
+   .wire {stroke:#86e8fb;stroke-width:1.65;fill:none}
+   .alt {stroke:#ffc46c;stroke-width:1.65;fill:none}
+   .thin {stroke:#5685a1;stroke-width:1;fill:none}
+  </style>
+  <g id="arrow"><path d="M-5-4 5 0-5 4-3 0Z" fill="currentColor"/></g>
+  <g id="spark">
+   <ellipse rx="18" ry="15" fill="url(#halo)"/>
+   <path d="M-43-1.8H0V1.8H-43Z" fill="url(#trail)"/>
+   <circle r="3" fill="#deffff"/>
+  </g>
+  <g id="task" stroke="currentColor">
+   <rect x="-23" y="-20" width="46" height="40" rx="6" fill="url(#metal)" stroke-width="1.25"/>
+   <path d="M-15-16h30" opacity=".4"/>
+  </g>
+  <g id="pins">
+   <path d="M-42-45v-8m12 8v-8m12 8v-8m12 8v-8m12 8v-8m12 8v-8m12 8v-8m12 8v-8" stroke="#93afc8" stroke-width="3"/>
+  </g>
+  <g id="command">
+   <rect x="-48" y="-16" width="96" height="32" rx="6" fill="#0a1626"/>
+   <rect x="-48" y="-16" width="96" height="32" rx="6" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".75"/>
+  </g>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <rect y="46" width="840" height="207" fill="url(#grid)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 18v17M28 269v17" stroke="#82e7ff" stroke-width="3"/>
+  <text class="heading" x="41" y="34">线程被唤醒后，离运行还差一步</text>
+  <path d="M26 253.5h788" stroke="#365062"/>
+  <circle cx="594" cy="27" r="4" fill="#86e8fb"/>
+  <text class="sub" x="608" y="32">调度与唤醒</text>
+  <circle cx="720" cy="27" r="4" fill="#ffc46c"/>
+  <text class="sub" x="734" y="32">等待设备</text>
+
+  <!-- One running thread, two queues. Wakeup points to ready, never straight to CPU. -->
+  <path d="M420 93v-15q0-16-16-16H68q-19 0-19 19v25" class="wire"/>
+  <use xlink:href="#arrow" transform="translate(49 106) rotate(90)" color="#86e8fb"/>
+  <rect x="171" y="49" width="165" height="24" rx="8" fill="#0d1a2a"/>
+  <text class="sub ice" x="253" y="67" text-anchor="middle">时间片耗尽，重新排队</text>
+
+  <g text-anchor="middle">
+   <text class="label" x="135" y="103">就绪队列</text>
+   <text class="label" x="703" y="103">设备等待队列</text>
+   <text class="sub ice" x="298" y="127">调度选中</text>
+   <text class="sub gold" x="542" y="127">阻塞等待</text>
+  </g>
+  <g fill="url(#glass)" stroke="#4d6c82">
+   <rect x="28" y="115" width="205" height="62" rx="11"/>
+   <rect x="607" y="115" width="205" height="62" rx="11"/>
+  </g>
+  <g color="#86e8fb">
+   <use xlink:href="#task" x="69" y="146"/>
+   <use xlink:href="#task" x="130" y="146"/>
+   <use xlink:href="#task" x="191" y="146"/>
+  </g>
+  <g color="#ffc46c">
+   <use xlink:href="#task" x="647" y="146"/>
+   <use xlink:href="#task" x="708" y="146"/>
+  </g>
+  <g text-anchor="middle" class="heading">
+   <text class="ice" x="69" y="153">D</text>
+   <text class="ice" x="130" y="153">C</text>
+   <text class="ice" x="191" y="153">B</text>
+   <text class="gold" x="647" y="153">E</text>
+   <text class="gold" x="708" y="153">F</text>
+  </g>
+  <g transform="translate(769 146)" stroke="#ffcb78" stroke-width="1.55" fill="none">
+   <circle r="16"/><path d="M0-9V0l6 4"/>
+  </g>
+
+  <path class="wire" d="M233 146h124"/>
+  <use xlink:href="#spark" x="309" y="146"/>
+  <use xlink:href="#arrow" x="357" y="146" color="#86e8fb"/>
+  <path class="alt" d="M476 146h121" stroke-dasharray="6 5"/>
+  <use xlink:href="#arrow" x="597" y="146" color="#ffc46c"/>
+  <g transform="translate(420 146)">
+   <use xlink:href="#pins"/>
+   <use xlink:href="#pins" transform="rotate(90)"/>
+   <use xlink:href="#pins" transform="rotate(180)"/>
+   <use xlink:href="#pins" transform="rotate(270)"/>
+   <rect x="-47" y="-47" width="94" height="94" rx="9" fill="url(#metal)" stroke="#9bb8c8"/>
+   <rect x="-37" y="-37" width="74" height="74" rx="6" fill="#102738" stroke="#77ccd9"/>
+   <circle r="36" fill="url(#halo)" opacity=".4"/>
+   <text class="num ice" y="-10" text-anchor="middle">CPU</text>
+   <text class="label" y="18" text-anchor="middle">A 运行</text>
+  </g>
+
+  <path d="M769 177v28q0 21-21 21H91q-22 0-22-22v-18" class="wire"/>
+  <use xlink:href="#arrow" transform="translate(69 186) rotate(-90)" color="#86e8fb"/>
+  <use xlink:href="#spark" transform="translate(190 226) rotate(180)"/>
+  <rect x="276" y="211" width="288" height="29" rx="8" fill="#0a1422"/>
+  <text class="label ice" x="420" y="232" text-anchor="middle">设备完成后唤醒，回到就绪队列</text>
+
+  <!-- Each vertical slice is one instruction. Both computations use the old 100. -->
+  <text class="heading" x="41" y="285">单核也会丢失更新</text>
+  <text class="sub" x="812" y="284" text-anchor="end">初始 100 元，甲取 30 元，乙取 50 元</text>
+  <path class="thin" d="M143 304H810l-7-4m7 4-7 4"/>
+  <text class="sub" x="28" y="309">执行顺序</text>
+  <path d="M247 316v122m110-122v122m110-122v122m110-122v122m110-122v122" stroke="#2c4256" stroke-dasharray="2 5"/>
+  <path d="M143 335h652m-652 43h652" stroke="#264056"/>
+  <text class="label ice" x="28" y="341">甲的寄存器</text>
+  <text class="label gold" x="28" y="384">乙的寄存器</text>
+  <text class="label" x="28" y="429">共享余额</text>
+  <path class="wire" d="M192 405v-47M240 335h124m96 0h124m48 16v54"/>
+  <path class="alt" d="M302 405v-5M350 378h124m96 0h124m48 16v11"/>
+  <g color="#86e8fb">
+   <use xlink:href="#arrow" transform="translate(192 358) rotate(-90)"/>
+   <use xlink:href="#arrow" transform="translate(632 405) rotate(90)"/>
+   <use xlink:href="#command" x="192" y="335"/>
+   <use xlink:href="#command" x="412" y="335"/>
+   <use xlink:href="#command" x="632" y="335"/>
+  </g>
+  <g color="#ffc46c">
+   <use xlink:href="#arrow" transform="translate(302 400) rotate(-90)"/>
+   <use xlink:href="#arrow" transform="translate(742 405) rotate(90)"/>
+   <use xlink:href="#command" x="302" y="378"/>
+   <use xlink:href="#command" x="522" y="378"/>
+   <use xlink:href="#command" x="742" y="378"/>
+  </g>
+  <g text-anchor="middle">
+   <text class="label ice" x="192" y="341">读 100</text>
+   <text class="code ice" x="412" y="341">100 − 30</text>
+   <text class="label ice" x="632" y="341">写 70</text>
+   <text class="label gold" x="302" y="384">读 100</text>
+   <text class="code gold" x="522" y="384">100 − 50</text>
+   <text class="label gold" x="742" y="384">写 50</text>
+   <g class="code">
+    <text x="192" y="429">100</text><text x="302" y="429">100</text>
+    <text x="412" y="429">100</text><text x="522" y="429">100</text>
+    <text class="ice" x="632" y="429">70</text>
+    <text class="red" x="742" y="429">50</text>
+   </g>
+  </g>
+  <path d="M28 440h784" stroke="#304860"/>
+  <text class="sub" x="28" y="463">两次计算都用了同一个旧值，乙写回时覆盖了甲的扣款。</text>
+  <text class="label red" x="812" y="463" text-anchor="end">账面余 50 元　应余 20 元</text>
+ </g>
+</svg>

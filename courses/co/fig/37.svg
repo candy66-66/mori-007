@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+<title id="title">从一个网格点到百万个计算单元</title><desc id="desc">计算单元可以并行，网络可能重发。给更新带上稳定编号，接收端才能识别同一份贡献。</desc>
+<defs>
+<linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#122337"/><stop offset=".56" stop-color="#0a1625"/><stop offset="1" stop-color="#080f1c"/></linearGradient>
+<linearGradient id="plate" x2=".25" y2="1"><stop stop-color="#20364b"/><stop offset="1" stop-color="#0d1b2c"/></linearGradient>
+<linearGradient id="rim" x2="1" y2=".4"><stop stop-color="#639196"/><stop offset="1" stop-color="#203748"/></linearGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle r=".8" cx="8" cy="8" fill="#98acce" opacity=".16"/></pattern>
+<marker id="m63ece3" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#63ece3"/></marker>
+<marker id="mffc36f" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffc36f"/></marker>
+<marker id="m92b8ff" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#92b8ff"/></marker>
+<marker id="mff847d" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ff847d"/></marker>
+<marker id="ma5b9cd" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a5b9cd"/></marker>
+</defs>
+<rect width="840" height="480" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="838" height="478" rx="17" fill="url(#grid)" stroke="url(#rim)"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="28" y="45" fill="#eff7ff" font-size="24" text-anchor="start" font-weight="700">从一个网格点到百万个计算单元</text>
+<text x="809" y="43" fill="#a5b9cd" font-size="15" text-anchor="end" font-weight="700">CS 61C   /   37</text>
+<path d="M28 66H812" stroke="#365269" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="103" fill="#63ece3" font-size="17" text-anchor="start" font-weight="700">01   节点内更新</text>
+<text x="304" y="103" fill="#ffc36f" font-size="17" text-anchor="start" font-weight="700">02   跨节点归约</text>
+<text x="572" y="103" fill="#92b8ff" font-size="17" text-anchor="start" font-weight="700">03   只累计一次</text>
+<path d="M273 88V383M547 88V383" stroke="#365269" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="47" y="141" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="87" y="141" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="127" y="141" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="167" y="141" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="207" y="141" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="47" y="181" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="87" y="181" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="127" y="181" width="35" height="35" rx="6" stroke="#63ece3" fill="#1f505a"/>
+<rect x="167" y="181" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="207" y="181" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="47" y="221" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="87" y="221" width="35" height="35" rx="6" stroke="#63ece3" fill="#1f505a"/>
+<rect x="127" y="221" width="35" height="35" rx="6" stroke="#365269" fill="#63ece3"/>
+<rect x="167" y="221" width="35" height="35" rx="6" stroke="#63ece3" fill="#1f505a"/>
+<rect x="207" y="221" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="47" y="261" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="87" y="261" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="127" y="261" width="35" height="35" rx="6" stroke="#63ece3" fill="#1f505a"/>
+<rect x="167" y="261" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="207" y="261" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="47" y="301" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="87" y="301" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="127" y="301" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="167" y="301" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<rect x="207" y="301" width="35" height="35" rx="6" stroke="#365269" fill="#132638"/>
+<path d="M184.5 238.5L164.5 238.5" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<path d="M144.5 278.5L144.5 258.5" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<path d="M104.5 238.5L124.5 238.5" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<path d="M144.5 198.5L144.5 218.5" stroke="#63ece3" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m63ece3)"/>
+<text x="145" y="374" fill="#a5b9cd" font-size="15" text-anchor="middle">四邻提供同一时刻的值</text>
+<path d="M304 136.5L371 151" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="136.5" r="6" fill="#92b8ff"/>
+<path d="M304 165.5L371 151" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="165.5" r="6" fill="#92b8ff"/>
+<path d="M304 194.5L371 209" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="194.5" r="6" fill="#92b8ff"/>
+<path d="M304 223.5L371 209" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="223.5" r="6" fill="#92b8ff"/>
+<path d="M304 252.5L371 267" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="252.5" r="6" fill="#92b8ff"/>
+<path d="M304 281.5L371 267" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="281.5" r="6" fill="#92b8ff"/>
+<path d="M304 310.5L371 325" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="310.5" r="6" fill="#92b8ff"/>
+<path d="M304 339.5L371 325" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="304" cy="339.5" r="6" fill="#92b8ff"/>
+<path d="M371 151L438 180" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="371" cy="151" r="6" fill="#92b8ff"/>
+<path d="M371 209L438 180" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="371" cy="209" r="6" fill="#92b8ff"/>
+<path d="M371 267L438 296" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="371" cy="267" r="6" fill="#92b8ff"/>
+<path d="M371 325L438 296" stroke="#365269" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="371" cy="325" r="6" fill="#92b8ff"/>
+<path d="M438 180L505 238" stroke="#ffc36f" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="438" cy="180" r="6" fill="#92b8ff"/>
+<path d="M438 296L505 238" stroke="#ffc36f" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="438" cy="296" r="6" fill="#92b8ff"/>
+<circle cx="505" cy="238" r="12" fill="#ffc36f"/>
+<text x="410" y="374" fill="#a5b9cd" font-size="15" text-anchor="middle">8 份用 3 轮，1024 份用 10 轮</text>
+<rect x="576" y="133" width="220" height="42" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="686" y="159.78" fill="#92b8ff" font-size="17" text-anchor="middle">请求 7   /   +20</text>
+<path d="M686 176v21" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<rect x="576" y="200" width="220" height="42" rx="10" stroke="#ffc36f" fill="url(#plate)"/>
+<text x="686" y="226.78" fill="#ffc36f" font-size="17" text-anchor="middle">回执丢失</text>
+<path d="M686 243v21" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<rect x="576" y="267" width="220" height="42" rx="10" stroke="#92b8ff" fill="url(#plate)"/>
+<text x="686" y="293.78" fill="#92b8ff" font-size="17" text-anchor="middle">重试请求 7</text>
+<path d="M686 310v21" stroke="#a5b9cd" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ma5b9cd)"/>
+<rect x="576" y="334" width="220" height="42" rx="10" stroke="#63ece3" fill="url(#plate)"/>
+<text x="686" y="360.78" fill="#63ece3" font-size="17" text-anchor="middle">已处理，返回 20</text>
+<rect x="25" y="414" width="790" height="46" rx="11" stroke="#2c465a" fill="#102437"/>
+<circle cx="47" cy="437" r="4" fill="#63ece3"/>
+<text x="63" y="443" fill="#eff7ff" font-size="16" text-anchor="start">计算单元可以并行，网络可能重发。给更新带上稳定编号，接收端才能识别同一份贡献。</text>
+</g>
+</svg>

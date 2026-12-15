@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">同一份函数，两次独立调用</title>
+ <desc id="desc">两个工作线程分别读取共享数组中相邻的两个整数，调用同一份 pair_sum 代码。线程 A 和 B 的局部变量 s 各自得到 5 和 11。它们写回不同的任务单，主线程在两次 pthread_join 都成功后读取结果并相加得到 16。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1">
+   <stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="panel" x2="0" y2="1">
+   <stop stop-color="#12293d"/><stop offset="1" stop-color="#0a1624"/>
+  </linearGradient>
+  <radialGradient id="halo">
+   <stop stop-color="#66e6ff" stop-opacity=".47"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/>
+  </pattern>
+  <pattern id="ticks" width="8" height="6" patternUnits="userSpaceOnUse" x="28">
+   <path d="M.5 0V4" stroke="#879cb4" stroke-opacity=".48"/>
+  </pattern>
+  <style>
+   text {font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;fill:#e7f3ff;font-variant-numeric:tabular-nums}
+   .heading {font-size:21px;font-weight:650}
+   .label {font-size:16px;font-weight:600}
+   .sub {font-size:15px;fill:#b6cbe0}
+   .mono {font:600 17px Consolas,"SFMono-Regular",monospace}
+   .num {font:15px Consolas,"SFMono-Regular",monospace;fill:#bfd4e7}
+   .ice {fill:#86e8fb}
+   .gold {fill:#ffc46c}
+   .blue {fill:#a1c3ff}
+   .wire {stroke:#86e8fb;stroke-width:1.65;fill:none}
+   .amber {stroke:#ffc46c;stroke-width:1.65;fill:none}
+   .thin {stroke:#5685a1;stroke-width:1;fill:none}
+   .line {stroke:#365067;stroke-width:1;fill:none}
+   .metal {fill:url(#metal);stroke:#7ca3bb}
+   .panel {fill:url(#panel);stroke:#3c6077}
+  </style>
+  <path id="arr" fill="currentColor" d="M-6-4.5 5 0-6 4.5-3 0Z"/>
+  <g id="pin">
+   <circle r="17" fill="url(#halo)"/><circle r="4" fill="#d8faff"/><circle r="8" stroke="#81d6f0" fill="none" opacity=".7"/>
+  </g>
+  <g id="term">
+   <path d="M-30-15H30V15H-30Z" fill="url(#metal)" stroke="#5e91a9"/>
+   <path d="M-23-6l7 6-7 6m14-8H20M-9 5H9" class="wire"/>
+  </g>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <rect y="50" width="840" height="370" fill="url(#grid)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 18v17" stroke="#82e7ff" stroke-width="3"/>
+  <text class="heading" x="41" y="34">同一份函数，两次独立调用</text>
+  <path d="M27 51.5H813M27 424.5H813" class="line"/>
+  <text x="811" y="33" class="sub" text-anchor="end">同一进程　/　两条工作线程　/　一条主线程</text>
+  <g text-anchor="middle">
+   <text x="386" y="78" class="mono">data</text>
+   <rect x="284" y="89" width="272" height="43" rx="5" class="metal"/>
+   <path d="M352 89V132M420 89V132M488 89V132" class="thin"/>
+   <path class="wire" d="M284 138H418"/>
+   <path class="amber" d="M422 138H556"/>
+   <text class="heading ice" x="318" y="118">2</text>
+   <text class="heading ice" x="386" y="118">3</text>
+   <text class="heading gold" x="454" y="118">5</text>
+   <text class="heading gold" x="522" y="118">6</text>
+  </g>
+  <!-- Pointers point to the first element of each pair. -->
+  <path d="M165 135V121Q165 109 177 109H255Q269 109 269 95V80Q269 67 283 67H304Q318 67 318 81" class="wire"/>
+  <use xlink:href="#arr" transform="translate(318 81) rotate(90)" color="#86e8fb"/>
+  <path d="M675 135V121Q675 109 663 109H585Q571 109 571 95V80Q571 67 557 67H468Q454 67 454 81" class="amber"/>
+  <use xlink:href="#arr" transform="translate(454 81) rotate(90)" color="#ffc46c"/>
+  <g transform="translate(165 0)">
+   <text x="0" y="93" class="mono ice" text-anchor="middle">jobs[0].p</text>
+   <path d="M0 135V153" class="wire"/>
+   <use xlink:href="#arr" transform="translate(0 153) rotate(90)" color="#86e8fb"/>
+   <rect x="-125" y="162" width="250" height="132" rx="9" class="panel"/>
+   <path d="M-124 201H124M-124 247H124" class="thin"/>
+   <path d="M-124 172V193" stroke="#86e8fb" stroke-width="3"/>
+   <text x="-104" y="188" class="label ice">线程 A 的栈帧</text>
+   <text x="103" y="187" class="num" text-anchor="end">RA</text>
+   <text x="-103" y="230" class="mono">p = data</text>
+   <text x="-103" y="277" class="mono ice">s = 2 + 3 = 5</text>
+   <path d="M0 294V327" class="wire"/>
+   <use xlink:href="#arr" transform="translate(0 327) rotate(90)" color="#86e8fb"/>
+   <text x="14" y="317" class="sub">写回</text>
+   <rect x="-125" y="337" width="250" height="46" rx="7" fill="#86e8fb" fill-opacity=".10" stroke="#86e8fb"/>
+   <text y="366" class="mono ice" text-anchor="middle">jobs[0].answer = 5</text>
+  </g>
+  <g transform="translate(675 0)">
+   <text x="0" y="93" class="mono gold" text-anchor="middle">jobs[1].p</text>
+   <path d="M0 135V153" class="amber"/>
+   <use xlink:href="#arr" transform="translate(0 153) rotate(90)" color="#ffc46c"/>
+   <rect x="-125" y="162" width="250" height="132" rx="9" class="panel"/>
+   <path d="M-124 201H124M-124 247H124" class="thin"/>
+   <path d="M-124 172V193" stroke="#ffc46c" stroke-width="3"/>
+   <text x="-104" y="188" class="label gold">线程 B 的栈帧</text>
+   <text x="103" y="187" class="num" text-anchor="end">RA</text>
+   <text x="-103" y="230" class="mono">p = data + 2</text>
+   <text x="-103" y="277" class="mono gold">s = 5 + 6 = 11</text>
+   <path d="M0 294V327" class="amber"/>
+   <use xlink:href="#arr" transform="translate(0 327) rotate(90)" color="#ffc46c"/>
+   <text x="14" y="317" class="sub">写回</text>
+   <rect x="-125" y="337" width="250" height="46" rx="7" fill="#ffc46c" fill-opacity=".10" stroke="#ffc46c"/>
+   <text y="366" class="mono gold" text-anchor="middle">jobs[1].answer = 11</text>
+  </g>
+  <!-- One body of instructions, two distinct return records. -->
+  <g text-anchor="middle">
+   <path d="M302 207H388M452 207H538" stroke="#8aaec5" stroke-width="1.4" stroke-dasharray="4 5"/>
+   <use xlink:href="#arr" transform="translate(302 207) rotate(180)" color="#accde3"/>
+   <use xlink:href="#arr" x="538" y="207" color="#accde3"/>
+   <text x="420" y="177" class="label">共享代码</text>
+   <use xlink:href="#term" x="420" y="207"/>
+   <text x="420" y="253" class="mono">pair_sum(p)</text>
+   <text x="420" y="280" class="sub">各自保存返回地址 RA</text>
+  </g>
+  <path d="M165 383V390Q165 404 179 404H420" class="wire"/>
+  <path d="M675 383V390Q675 404 661 404H420" class="amber"/>
+  <use xlink:href="#pin" x="420" y="404"/>
+  <text x="420" y="352" text-anchor="middle" class="label">主线程等待</text>
+  <text x="420" y="378" text-anchor="middle" class="mono ice">pthread_join × 2</text>
+  <path d="M420 413V437" class="wire"/>
+  <use xlink:href="#arr" transform="translate(420 437) rotate(90)" color="#86e8fb"/>
+  <text class="sub" x="28" y="457">两次等待都成功返回，主线程再读两份答案。</text>
+  <text x="450" y="460" class="heading"><tspan class="ice">5</tspan>　+　<tspan class="gold">11</tspan>　=　16</text>
+  <text x="812" y="457" text-anchor="end" class="sub">A、B 谁先结束都可以</text>
+ </g>
+</svg>

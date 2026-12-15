@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">从整数 42 到标准输出</title>
+ <desc id="desc">用户程序算出 42，C 库把它编码成三个字节。写入时，内核核对用户缓冲区和描述符 1 的写权限。标准输出可指向终端，也可重定向到普通文件。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2=".25" y2="1">
+   <stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="panel" x2="0" y2="1">
+   <stop stop-color="#12293d"/><stop offset="1" stop-color="#0a1624"/>
+  </linearGradient>
+  <radialGradient id="halo">
+   <stop stop-color="#66e6ff" stop-opacity=".47"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/>
+  </pattern>
+  <pattern id="ticks" width="8" height="6" patternUnits="userSpaceOnUse" x="28">
+   <path d="M.5 0V4" stroke="#879cb4" stroke-opacity=".48"/>
+  </pattern>
+  <style>
+   text {font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;fill:#e7f3ff;font-variant-numeric:tabular-nums}
+   .heading {font-size:21px;font-weight:650}
+   .label {font-size:16px;font-weight:600}
+   .sub {font-size:15px;fill:#b6cbe0}
+   .mono {font:600 17px Consolas,"SFMono-Regular",monospace}
+   .num {font:15px Consolas,"SFMono-Regular",monospace;fill:#bfd4e7}
+   .ice {fill:#86e8fb}
+   .gold {fill:#ffc46c}
+   .blue {fill:#a1c3ff}
+   .wire {stroke:#86e8fb;stroke-width:1.65;fill:none}
+   .amber {stroke:#ffc46c;stroke-width:1.65;fill:none}
+   .thin {stroke:#5685a1;stroke-width:1;fill:none}
+   .line {stroke:#365067;stroke-width:1;fill:none}
+   .metal {fill:url(#metal);stroke:#7ca3bb}
+   .panel {fill:url(#panel);stroke:#3c6077}
+  </style>
+  <path id="arr" fill="currentColor" d="M-6-4.5 5 0-6 4.5-3 0Z"/>
+  <g id="pin">
+   <circle r="17" fill="url(#halo)"/><circle r="4" fill="#d8faff"/><circle r="8" stroke="#81d6f0" fill="none" opacity=".7"/>
+  </g>
+  <g id="chip" stroke="#96dded" stroke-width="1.45" fill="none">
+   <path d="M-13-26v9m9-9v9m8-9v9m9-9v9M-13 26v-9m9 9v-9m8 9v-9m9 9v-9M-26-13h9m-9 9h9m-9 8h9m-9 9h9M26-13h-9m9 9h-9m9 8h-9m9 9h-9"/>
+   <rect x="-20" y="-20" width="40" height="40" rx="5" fill="url(#metal)"/>
+   <rect x="-13" y="-13" width="26" height="26" rx="2" stroke="#527f99"/>
+   <path d="M-7 0H7M0-7V7" stroke-width="2"/>
+  </g>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <rect y="50" width="840" height="370" fill="url(#grid)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 18v17" stroke="#82e7ff" stroke-width="3"/>
+  <text class="heading" x="41" y="34">从整数 42 到标准输出</text>
+  <path d="M27 51.5H813M27 424.5H813" class="line"/>
+  <path d="M558 27h31" class="wire"/>
+  <text class="sub" x="600" y="32">连接终端</text>
+  <path d="M689 27h31" class="amber" stroke-dasharray="5 4"/>
+  <text class="sub" x="730" y="32">重定向</text>
+  <!-- User code and stdio use the same privilege level. -->
+  <g text-anchor="middle">
+   <text x="132" y="82" class="label">应用程序</text>
+   <text x="393" y="82" class="label">C 库缓冲区</text>
+   <text x="687" y="82" class="label">刷新标准输出</text>
+   <use xlink:href="#chip" x="62" y="125"/>
+   <text x="152" y="117" class="mono">19 + 23</text>
+   <text x="152" y="148" class="heading ice">42</text>
+   <text x="132" y="181" class="sub">整数值为 0x2A</text>
+   <g transform="translate(393 126)">
+    <rect x="-89" y="-25" width="178" height="54" rx="6" class="metal"/>
+    <path class="thin" d="M-30-24V28M30-24V28"/>
+    <g class="mono"><text x="-59" y="-3">4</text><text y="-3">2</text><text x="59" y="-3">\n</text></g>
+    <text x="-59" y="20" class="num ice">34</text>
+    <text y="20" class="num ice">32</text>
+    <text x="59" y="20" class="num ice">0A</text>
+   </g>
+   <text x="393" y="181" class="sub">下排为十六进制字节</text>
+   <rect x="581" y="103" width="212" height="46" rx="8" class="panel"/>
+   <text x="687" y="132" class="mono ice">write(1, buf, 3)</text>
+   <text x="687" y="178" class="sub">描述符　·　地址　·　长度</text>
+   <path d="M209 126H290M483 126H569" class="wire"/>
+   <use xlink:href="#arr" x="290" y="126" color="#86e8fb"/>
+   <use xlink:href="#arr" x="569" y="126" color="#86e8fb"/>
+   <text x="250" y="113" class="num ice">printf</text>
+   <text x="528" y="113" class="sub ice">3 字节</text>
+  </g>
+  <!-- Privilege transition. The two paths below are alternatives. -->
+  <path d="M28 220H812" stroke="#7493ae" stroke-dasharray="5 6"/>
+  <text x="30" y="207" class="label ice">用户态</text>
+  <text x="30" y="244" class="label gold">内核态</text>
+  <path d="M687 191V268" stroke="#62ddf9" stroke-opacity=".11" stroke-width="8"/>
+  <path d="M687 191V268" class="wire"/>
+  <use xlink:href="#pin" x="687" y="220"/>
+  <use xlink:href="#arr" transform="translate(687 268) rotate(90)" color="#86e8fb"/>
+  <rect x="494" y="206" width="165" height="28" rx="14" fill="#112737" stroke="#48768e"/>
+  <text x="576" y="225" text-anchor="middle" class="sub ice">系统调用进入内核</text>
+  <g transform="translate(687 315)" text-anchor="middle">
+   <path d="M0-39L23-31V-13Q23 4 0 16Q-23 4-23-13V-31Z" fill="url(#metal)" stroke="#8ee7f8" stroke-width="1.4"/>
+   <path d="M-10-13l7 7 13-15" class="wire"/>
+   <text y="44" class="label">核对请求</text>
+   <text y="70" class="sub">检查地址范围和写权限</text>
+  </g>
+  <path d="M646 305H636Q624 305 624 317T612 329H527" class="wire"/>
+  <use xlink:href="#arr" transform="translate(527 329) rotate(180)" color="#86e8fb"/>
+  <text x="580" y="315" class="num ice" text-anchor="middle">fd = 1</text>
+  <g transform="translate(337 267)">
+   <text x="87" y="-11" class="label" text-anchor="middle">进程描述符表</text>
+   <rect width="174" height="125" rx="7" class="panel"/>
+   <rect y="42" width="174" height="41" fill="#194154" stroke="#78d8ea"/>
+   <path d="M44 0V125" class="thin"/>
+   <g class="num" text-anchor="middle">
+    <text x="22" y="26">0</text><text x="22" y="68" class="mono ice">1</text><text x="22" y="110">2</text>
+   </g>
+   <text x="68" y="27" class="sub">标准输入</text>
+   <text x="68" y="69" class="label ice">标准输出</text>
+   <text x="68" y="111" class="sub">标准错误</text>
+  </g>
+  <path d="M337 329H310Q290 329 290 310V299Q290 288 278 288H220" class="wire"/>
+  <path d="M310 329Q290 329 290 348V361Q290 372 278 372H220" class="amber" stroke-dasharray="5 5"/>
+  <use xlink:href="#pin" x="310" y="329"/>
+  <use xlink:href="#arr" transform="translate(220 288) rotate(180)" color="#86e8fb"/>
+  <use xlink:href="#arr" transform="translate(220 372) rotate(180)" color="#ffc46c"/>
+  <g transform="translate(58 288)">
+   <rect x="-27" y="-22" width="54" height="38" rx="4" class="metal"/>
+   <path d="M0 16v7m-13 0h26" class="thin"/>
+   <text x="-18" y="3" class="mono ice">42</text>
+   <path d="M5 4h10" class="wire"/>
+  </g>
+  <text x="105" y="282" class="label ice">终端</text>
+  <text x="105" y="306" class="sub">显示字符</text>
+  <g transform="translate(58 372)" stroke="#ffc46c" stroke-width="1.45">
+   <path d="M-19-24H6L19-11V24H-19Z" fill="url(#metal)"/>
+   <path d="M6-24v13h13M-10-3H9M-10 5H9M-10 13H3" fill="none"/>
+  </g>
+  <text x="105" y="366" class="label gold">普通文件</text>
+  <text x="105" y="390" class="sub">可先写入缓存</text>
+  <text class="mono ice" x="28" y="458">write → 3</text>
+  <path class="line" d="M142 441V462"/>
+  <text class="sub" x="161" y="457">本次调用已写入三个字节。若目标是普通文件，数据仍可能在内核缓存中等待落盘。</text>
+ </g>
+</svg>

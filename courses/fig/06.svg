@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+ <title id="title">fork 之后，谁在移动文件偏移？</title>
+ <desc id="desc">父进程先读出 AB 再 fork。父子表的 fd 3 引用同一份打开文件描述 X，偏移为 2。子进程接着读 CD，父进程再读 EF。依次成功读取两个字节，偏移从 2 变成 4 再变成 6。</desc>
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e1c2c"/><stop offset=".52" stop-color="#091422"/><stop offset="1" stop-color="#08101b"/>
+  </linearGradient>
+  <linearGradient id="metal" x2=".25" y2="1">
+   <stop stop-color="#27465b"/><stop offset=".55" stop-color="#142d41"/><stop offset="1" stop-color="#0b1928"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".15" y2="1">
+   <stop stop-color="#1b3449"/><stop offset="1" stop-color="#0d1929"/>
+  </linearGradient>
+  <linearGradient id="trail">
+   <stop stop-color="#62d8f3" stop-opacity="0"/><stop offset="1" stop-color="#a2f5ff"/>
+  </linearGradient>
+  <radialGradient id="halo">
+   <stop stop-color="#66e6ff" stop-opacity=".5"/><stop offset="1" stop-color="#3fcfee" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+   <circle cx=".8" cy=".8" r=".7" fill="#89bcdd" opacity=".2"/>
+  </pattern>
+  <style>
+   text {font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;fill:#e7f3ff;font-variant-numeric:tabular-nums}
+   .heading {font-size:21px;font-weight:650}
+   .label {font-size:16px;font-weight:600}
+   .sub {font-size:15px;fill:#b6cbe0}
+   .code {font:600 17px Consolas,"SFMono-Regular",monospace}
+   .num {font:16px Consolas,"SFMono-Regular",monospace;fill:#c3d7e9}
+   .ice {fill:#86e8fb}
+   .gold {fill:#ffc46c}
+   .blue {fill:#a5bfff}
+   .red {fill:#ff9c88}
+   .wire {stroke:#86e8fb;stroke-width:1.65;fill:none}
+   .alt {stroke:#ffc46c;stroke-width:1.65;fill:none}
+   .thin {stroke:#5685a1;stroke-width:1;fill:none}
+  </style>
+  <g id="arrow"><path d="M-5-4 5 0-5 4-3 0Z" fill="currentColor"/></g>
+  <g id="spark">
+   <ellipse rx="18" ry="15" fill="url(#halo)"/>
+   <path d="M-43-1.8H0V1.8H-43Z" fill="url(#trail)"/>
+   <circle r="3" fill="#deffff"/>
+  </g>
+  <g id="table">
+   <rect width="168" height="142" rx="10" fill="url(#glass)" stroke="#547289"/>
+   <path d="M1 35h166M1 70h166M1 105h166M54 1v140" stroke="#3e596d"/>
+   <rect x=".5" y="105.5" width="167" height="36" rx="9" fill="#62daff" fill-opacity=".09" stroke="#83cde6"/>
+   <g text-anchor="middle">
+    <text class="num" x="27" y="24">0</text>
+    <text class="num" x="27" y="58">1</text>
+    <text class="num" x="27" y="93">2</text>
+    <text class="code ice" x="27" y="129">3</text>
+    <text class="sub" x="111" y="24">标准输入</text>
+    <text class="sub" x="111" y="58">标准输出</text>
+    <text class="sub" x="111" y="93">标准错误</text>
+    <text class="label ice" x="111" y="129">引用 X</text>
+   </g>
+  </g>
+  <g id="disk" stroke="#a5cde6" stroke-width="1.3">
+   <path d="M-19-10v21a19 7 0 0 0 38 0v-21Z" fill="url(#metal)"/>
+   <path d="M-19 1a19 7 0 0 0 38 0" fill="none"/>
+   <ellipse cy="-10" rx="19" ry="7" fill="#183954"/>
+   <ellipse cy="-10" rx="6" ry="2.2" fill="#142334"/>
+   <circle cx="11" cy="11" r="1.6" fill="#93f6ff" stroke="none"/>
+  </g>
+ </defs>
+ <rect width="840" height="480" fill="url(#night)"/>
+ <rect y="46" width="840" height="304" fill="url(#grid)"/>
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M28 18v17M28 366v17" stroke="#82e7ff" stroke-width="3"/>
+  <text class="heading" x="41" y="34">fork 之后，谁在移动文件偏移？</text>
+  <path d="M26 350.5h788" stroke="#365062"/>
+  <path class="wire" d="M535 27h34"/>
+  <use xlink:href="#arrow" x="569" y="27" color="#86e8fb"/>
+  <text class="sub" x="583" y="32">共享引用</text>
+  <path d="M683 20h14l-7 13Z" fill="#ffc46c"/>
+  <text class="sub" x="708" y="32">下次读取起点</text>
+
+  <!-- The two descriptor slots reference a single open file description. -->
+  <g text-anchor="middle">
+   <text class="label" x="112" y="71">父进程的 FD 表</text>
+   <text class="label ice" x="420" y="71">内核中的打开文件描述 X</text>
+   <text class="label" x="728" y="71">子进程的 FD 表</text>
+  </g>
+  <use xlink:href="#table" x="28" y="86"/>
+  <use xlink:href="#table" x="644" y="86"/>
+  <rect x="272" y="86" width="296" height="142" rx="12" fill="url(#metal)" stroke="#74a6bd"/>
+  <path d="M287 88h266" stroke="#a5deee" stroke-opacity=".4"/>
+  <path d="M273 134h294M420 87v47" stroke="#406178"/>
+  <g text-anchor="middle">
+   <text class="sub" x="346" y="116">访问模式　<tspan class="ice">只读</tspan></text>
+   <text class="sub" x="494" y="116">描述符引用　<tspan class="ice">2</tspan></text>
+   <text class="sub" x="420" y="161">父进程已读 AB，随后执行 fork()</text>
+   <rect x="318" y="175" width="204" height="39" rx="7" fill="#0c1a29" stroke="#7f704e"/>
+   <text class="heading gold" x="420" y="202">当前偏移 = 2</text>
+  </g>
+  <path d="M196 209H264M644 209H576" stroke="#62ddf9" stroke-opacity=".09" stroke-width="8"/>
+  <path class="wire" d="M196 209H264M644 209H576"/>
+  <g color="#86e8fb">
+   <use xlink:href="#arrow" x="264" y="209"/>
+   <use xlink:href="#arrow" transform="translate(576 209) rotate(180)"/>
+   <use xlink:href="#spark" x="243" y="209"/>
+   <use xlink:href="#spark" transform="translate(597 209) rotate(180)"/>
+  </g>
+
+  <!-- Positions are byte offsets. Position 6 lies just beyond the last byte. -->
+  <path class="alt" d="M420 214v22q0 8-8 8h-14q-8 0-8 8v6"/>
+  <path d="M383 255h14l-7 12Z" fill="#ffc46c"/>
+  <use xlink:href="#disk" x="53" y="296"/>
+  <text class="label" x="86" y="291">同一文件</text>
+  <text class="sub" x="86" y="315">共 6 字节</text>
+  <rect x="170" y="270" width="528" height="62" rx="9" fill="url(#glass)" stroke="#4d758e"/>
+  <path d="M258 271v60m88-60v60m88-60v60m88-60v60m88-60v60" stroke="#43657a"/>
+  <rect x="346" y="270" width="88" height="62" rx="5" fill="#ffc46c" fill-opacity=".12" stroke="#ffc46c"/>
+  <path d="M698 270v62" stroke="#b8cfe1" stroke-dasharray="4 5"/>
+  <g text-anchor="middle">
+   <g class="num">
+    <text x="214" y="292">0</text><text x="302" y="292">1</text>
+    <text x="390" y="292" class="gold">2</text><text x="478" y="292">3</text>
+    <text x="566" y="292">4</text><text x="654" y="292">5</text>
+    <text x="756" y="292">6</text>
+   </g>
+   <g class="heading">
+    <text x="214" y="319" fill="#9aafc7">A</text><text x="302" y="319" fill="#9aafc7">B</text>
+    <text x="390" y="319" class="gold">C</text><text x="478" y="319">D</text>
+    <text x="566" y="319">E</text><text x="654" y="319">F</text>
+   </g>
+   <text class="sub" x="756" y="316">文件末尾</text>
+  </g>
+
+  <!-- Each read below completes before the next begins. -->
+  <text class="heading" x="41" y="382">同一份偏移，沿时间向前走</text>
+  <text class="sub" x="812" y="381" text-anchor="end">每次 read 都成功读满 2 字节</text>
+  <g text-anchor="middle">
+   <text class="label" x="144" y="419">父进程先读 AB</text>
+   <text class="label gold" x="420" y="419">子进程读 CD</text>
+   <text class="label ice" x="696" y="419">父进程再读 EF</text>
+   <text class="code" x="144" y="451">0 → 2</text>
+   <text class="code gold" x="420" y="451">2 → 4</text>
+   <text class="code ice" x="696" y="451">4 → 6</text>
+  </g>
+  <path d="M209 445h136M485 445h136" class="wire"/>
+  <text class="num ice" x="277" y="432" text-anchor="middle">fork()</text>
+  <use xlink:href="#arrow" x="345" y="445" color="#86e8fb"/>
+  <use xlink:href="#arrow" x="621" y="445" color="#86e8fb"/>
+ </g>
+</svg>
