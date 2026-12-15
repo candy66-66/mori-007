@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">加载后立即使用的停顿</title>
+  <desc id="desc">第四拍末才读出 12，停一拍后，第五拍从 MEM/WB 向加法器前递。若最新匹配的版本尚未就绪，不能选择更早的旧值。</desc>
+  <defs>
+    <linearGradient id="night" x2="0.88" y2="1"><stop stop-color="#1d334b"/><stop offset=".5" stop-color="#0f1f31"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+    <linearGradient id="panel" x2="0.18" y2="1"><stop stop-color="#324961"/><stop offset=".09" stop-color="#1d344b"/><stop offset=".55" stop-color="#122538"/><stop offset="1" stop-color="#0b192b"/></linearGradient>
+    <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#95b7dc" stroke-opacity=".042" fill="none"/></pattern>
+    <marker id="cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#65ebe6"/></marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#ffc268"/></marker>
+    <style>
+      text{fill:#ecf5ff;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;font-weight:500}
+      .h{font-size:24px;font-weight:700}.sub{font-size:17px;font-weight:700}.tag{font-family:Consolas,monospace;font-size:15px;font-weight:700}.muted{fill:#afc5de;font-size:14px}
+      .a{fill:#65ebe6}.b{fill:#ffc268}.bad{fill:#ff8780}.ok{fill:#86e9b7}
+      .pane{fill:url(#panel);stroke:#304b63}.trace{stroke:#65ebe6;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .amber{stroke:#ffc268;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .guide{stroke:#51708c;stroke-width:1.5;fill:none}.rule{stroke:#2b445d;stroke-width:1;fill:none}
+      .chip{fill:#123749;stroke:#55d4d8;stroke-width:1.5}.dest{fill:#372e24;stroke:#ffc268;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" rx="19" fill="url(#night)"/><rect width="840" height="480" rx="19" fill="url(#mesh)"/>
+  <rect x="23" y="20" width="77" height="32" rx="8" fill="#193a4d"/>
+  <text x="61" y="41" class="tag a" text-anchor="middle">CO / 25</text>
+  <text x="114" y="44" class="h">加载后立即使用的停顿</text>
+  <text x="815" y="42" class="muted" text-anchor="end">Load–Use　/　前递与控制冒险</text>
+  <rect x="23" y="66" width="794" height="165" rx="12" class="pane"/>
+  <g text-anchor="middle"><text x="225" y="91" class="muted">C1</text><text x="301" y="91" class="muted">C2</text><text x="377" y="91" class="muted">C3</text><text x="453" y="91" class="muted">C4</text><text x="529" y="91" class="muted">C5</text><text x="605" y="91" class="muted">C6</text><text x="681" y="91" class="muted">C7</text><text x="757" y="91" class="muted">C8</text><text x="172" y="121" text-anchor="end" class="tag">lw t0,0(s0)</text><rect x="189" y="101" width="72" height="29" rx="5" fill="#254975"/><text x="225" y="120" class="tag">IF</text><rect x="265" y="101" width="72" height="29" rx="5" fill="#4b4d8d"/><text x="301" y="120" class="tag">ID</text><rect x="341" y="101" width="72" height="29" rx="5" fill="#175668"/><text x="377" y="120" class="tag">EX</text><rect x="417" y="101" width="72" height="29" rx="5" fill="#235846"/><text x="453" y="120" class="tag">MEM</text><rect x="493" y="101" width="72" height="29" rx="5" fill="#7c5429"/><text x="529" y="120" class="tag">WB</text>
+    <text x="172" y="153" text-anchor="end" class="tag">add t1,t0,s1</text><rect x="265" y="133" width="72" height="29" rx="5" fill="#254975"/><text x="301" y="152" class="tag">IF</text><rect x="341" y="133" width="72" height="29" rx="5" fill="#4b4d8d"/><text x="377" y="152" class="tag">ID</text><rect x="417" y="133" width="72" height="29" rx="5" fill="#743c44"/><text x="453" y="152" class="tag">停</text><rect x="493" y="133" width="72" height="29" rx="5" fill="#175668"/><text x="529" y="152" class="tag">EX</text><rect x="569" y="133" width="72" height="29" rx="5" fill="#235846"/><text x="605" y="152" class="tag">MEM</text><rect x="645" y="133" width="72" height="29" rx="5" fill="#7c5429"/><text x="681" y="152" class="tag">WB</text>
+    <text x="172" y="185" text-anchor="end" class="tag">addi s2,s2,1</text><rect x="341" y="165" width="72" height="29" rx="5" fill="#254975"/><text x="377" y="184" class="tag">IF</text><rect x="417" y="165" width="72" height="29" rx="5" fill="#254975"/><text x="453" y="184" class="tag">IF</text><rect x="493" y="165" width="72" height="29" rx="5" fill="#4b4d8d"/><text x="529" y="184" class="tag">ID</text><rect x="569" y="165" width="72" height="29" rx="5" fill="#175668"/><text x="605" y="184" class="tag">EX</text><rect x="645" y="165" width="72" height="29" rx="5" fill="#235846"/><text x="681" y="184" class="tag">MEM</text><rect x="721" y="165" width="72" height="29" rx="5" fill="#7c5429"/><text x="757" y="184" class="tag">WB</text></g>
+  <rect x="416" y="100" width="74" height="31" rx="5" class="trace"/>
+  <rect x="492" y="132" width="74" height="31" rx="5" class="trace"/>
+  <path d="M469 122l36 19" class="trace" marker-end="url(#cyan)"/>
+  <text x="43" y="219" class="b">C4　EX 插入气泡，拍末读出 12</text>
+  <text x="787" y="219" text-anchor="end" class="a">C5　MEM/WB 前递 12，EX 算得 12 + 2 = 14</text>
+  <rect x="23" y="245" width="486" height="214" rx="12" class="pane"/>
+  <text x="43" y="274" class="sub">每个源口独立选值 · 最近的写者优先</text>
+  <g text-anchor="middle">
+    <rect x="41" y="289" width="213" height="32" rx="6" class="dest"/>
+    <text x="147" y="311" class="b">① EX/MEM　较新结果</text>
+    <rect x="41" y="331" width="213" height="32" rx="6" class="chip"/>
+    <text x="147" y="353" class="a">② MEM/WB　写回值</text>
+    <rect x="41" y="373" width="213" height="32" rx="6" class="pane"/>
+    <text x="147" y="395">③ ID/EX　原读数</text>
+    <path d="M255 305H301" class="amber" marker-end="url(#gold)"/>
+    <path d="M255 347H301" class="trace" marker-end="url(#cyan)"/>
+    <path d="M255 389H301" class="guide"/>
+    <path d="M303 290L366 310V384L303 404Z" fill="url(#panel)" stroke="#7395b1"/>
+    <text x="331" y="353" class="tag">MUX</text>
+    <path d="M366 347h41" class="trace" marker-end="url(#cyan)"/>
+    <rect x="410" y="321" width="76" height="52" rx="8" class="chip"/>
+    <text x="448" y="353" class="tag a">ALU</text>
+  </g>
+  <text x="43" y="437" class="bad">最新匹配项若是未就绪的加载，必须等待，不能退选旧值。</text>
+  <rect x="523" y="245" width="294" height="214" rx="12" class="pane"/>
+  <text x="542" y="275" class="sub b">停顿 · 保留正确指令</text>
+  <text x="542" y="302">冻结 PC 与 IF/ID，清空 ID/EX。</text>
+  <text x="542" y="327" class="muted">让前面的 lw 继续访存和写回。</text>
+  <path d="M542 344H797" class="guide"/>
+  <text x="542" y="373" class="sub a">冲刷 · 撤销错误路径</text>
+  <text x="542" y="400">若 EX 确认跳转，PC 改取目标。</text>
+  <text x="542" y="425" class="muted">清空 IF/ID 与 ID/EX，优先于</text>
+  <text x="542" y="446" class="muted">错误路径上的年轻指令请求停顿。</text>
+</svg>

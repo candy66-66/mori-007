@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">弗林分类的四个象限</title>
+  <desc id="desc">按指令流和数据流分类硬件，通过五种并行层次处理照片。按阿姆达尔定律，串行占两成时理想加速上限五倍。每增加一核额外协调半秒，六十四核反而慢于十六核。</desc>
+  <defs>
+    <linearGradient id="night" x2="0.88" y2="1"><stop stop-color="#1d334b"/><stop offset=".5" stop-color="#0f1f31"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+    <linearGradient id="panel" x2="0.18" y2="1"><stop stop-color="#324961"/><stop offset=".09" stop-color="#1d344b"/><stop offset=".55" stop-color="#122538"/><stop offset="1" stop-color="#0b192b"/></linearGradient>
+    <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#95b7dc" stroke-opacity=".042" fill="none"/></pattern>
+    <marker id="cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#65ebe6"/></marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#ffc268"/></marker>
+    <style>
+      text{fill:#ecf5ff;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;font-weight:500}
+      .h{font-size:24px;font-weight:700}.sub{font-size:17px;font-weight:700}.tag{font-family:Consolas,monospace;font-size:15px;font-weight:700}.muted{fill:#afc5de;font-size:14px}
+      .a{fill:#65ebe6}.b{fill:#ffc268}.bad{fill:#ff8780}.ok{fill:#86e9b7}
+      .pane{fill:url(#panel);stroke:#304b63}.trace{stroke:#65ebe6;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .amber{stroke:#ffc268;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .guide{stroke:#51708c;stroke-width:1.5;fill:none}.rule{stroke:#2b445d;stroke-width:1;fill:none}
+      .chip{fill:#123749;stroke:#55d4d8;stroke-width:1.5}.dest{fill:#372e24;stroke:#ffc268;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" rx="19" fill="url(#night)"/><rect width="840" height="480" rx="19" fill="url(#mesh)"/>
+  <rect x="23" y="20" width="77" height="32" rx="8" fill="#193a4d"/>
+  <text x="61" y="41" class="tag a" text-anchor="middle">CO / 30</text>
+  <text x="114" y="44" class="h">弗林分类的四个象限</text>
+  <text x="815" y="42" class="muted" text-anchor="end">并行层次　/　固定工作量下的加速比</text>
+  <rect x="23" y="68" width="463" height="221" rx="12" class="pane"/>
+  <g text-anchor="middle">
+    <text x="215" y="96" class="sub">单数据流</text><text x="390" y="96" class="sub">多数据流</text>
+    <text x="79" y="149" class="a">单指令流</text><text x="79" y="222" class="b">多指令流</text>
+    <rect x="133" y="109" width="164" height="65" rx="8" class="chip"/><text x="215" y="134" class="sub a">SISD</text><text x="215" y="159">标量顺序处理</text>
+    <rect x="308" y="109" width="164" height="65" rx="8" class="chip"/><text x="390" y="134" class="sub a">SIMD</text><text x="390" y="159">一条指令算多项</text>
+    <rect x="133" y="182" width="164" height="65" rx="8" class="dest"/><text x="215" y="207" class="sub b">MISD</text><text x="215" y="232">多种算法读同一流</text>
+    <rect x="308" y="182" width="164" height="65" rx="8" class="dest"/><text x="390" y="207" class="sub b">MIMD</text><text x="390" y="232">多核独立执行</text>
+    <text x="255" y="274" class="muted">SPMD 是软件组织方式，可在 MIMD 机器上运行。</text>
+  </g>
+  <rect x="500" y="68" width="317" height="221" rx="12" class="pane"/>
+  <text x="518" y="96" class="sub">图像处理 · 五种并行层次</text>
+  <rect x="516" y="110" width="66" height="28" rx="5" class="chip"/><text x="549" y="130" text-anchor="middle" class="a">请求级</text><text x="596" y="130">多台机器分担不同照片</text>
+  <rect x="516" y="145" width="66" height="28" rx="5" class="chip"/><text x="549" y="165" text-anchor="middle" class="a">线程级</text><text x="596" y="165">多个核心各处理一片</text>
+  <rect x="516" y="180" width="66" height="28" rx="5" class="chip"/><text x="549" y="200" text-anchor="middle" class="a">指令级</text><text x="596" y="200">独立指令重叠执行</text>
+  <rect x="516" y="215" width="66" height="28" rx="5" class="chip"/><text x="549" y="235" text-anchor="middle" class="a">数据级</text><text x="596" y="235">一条向量指令处理八像素</text>
+  <rect x="516" y="250" width="66" height="28" rx="5" class="chip"/><text x="549" y="270" text-anchor="middle" class="a">位级</text><text x="596" y="270">按位与同时筛选 32 位</text>
+  <rect x="23" y="301" width="794" height="160" rx="12" class="pane"/>
+  <text x="41" y="328" class="sub">Amdahl　固定工作量，单核用时 100 s</text>
+  <text x="796" y="328" text-anchor="end" class="a">理想加速比 = 100 / (20 + 80 / N)　上限 5 倍</text>
+  <text x="42" y="356" class="b">串行 20 s</text><text x="162" y="356" class="a">并行 80 / N s</text><text x="321" y="356" class="bad">分发与同步 0.5 × (N − 1) s</text>
+  <text x="42" y="383" class="tag">8 核</text>
+  <rect x="101" y="367" width="200" height="21" rx="3" fill="#cc8b3c"/>
+  <rect x="301" y="367" width="100" height="21" rx="3" fill="#41b9bb"/>
+  <rect x="401" y="367" width="35" height="21" rx="3" fill="#d16b70"/>
+  <text x="451" y="383" class="tag">33.5 s</text>
+  <text x="42" y="413" class="tag">16 核</text>
+  <rect x="101" y="397" width="200" height="21" rx="3" fill="#cc8b3c"/>
+  <rect x="301" y="397" width="50" height="21" rx="3" fill="#41b9bb"/>
+  <rect x="351" y="397" width="75" height="21" rx="3" fill="#d16b70"/>
+  <text x="441" y="413" class="tag">32.5 s</text>
+  <text x="42" y="443" class="tag">64 核</text>
+  <rect x="101" y="427" width="200" height="21" rx="3" fill="#cc8b3c"/>
+  <rect x="301" y="427" width="12.5" height="21" rx="3" fill="#41b9bb"/>
+  <rect x="313.5" y="427" width="315" height="21" rx="3" fill="#d16b70"/>
+  <text x="643.5" y="443" class="tag">52.75 s</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">16 KiB 直接映射缓存</title>
+  <desc id="desc">地址 0x8014 的标记为 2，索引为 1，字节偏移为 4。第四次读取时第一行的旧标记为 0，故替换原块。左下图是第四次读取完成时的缓存快照。</desc>
+  <defs>
+    <linearGradient id="night" x2="0.88" y2="1"><stop stop-color="#1d334b"/><stop offset=".5" stop-color="#0f1f31"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+    <linearGradient id="panel" x2="0.18" y2="1"><stop stop-color="#324961"/><stop offset=".09" stop-color="#1d344b"/><stop offset=".55" stop-color="#122538"/><stop offset="1" stop-color="#0b192b"/></linearGradient>
+    <pattern id="mesh" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#95b7dc" stroke-opacity=".042" fill="none"/></pattern>
+    <marker id="cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#65ebe6"/></marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10 2 5Z" fill="#ffc268"/></marker>
+    <style>
+      text{fill:#ecf5ff;font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;font-weight:500}
+      .h{font-size:24px;font-weight:700}.sub{font-size:17px;font-weight:700}.tag{font-family:Consolas,monospace;font-size:15px;font-weight:700}.muted{fill:#afc5de;font-size:14px}
+      .a{fill:#65ebe6}.b{fill:#ffc268}.bad{fill:#ff8780}.ok{fill:#86e9b7}
+      .pane{fill:url(#panel);stroke:#304b63}.trace{stroke:#65ebe6;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .amber{stroke:#ffc268;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .guide{stroke:#51708c;stroke-width:1.5;fill:none}.rule{stroke:#2b445d;stroke-width:1;fill:none}
+      .chip{fill:#123749;stroke:#55d4d8;stroke-width:1.5}.dest{fill:#372e24;stroke:#ffc268;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" rx="19" fill="url(#night)"/><rect width="840" height="480" rx="19" fill="url(#mesh)"/>
+  <rect x="23" y="20" width="77" height="32" rx="8" fill="#193a4d"/>
+  <text x="61" y="41" class="tag a" text-anchor="middle">CO / 27</text>
+  <text x="114" y="44" class="h">16 KiB 直接映射缓存</text>
+  <text x="815" y="42" class="muted" text-anchor="end">32 位字节地址　/　1024 行 × 16 B</text>
+  <g text-anchor="middle"><rect x="37" y="96" width="430" height="32" class="dest" rx="5"/><text x="48" y="117" class="tag muted">0</text><text x="72" y="117" class="tag muted">0</text><text x="96" y="117" class="tag muted">0</text><text x="120" y="117" class="tag muted">0</text><text x="144" y="117" class="tag muted">0</text><text x="168" y="117" class="tag muted">0</text><text x="192" y="117" class="tag muted">0</text><text x="216" y="117" class="tag muted">0</text><text x="240" y="117" class="tag muted">0</text><text x="264" y="117" class="tag muted">0</text><text x="288" y="117" class="tag muted">0</text><text x="312" y="117" class="tag muted">0</text><text x="336" y="117" class="tag muted">0</text><text x="360" y="117" class="tag muted">0</text><text x="384" y="117" class="tag muted">0</text><text x="408" y="117" class="tag muted">0</text><text x="432" y="117" class="tag ">1</text><text x="456" y="117" class="tag muted">0</text><text x="252" y="86" class="b">Tag　18 位　[31:14]</text>
+    <rect x="469" y="96" width="238" height="32" class="chip" rx="5"/><text x="480" y="117" class="tag muted">0</text><text x="504" y="117" class="tag muted">0</text><text x="528" y="117" class="tag muted">0</text><text x="552" y="117" class="tag muted">0</text><text x="576" y="117" class="tag muted">0</text><text x="600" y="117" class="tag muted">0</text><text x="624" y="117" class="tag muted">0</text><text x="648" y="117" class="tag muted">0</text><text x="672" y="117" class="tag muted">0</text><text x="696" y="117" class="tag ">1</text><text x="588" y="86" class="a">Index　10 位　[13:4]</text>
+    <rect x="709" y="96" width="94" height="32" class="pane" rx="5"/><text x="720" y="117" class="tag muted">0</text><text x="744" y="117" class="tag ">1</text><text x="768" y="117" class="tag muted">0</text><text x="792" y="117" class="tag muted">0</text><text x="756" y="86" class="">Offset　4 位</text></g>
+  <text x="36" y="153" class="tag">0x00008014</text>
+  <text x="244" y="153" class="b" text-anchor="middle">标签 2</text>
+  <text x="587" y="153" text-anchor="middle" class="a">索引 1</text>
+  <text x="756" y="153" text-anchor="middle">偏移 4 B</text>
+  <rect x="23" y="174" width="386" height="257" rx="12" class="pane"/>
+  <rect x="422" y="174" width="395" height="257" rx="12" class="pane"/>
+  <text x="42" y="201" class="sub">第 4 次读取后　·　每行四个字</text>
+  <text x="441" y="201" class="sub">从空缓存逐次读取</text>
+  <g text-anchor="middle">
+    <rect x="32" y="275" width="368" height="28" rx="6" class="chip"/>
+    <rect x="249" y="275" width="45" height="28" rx="6" class="dest"/>
+    <rect x="431" y="335" width="377" height="28" rx="6" class="chip"/>
+    <path d="M33 244H399M432 244H807M93 213V422M188 213V422" class="guide"/>
+    <text x="63" y="234" class="muted">行</text><text x="114" y="234" class="muted">V</text><text x="161" y="234" class="muted">Tag</text><text x="217" y="234" class="muted">字 0</text><text x="271" y="234" class="muted">字 1</text><text x="322" y="234" class="muted">字 2</text><text x="374" y="234" class="muted">字 3</text>
+    <text x="63" y="264" class="tag">0</text><text x="114" y="264" class="tag">0</text><text x="161" y="264" class="tag">—</text><text x="217" y="264" class="tag">—</text><text x="271" y="264" class="tag">—</text><text x="322" y="264" class="tag">—</text><text x="374" y="264" class="tag">—</text>
+    <text x="63" y="294" class="tag a">1</text><text x="114" y="294" class="tag a">1</text><text x="161" y="294" class="tag a">2</text><text x="217" y="294" class="tag a">i</text><text x="271" y="294" class="tag b">j</text><text x="322" y="294" class="tag a">k</text><text x="374" y="294" class="tag a">l</text>
+    <text x="63" y="324" class="tag">2</text><text x="114" y="324" class="tag">0</text><text x="161" y="324" class="tag">—</text><text x="217" y="324" class="tag">—</text><text x="271" y="324" class="tag">—</text><text x="322" y="324" class="tag">—</text><text x="374" y="324" class="tag">—</text>
+    <text x="63" y="354" class="tag">3</text><text x="114" y="354" class="tag">1</text><text x="161" y="354" class="tag">0</text><text x="217" y="354" class="tag">e</text><text x="271" y="354" class="tag">f</text><text x="322" y="354" class="tag">g</text><text x="374" y="354" class="tag">h</text>
+    <text x="63" y="384" class="tag">…</text><text x="114" y="384" class="tag">…</text><text x="161" y="384" class="tag">…</text><text x="217" y="384" class="tag">…</text><text x="271" y="384" class="tag">…</text><text x="322" y="384" class="tag">…</text><text x="374" y="384" class="tag">…</text>
+    <text x="63" y="414" class="tag">1023</text><text x="114" y="414" class="tag">0</text><text x="161" y="414" class="tag">—</text><text x="217" y="414" class="tag">—</text><text x="271" y="414" class="tag">—</text><text x="322" y="414" class="tag">—</text><text x="374" y="414" class="tag">—</text>
+    <text x="477" y="234" class="muted">地址</text><text x="581" y="234" class="muted">T / I / O</text><text x="678" y="234" class="muted">结果</text><text x="765" y="234" class="muted">动作</text>
+    <text x="477" y="264" class="tag">0x14</text><text x="581" y="264" class="tag">0  /  1  /  4</text><text x="678" y="264" class="bad">缺失</text><text x="765" y="264" class="">装入 a–d</text>
+    <text x="477" y="294" class="tag">0x1C</text><text x="581" y="294" class="tag">0  /  1  / 12</text><text x="678" y="294" class="a">命中</text><text x="765" y="294" class="">取 d</text>
+    <text x="477" y="324" class="tag">0x34</text><text x="581" y="324" class="tag">0  /  3  /  4</text><text x="678" y="324" class="bad">缺失</text><text x="765" y="324" class="">装入 e–h</text>
+    <text x="477" y="354" class="tag">0x8014</text><text x="581" y="354" class="tag">2  /  1  /  4</text><text x="678" y="354" class="b">替换</text><text x="765" y="354" class="">装入 i–l</text>
+    <text x="477" y="384" class="tag">0x30</text><text x="581" y="384" class="tag">0  /  3  /  0</text><text x="678" y="384" class="a">命中</text><text x="765" y="384" class="">取 e</text>
+    <text x="477" y="414" class="tag">0x1C</text><text x="581" y="414" class="tag">0  /  1  / 12</text><text x="678" y="414" class="b">替换</text><text x="765" y="414" class="">装回 a–d</text>
+  </g>
+  <text x="26" y="461" class="a">命中条件　V = 1 且行内标签等于请求标签</text>
+  <text x="815" y="461" text-anchor="end" class="muted">第 4 次访问行 1，旧标签 0 ≠ 2，替换后取字 j。</text>
+</svg>
